@@ -9,6 +9,9 @@ globalThis.window = {}; await import(ROOT + 'ricca/js/catalog-data.js');
 const ALL = window.RICCA_CATALOG_ALL;
 const CATS = { sofas: ['Диваны', 'Диван'], beds: ['Кровати', 'Кровать'], armchairs: ['Кресла', 'Кресло'], poufs: ['Пуфы и банкетки', 'Пуф'], chairs: ['Стулья', 'Стул'], tables: ['Столы', 'Стол'] };
 const SITE = 'https://ricca.design';
+/* страницы категорий (владелец, 29 ноября, «План SEO»): настоящие адреса вместо #catalog/… — тексты в tools/category-pages.json */
+const CATURL = { sofas: '/divany', beds: '/krovati', armchairs: '/kresla', poufs: '/pufy' };
+const catHref = (c) => CATURL[c] || `/#catalog/${c}`;
 const WA = (t) => `https://wa.me/77079550808?text=${encodeURIComponent(t)}`;
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const nb = (s) => esc(s).replace(/ (—|–)/g, '&nbsp;$1').replace(/(^|\s)([а-яёА-ЯЁa-z]{1,2}) /g, '$1$2&nbsp;');
@@ -54,7 +57,7 @@ function page(m) {
   const rec = [...same.slice(Math.max(i0, 0)), ...same.slice(0, Math.max(i0, 0))].slice(0, 4);
   const desc = `${title} на заказ в Алматы — ${m.description} Размер и ткань под ваш интерьер, изготовление до 30 дней, гарантия 5 лет.`;
   const ld = [{ '@context': 'https://schema.org', '@type': 'Product', name: title, description: m.description, brand: { '@type': 'Brand', name: 'RICCA DESIGNS' }, image: m.photos.slice(0, 6).map((p) => `${SITE}/${p.src}`), category: catName, url: u },
-    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[1, 'Главная', `${SITE}/`], [2, catName, `${SITE}/#catalog/${m.category}`], [3, title, u]].map(([position, name, item]) => ({ '@type': 'ListItem', position, name, item })) }];
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[1, 'Главная', `${SITE}/`], [2, catName, CATURL[m.category] ? SITE + CATURL[m.category] : `${SITE}/#catalog/${m.category}`], [3, title, u]].map(([position, name, item]) => ({ '@type': 'ListItem', position, name, item })) }];
   const img = (p0, sizes, lazy = true) => { const t = TIGHT[p0.src]; const p = t ? { ...p0, src: t[0], src600: t[0].replace('.webp', '-900.webp'), w: t[1], h: t[2], w6: 900 } : p0; return `<img src="/${esc(p.src)}"${p.src600 ? ` srcset="/${esc(p.src600)} ${p.w6 || 600}w, /${esc(p.src)} ${p.w || 1400}w" sizes="${sizes}"` : ''} width="${p.w || 1200}" height="${p.h || 900}" alt="${esc(p.alt || title)}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">` };
   const zoom = () => '';   // увеличение в браузере мылит на iPhone — изделие крупно даёт заранее вырезанный кадр (tight-crops.py)
   const fig = (p, cls = '') => `<figure class="mp-ph${p.studio && !p.scene && !DET.test(p.src) ? ' is-studio' : ''}${cls}"${p.studio && !p.scene && !DET.test(p.src) ? zoom(p) : ''}>${img(p, '(min-width: 960px) 60vw, 100vw')}</figure>`;
@@ -86,7 +89,7 @@ function page(m) {
 <body data-view-id="${esc(m.id)}" data-view-cat="${esc(m.category)}">
 <header class="mp-top">
   <a class="mp-top__logo" href="/" aria-label="RICCA DESIGNS — на главную"><b>RD</b><span>RICCA<small>DESIGNS · ALMATY</small></span></a>
-  <a class="mp-top__back" href="/#catalog/${m.category}">‹ ${catName}</a>
+  <a class="mp-top__back" href="${catHref(m.category)}">‹ ${catName}</a>
 </header>
 <main>
 <div class="mp-hero">
@@ -122,7 +125,7 @@ ${sec('design', 'Дизайн', `<p>${nb(m.description)}</p><p>Форму и&nbs
 
 ${sec('comfort', 'Комфорт', `<p>Мягкость посадки подбираем индивидуально&nbsp;— от&nbsp;обволакивающей до&nbsp;упругой.${seat(m) ? ` ${seat(m)}` : ''}</p><p>Оценить посадку можно в&nbsp;шоуруме&nbsp;— вживую и&nbsp;не&nbsp;торопясь.</p>`)}
 
-${sec('fabric', 'Ткань', `<p>Велюр, букле, шенилл и&nbsp;экокожа. В&nbsp;шоуруме образцы можно потрогать и&nbsp;сравнить при дневном свете.</p><p class="mp-link"><a href="/#catalog/fabrics">Вся палитра тканей</a></p>`,
+${sec('fabric', 'Ткань', `<p>Велюр, букле, шенилл и&nbsp;экокожа. В&nbsp;шоуруме образцы можно потрогать и&nbsp;сравнить при дневном свете.</p><p class="mp-link"><a href="/tkani">Вся палитра тканей</a></p>`,
   `<ul class="mp-fab" role="list">${FAB.map((f) => `<li><a href="/#fabric-${f.id}-${f.n}"><img src="/${esc(f.src450 || f.src900)}" width="600" height="600" alt="Ткань: ${esc(f.kind)}, ${esc(f.name.toLowerCase())}" loading="lazy" decoding="async"><span>${esc(f.name)}<small>${esc(f.kind)}</small></span></a></li>`).join('')}</ul>`)}
 
 ${sec('atelier', 'Сделано в&nbsp;Алматы', `<p>Каждую модель шьём в&nbsp;своём ателье&nbsp;— от&nbsp;первого эскиза до&nbsp;последнего стежка.</p><p class="mp-link"><a href="/#atelier">Подробнее об&nbsp;ателье</a></p>`,
@@ -159,3 +162,120 @@ const day = new Date().toISOString().slice(0, 10);
 s = s.replace('</urlset>', list.map((m) => `  <url><loc>${SITE}/models/${slug(m)}</loc><lastmod>${day}</lastmod><priority>0.7</priority></url>`).join('\n') + '\n</urlset>');
 fs.writeFileSync(sm, s);
 console.log('страниц:', list.length, 'без размера:', list.filter((m) => !size(m)).map((m) => m.id).join(' '));
+
+/* ---------- Страницы категорий: /divany, /uglovye-divany, /krovati, /kresla, /pufy, /tkani (владелец, 29 ноября: «План SEO для ricca.design», этап 1).
+   Каталог на главной открывается окном по #catalog/… — для поисковика это одна страница; здесь у каждой категории свой адрес, заголовок,
+   текст, вопросы-ответы и обычные ссылки на все модели. Вид — как у страниц моделей (css/model.css), тексты — tools/category-pages.json. */
+const CP = JSON.parse(fs.readFileSync(ROOT + 'tools/category-pages.json', 'utf8')).pages;
+await import(ROOT + 'ricca/js/models-data.js');
+const SHOW = (window.RICCA_MODELS || []).map((x) => String(x.id).replace(/^m-/, ''));   // порядок «витрины», как в каталоге на главной
+const VIS = window.RICCA_CATALOG.filter((m) => !m.hidden && m.short && m.photos?.length);
+const ord = (m) => { const i = SHOW.indexOf(m.id); return i < 0 ? 1e4 + VIS.indexOf(m) : i; };
+const plural = (n, a, b, c) => (n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? b : c);
+const cImg = (p0, sizes, lazy, alt) => { const t = TIGHT[p0.src]; const p = t ? { ...p0, src: t[0], src600: t[0].replace('.webp', '-900.webp'), w: t[1], h: t[2], w6: 900 } : p0; return `<img src="/${esc(p.src)}"${p.src600 ? ` srcset="/${esc(p.src600)} ${p.w6 || 600}w, /${esc(p.src)} ${p.w || 1400}w" sizes="${sizes}"` : ''} width="${p.w || 1200}" height="${p.h || 900}" alt="${esc(alt || p.alt || '')}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">`; };
+const cAcc = (t, body) => `<details class="mp-acc"><summary>${t}<span class="mp-acc__i" aria-hidden="true"></span></summary><div class="mp-acc__b">${body}</div></details>`;
+const cSec = (id, h, text, inner = '') => `<section class="mp-sec" id="${id}" aria-labelledby="${id}-t"><div class="mp-sec__in"><h2 class="mp-sec__t" id="${id}-t">${h}</h2>${text ? `<div class="mp-sec__p">${text}</div>` : ''}</div>${inner}</section>`;
+const studio = (x) => x.photos.find((q) => q.studio && !q.scene) || x.photos[0];
+const FOOT = `<footer class="mp-foot"><p><a href="/">RICCA DESIGNS</a> · Ателье мягкой мебели</p><p>Алматы, ул.&nbsp;Алишера Навои,&nbsp;208/2 · <a href="tel:+77079550808">+7&nbsp;(707)&nbsp;955-08-08</a></p><p class="mp-copy">© 2026 RICCA DESIGNS. Фотографии, тексты, 3D-модели и&nbsp;чертежи принадлежат RICCA DESIGNS. Копирование и&nbsp;использование без письменного разрешения строго запрещены.</p></footer>`;
+const FABSEC = cSec('fabric', 'Ткань', `<p>Велюр, букле, шенилл и&nbsp;экокожа. В&nbsp;шоуруме образцы можно потрогать и&nbsp;сравнить при дневном свете.</p><p class="mp-link"><a href="/tkani">Вся палитра тканей</a></p>`,
+  `<ul class="mp-fab" role="list">${FAB.map((f) => `<li><a href="/#fabric-${f.id}-${f.n}"><img src="/${esc(f.src450 || f.src900)}" width="600" height="600" alt="Ткань: ${esc(f.kind)}, ${esc(f.name.toLowerCase())}" loading="lazy" decoding="async"><span>${esc(f.name)}<small>${esc(f.kind)}</small></span></a></li>`).join('')}</ul>`);
+const ATLSEC = cSec('atelier', 'Сделано в&nbsp;Алматы', `<p>Каждую модель шьём в&nbsp;своём ателье&nbsp;— от&nbsp;первого эскиза до&nbsp;последнего стежка.</p><p class="mp-link"><a href="/#atelier">Подробнее об&nbsp;ателье</a></p>`,
+  `<ol class="mp-atl" role="list">${ATL.map(([n, h, t, s]) => `<li><figure class="mp-ph"><img src="/${s}" width="1000" height="1250" alt="" loading="lazy" decoding="async"></figure><p class="mp-atl__n">${n}</p><h3>${h}</h3><p>${t}</p></li>`).join('')}</ol>`);
+
+function catPage(c) {
+  const u = `${SITE}/${c.slug}`, par = c.parent && CP.find((x) => x.slug === c.parent);
+  const lib = window.RICCA_FABRIC_LIBRARY.types.filter((t) => t.collections.length);
+  const nCol = lib.reduce((s, t) => s + t.collections.length, 0), nClr = lib.reduce((s, t) => s + t.collections.reduce((q, k) => q + k.colours.length, 0), 0);
+  const models = c.cat === 'fabrics' ? [] : VIS.filter((m) => m.category === c.cat && (c.pick !== 'corner' || (m.tags || []).includes('corner'))).sort((a, b) => ord(a) - ord(b));
+  const k = c.cat === 'fabrics' ? `${nCol} ${plural(nCol, 'коллекция', 'коллекции', 'коллекций')} · ${nClr} ${plural(nClr, 'цвет', 'цвета', 'цветов')}` : `Каталог · ${models.length} ${plural(models.length, 'модель', 'модели', 'моделей')}`;
+  /* первый экран: три кадра — студийные фото первых моделей (тот же вырезанный кадр 4:3, что на страницах моделей); у тканей — первые цвета коллекций */
+  const heroImgs = c.cat === 'fabrics'
+    ? ['paddington', 'coco', 'empire'].map((id) => lib.flatMap((t) => t.collections).find((x) => x.id === id)).filter(Boolean)
+      .map((x, i) => `<figure class="mp-ph"><img src="/${esc(x.colours[0].src900)}" srcset="/${esc(x.colours[0].src450)} 700w, /${esc(x.colours[0].src900)} 1400w" sizes="(min-width: 960px) 60vw, 100vw" width="1400" height="1400" alt="Ткань ${esc(x.title)}: ${esc(x.kind.split(':')[0])}"${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async"></figure>`)
+    : [...models].sort((a, b) => (c.pick === 'corner' ? (/Углов/.test(b.subtitle || '') - /Углов/.test(a.subtitle || '')) : 0)).slice(0, 3).map((m, i) => `<figure class="mp-ph is-studio">${cImg(studio(m), '(min-width: 960px) 60vw, 100vw', i > 0, `${m.name} — ${m.subtitle || m.type}`)}</figure>`);
+  const crumbs = [[1, 'Главная', `${SITE}/`], ...(par ? [[2, par.h1.replace(/ на заказ.*$/, ''), `${SITE}/${par.slug}`]] : []), [par ? 3 : 2, c.h1, u]];
+  const ld = [
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: c.h1, description: c.description, url: u, isPartOf: { '@type': 'WebSite', url: `${SITE}/`, name: 'RICCA DESIGNS' }, about: { '@id': `${SITE}/#ricca` },
+      ...(models.length ? { mainEntity: { '@type': 'ItemList', numberOfItems: models.length, itemListElement: models.map((m, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/models/${slug(m)}`, name: m.name })) } } : {}) },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([position, name, item]) => ({ '@type': 'ListItem', position, name, item })) },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+  const grid = models.length ? `<section class="mp-sec mp-rec" id="models" aria-labelledby="models-t"><div class="mp-sec__in"><h2 class="mp-sec__t" id="models-t">${esc(c.models_h)}</h2></div>
+  <ul class="mp-rec__l" role="list">${models.map((m, i) => { const p = studio(m); return `<li><a href="/models/${slug(m)}"><span class="mp-rec__ph"><img src="/${esc(p.src600 || p.src)}" width="600" height="450" alt="${esc(m.name)}"${i < 4 ? '' : ' loading="lazy"'} decoding="async"></span><span class="mp-rec__n">${esc(m.name)}</span>${m.subtitle ? `<span class="mp-rec__s">${esc(m.subtitle)}</span>` : ''}</a></li>`; }).join('')}</ul>
+</section>` : '';
+  const fabrics = c.cat === 'fabrics' ? lib.map((t) => cSec(`t-${t.id}`, esc(t.title), `<p>${t.collections.length} ${plural(t.collections.length, 'коллекция', 'коллекции', 'коллекций')} · ${t.collections.reduce((q, x) => q + x.colours.length, 0)} ${plural(t.collections.reduce((q, x) => q + x.colours.length, 0), 'цвет', 'цвета', 'цветов')}</p>`,
+    `<ul class="mp-fab" role="list">${t.collections.map((x) => { const k0 = x.colours[0]; return `<li><a href="/#fabric-${esc(x.id)}-1"><img src="/${esc(k0.src450 || k0.src900)}"${k0.src240 ? ` srcset="/${esc(k0.src240)} 160w, /${esc(k0.src450)} 700w" sizes="(min-width: 960px) 16vw, 31vw"` : ''} width="700" height="700" alt="Ткань ${esc(x.title)}: ${esc(x.kind.split(':')[0])}" loading="lazy" decoding="async"><span>${esc(x.title)}<small>${esc(x.kind.split(':')[0])} · ${x.colours.length} ${plural(x.colours.length, 'цвет', 'цвета', 'цветов')}</small></span></a></li>`; }).join('')}</ul>`)).join('\n') : '';
+  const kids = CP.filter((x) => x.parent === c.slug);
+  const about = cSec('about', esc(c.about_h), c.intro.map((p) => `<p>${nb(p)}</p>`).join('')
+    + (kids.length ? kids.map((x) => `<p class="mp-link"><a href="/${x.slug}">${esc(x.h1)}</a></p>`).join('') : '')
+    + (c.cfg ? `<p class="mp-link"><a href="/configurator.html#cfg=v1~t.${c.cfg}">Собрать в&nbsp;3D-конструкторе</a></p>` : `<p class="mp-link"><a href="/configurator.html">Примерить ткань в&nbsp;3D</a></p>`));
+  const interest = c.cat === 'sofas' ? 'sofa' : c.cat === 'beds' ? 'bed' : 'other';
+  return `<!doctype html>
+<html lang="ru" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Создано tools/model-pages.mjs из tools/category-pages.json и js/catalog-data.js — правки вручную пропадут при следующем запуске -->
+<title>${esc(c.title)}</title>
+<meta name="description" content="${esc(c.description)}">
+<link rel="canonical" href="${u}">
+<meta property="og:title" content="${esc(c.h1)} — RICCA DESIGNS">
+<meta property="og:description" content="${esc(c.description)}">
+<meta property="og:image" content="${SITE}/${c.cat === 'fabrics' ? 'img/v3/og-image-v3.jpg' : esc(studio(models[0]).src)}">
+<link rel="icon" href="/img/v3/favicon-v3.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/fonts-v3.css">
+<link rel="stylesheet" href="/css/model.css">
+<link rel="stylesheet" href="/css/lead.css">
+<style>/* подпись под названием модели в сетке категории — 2 px под названием, вторичный цвет (DESIGN.md 4.5);
+  вопросы — обычным регистром: длинный вопрос капителью читается тяжело */
+.mp-rec__s { display: block; margin-top: 2px; font-size: 12px; color: var(--ink-2); }
+.mp-accs--qa .mp-acc summary { gap: 16px; padding: 14px 0; font: 400 15px/1.4 var(--sans); letter-spacing: 0; text-transform: none; }</style>
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script src="/js/model.js" defer></script>
+<script src="/js/analytics.js" defer></script>
+<script src="/js/lead.js" defer></script>
+</head>
+<body>
+<header class="mp-top">
+  <a class="mp-top__logo" href="/" aria-label="RICCA DESIGNS — на главную"><b>RD</b><span>RICCA<small>DESIGNS · ALMATY</small></span></a>
+  <a class="mp-top__back" href="${par ? `/${par.slug}` : '/#catalog'}">‹ ${par ? esc(par.h1.replace(/ на заказ.*$/, '')) : 'Каталог'}</a>
+</header>
+<main>
+<div class="mp-hero">
+  <div class="mp-gal" aria-label="${c.cat === 'fabrics' ? 'Ткани' : 'Модели'}" data-gal>${heroImgs.join('')}</div>
+  ${heroImgs.length > 1 ? `<p class="mp-gal__n" aria-hidden="true"><span data-gal-i>1</span> / ${heroImgs.length}</p>` : ''}
+  <div class="mp-info">
+    <p class="mp-k">${k}</p>
+    <h1 class="mp-t">${nb(c.h1)}</h1>
+    <p class="mp-d">${nb(c.lead)}</p>
+    <div class="mp-acts">
+      <a class="mp-btn" href="${WA(c.wa_text)}" target="_blank" rel="noopener">${esc(c.button)}</a>
+      <a class="mp-btn mp-btn--line" href="#${models.length ? 'models' : `t-${lib[0].id}`}">${models.length ? 'Смотреть модели' : 'Смотреть ткани'}</a>
+    </div>
+    <div class="mp-accs mp-accs--qa">${c.faq.map((f) => cAcc(nb(f.q), `<p>${nb(f.a)}</p>`)).join('')}</div>
+  </div>
+</div>
+${grid}
+${fabrics}
+${about}
+${c.cat === 'fabrics' ? '' : FABSEC}
+${ATLSEC}
+<section class="mp-ask mp-ask--lead" id="write" aria-labelledby="ask-t" data-page-name="${esc(c.page_name)}">
+  <h2 class="mp-ask__t" id="ask-t">Оставить заявку</h2>
+  <p class="mp-ask__p">${nb(c.cta)}</p>
+  <div data-lead data-lead-interest="${interest}"></div>
+  <noscript><p class="mp-ask__p">Напишите нам в&nbsp;<a href="${WA(c.wa_text)}">WhatsApp</a>.</p></noscript>
+</section>
+</main>
+${FOOT}
+</body>
+</html>
+`;
+}
+for (const dir of ['ricca', 'dist/RICCA-site']) for (const c of CP) fs.writeFileSync(`${ROOT}${dir}/${c.slug}.html`, catPage(c));
+{ // карта сайта: страницы категорий — сразу после главной, /en и /horeca
+  let s2 = fs.readFileSync(sm, 'utf8').replace(new RegExp(`\\s*<url><loc>https:\\/\\/ricca\\.design\\/(${CP.map((c) => c.slug).join('|')})<\\/loc>[^]*?<\\/url>`, 'g'), '');
+  s2 = s2.replace('</urlset>', CP.map((c) => `  <url><loc>${SITE}/${c.slug}</loc><lastmod>${day}</lastmod><priority>0.8</priority></url>`).join('\n') + '\n</urlset>');
+  fs.writeFileSync(sm, s2);
+}
+console.log('страниц категорий:', CP.length, CP.map((c) => `${c.slug}: ${c.cat === 'fabrics' ? '—' : VIS.filter((m) => m.category === c.cat && (c.pick !== 'corner' || (m.tags || []).includes('corner'))).length}`).join(', '));

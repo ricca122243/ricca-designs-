@@ -136,6 +136,8 @@ TEXT = {
     'Мебель делаем сами&nbsp;— в&nbsp;своём ателье в&nbsp;Алматы, от&nbsp;чертежа до&nbsp;сборки.': 'We make the furniture ourselves&nbsp;— in&nbsp;our own atelier in&nbsp;Almaty, from drawing to&nbsp;assembly.',
     'Фанера и&nbsp;массив дерева. Детали вырезает станок с&nbsp;ЧПУ SCM&nbsp;— точно по&nbsp;чертежу.': 'Plywood and&nbsp;solid wood. Parts are cut on&nbsp;an&nbsp;SCM CNC machine&nbsp;— exactly to&nbsp;the drawing.',
     'В&nbsp;основании&nbsp;— пружины «змейка» или ремни, сверху&nbsp;— упругий пенополиуретан. Мягче или плотнее&nbsp;— решаете вы.': 'Zigzag springs or&nbsp;webbing in&nbsp;the base, resilient foam on&nbsp;top. Softer or&nbsp;firmer&nbsp;— you decide.',
+    'Во&nbsp;многих моделях это Elax (Элакс)&nbsp;— высокоэластичный пенополиуретан группы EGIDA, один из&nbsp;её заводов работает в&nbsp;Караганде. По&nbsp;данным производителя, он на&nbsp;20&nbsp;% эластичнее обычного мебельного ППУ, не&nbsp;проседает и&nbsp;лучше пропускает воздух.': 'In&nbsp;many models it&nbsp;is Elax&nbsp;— a&nbsp;high-resilience polyurethane foam made by&nbsp;the EGIDA group, which has a&nbsp;plant in&nbsp;Karaganda, Kazakhstan. According to&nbsp;the maker, it&nbsp;is 20&nbsp;% more elastic than standard furniture foam, does not sag and breathes better.',
+    'Сайт Elax': 'Elax website',
     'Ткань выбираете в&nbsp;шоуруме, кроим её по&nbsp;лекалам модели.': 'You choose the&nbsp;fabric in&nbsp;the showroom; we cut it&nbsp;to&nbsp;the model’s patterns.',
     'Шьём на&nbsp;промышленных машинах Dürkopp&nbsp;Adler.': 'Sewn on&nbsp;industrial Dürkopp&nbsp;Adler machines.',
     'Ткань без складок, швы по&nbsp;линии. Собираем, проверяем, упаковываем.': 'Fabric without creases, seams in&nbsp;line. We assemble, check and&nbsp;pack.',
@@ -329,6 +331,9 @@ for a, b in reps:
     page = page.replace(a, b)
 # ссылки на конструктор — в английский конструктор (/en/configurator — тот же файл, язык по адресу)
 page = page.replace('href="configurator.html"', 'href="/en/configurator"')
+# страницы категорий (/divany, /krovati …) есть только по-русски — в /en ссылки блока «о нас» открывают окно каталога, как раньше (29 ноября)
+for ru, en in (('/divany', '#catalog/sofas'), ('/krovati', '#catalog/beds'), ('/kresla', '#catalog/armchairs'), ('/pufy', '#catalog/poufs'), ('/tkani', '#catalog/fabrics')):
+    page = page.replace(f'href="{ru}"', f'href="{en}"')
 # JSON-LD — по-английски
 m = re.search(r'(<script type="application/ld\+json">\n)(.*?)(\n</script>)', page, re.S)
 d = json.loads(m.group(2))

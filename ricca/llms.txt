@@ -30,10 +30,12 @@
 ## Страницы
 
 - [Главная: каталог, работы, ателье, вопросы](https://ricca.design/)
-- [Каталог диванов](https://ricca.design/#catalog/sofas)
-- [Каталог кроватей](https://ricca.design/#catalog/beds)
-- [Кресла и пуфы](https://ricca.design/#catalog/armchairs)
-- [Ткани](https://ricca.design/#catalog/fabrics)
+- [Каталог диванов](https://ricca.design/divany)
+- [Угловые диваны](https://ricca.design/uglovye-divany)
+- [Каталог кроватей](https://ricca.design/krovati)
+- [Кресла](https://ricca.design/kresla)
+- [Пуфы и банкетки](https://ricca.design/pufy)
+- [Ткани](https://ricca.design/tkani)
 - [3D-конструктор мебели](https://ricca.design/configurator.html)
 - [English version](https://ricca.design/en)
 
