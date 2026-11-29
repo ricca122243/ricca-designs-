@@ -244,3 +244,28 @@ p { margin: 0; }
 .mp-crumbs a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .mp-crumbs a:active { opacity: .6; }
 @media (hover: hover) { .mp-crumbs a:hover { color: var(--ink); } }
+
+/* ==========================================================================
+   Статьи /stati/<адрес> (29 ноября, «План SEO», этап 5): одна колонка для чтения на токенах страниц моделей.
+   Заголовок статьи и разделов мельче, чем у моделей (там два слова, здесь фраза); абзацы до 62 знаков; маркер списка — знак-квадрат 7 px.
+   ========================================================================== */
+.mp-art__head { padding-bottom: 8px; }
+.mp-art__t { margin: 0 0 18px; font: 300 clamp(34px, 9vw, 56px)/1.06 var(--sans); letter-spacing: -.025em; text-wrap: balance; }
+.mp-art__body { padding: 0 var(--g); }
+.mp-art__s { padding-top: clamp(48px, 8vw, 72px); max-width: 62ch; }
+.mp-art__s h2 { margin: 0 0 16px; font: 300 clamp(26px, 7vw, 36px)/1.15 var(--sans); letter-spacing: -.02em; text-wrap: balance; }
+.mp-art__s p + p, .mp-art__s p + .mp-art__l, .mp-art__l + p { margin-top: 14px; }
+.mp-art__s a:not(.mp-btn) { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.mp-art__l { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.mp-art__l li { position: relative; padding-left: 22px; }
+.mp-art__l li::before { content: ''; position: absolute; left: 0; top: .72em; width: var(--mark); height: var(--mark); background: var(--ink); }
+.mp-art__ph { margin: clamp(40px, 7vw, 64px) 0 0; max-width: 720px; }
+.mp-art__ph img { width: 100%; height: auto; border-radius: var(--r-photo); background: var(--mist); }
+.mp-art__ph--tall { max-width: 480px; }   /* вертикальные и квадратные кадры — без обрезки, но не во весь экран компьютера */
+.mp-art__ph figcaption { margin-top: 8px; font-size: 12px; line-height: 1.45; color: var(--ink-2); }
+.mp-art__s .mp-accs { margin-top: 0; }
+.mp-art__more { display: grid; gap: 2px; margin-top: 4px; }
+@media (min-width: 960px) {
+  .mp-art .mp-info, .mp-art__body { max-width: 860px; margin-inline: auto; padding-inline: 40px; }
+  .mp-art__s p, .mp-art__l { font-size: 16px; line-height: 1.7; }
+}
