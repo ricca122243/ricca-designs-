@@ -260,7 +260,8 @@ p { margin: 0; }
 .mp-art__l li { position: relative; padding-left: 22px; }
 .mp-art__l li::before { content: ''; position: absolute; left: 0; top: .72em; width: var(--mark); height: var(--mark); background: var(--ink); }
 .mp-art__ph { margin: clamp(40px, 7vw, 64px) 0 0; max-width: 720px; }
-.mp-art__ph img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r-photo); background: var(--mist); }
+.mp-art__ph img { width: 100%; height: auto; border-radius: var(--r-photo); background: var(--mist); }
+.mp-art__ph--tall { max-width: 480px; }   /* вертикальные и квадратные кадры — без обрезки, но не во весь экран компьютера */
 .mp-art__ph figcaption { margin-top: 8px; font-size: 12px; line-height: 1.45; color: var(--ink-2); }
 .mp-art__s .mp-accs { margin-top: 0; }
 .mp-art__more { display: grid; gap: 2px; margin-top: 4px; }

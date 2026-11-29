@@ -295,7 +295,7 @@ function artPage(a) {
   const rich = (s) => nb(s).replace(/\[([^\]]+)\]\((\/[^)\s"]*)\)/g, '<a href="$2">$1</a>');
   const plain = (s) => String(s).replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
   const words = [a.lead, ...a.sections.flatMap((s) => [...s.paras, ...(s.list || [])]), ...a.faq.flatMap((f) => [f.q, f.a])].join(' ').split(/\s+/).length;
-  const fig = (im, first) => `<figure class="mp-art__ph"><img src="/${esc(im.path)}" width="${im.w}" height="${im.h}" alt="${esc(im.alt)}"${first ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"><figcaption>${nb(im.caption || im.alt)}</figcaption></figure>`;
+  const fig = (im, first) => `<figure class="mp-art__ph${im.h >= im.w * .95 ? ' mp-art__ph--tall' : ''}"><img src="/${esc(im.path)}" width="${im.w}" height="${im.h}" alt="${esc(im.alt)}"${first ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"><figcaption>${nb(im.caption || im.alt)}</figcaption></figure>`;
   const imgs = a.images || [];
   const others = ART.filter((x) => x.slug !== a.slug);
   const ld = [
