@@ -1,0 +1,378 @@
+<title>Трекер SEO ricca.design</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Press+Start+2P&display=swap">
+<style>
+/* Экран игры в холодных тонах сайта: ледяной фон, пиксельные рамки 3 px, жёсткая тень; один столбец, телефон первым.
+   Карта уровней сверху, по ней ходит пиксельный диван; ниже — квесты уровня со статусами. */
+:root {
+  --bg: #E7ECF2; --screen: #F8FAFD; --ink: #0F1728; --muted: #566175; --edge: #0F1728; --drop: #BAC4D2;
+  --accent: #3554D1; --on: #0F1728;
+  --ok: #37B24D; --work: #339AF0; --key: #F59F00; --next: #9775FA; --skip: #ADB5BD;
+  --pix: 'Press Start 2P', 'Courier New', monospace;
+  --sans: 'Montserrat', 'Helvetica Neue', Arial, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0A0F1D; --screen: #131B2F; --ink: #E7EDF7; --muted: #9BA7BB; --edge: #5D6C8C; --drop: #03060E;
+  --accent: #7D96FF; --on: #0A0F1D;
+  --ok: #51CF66; --work: #4DABF7; --key: #FFB84D; --next: #9775FA; --skip: #8A94A3; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0A0F1D; --screen: #131B2F; --ink: #E7EDF7; --muted: #9BA7BB; --edge: #5D6C8C; --drop: #03060E;
+  --accent: #7D96FF; --on: #0A0F1D;
+  --ok: #51CF66; --work: #4DABF7; --key: #FFB84D; --next: #9775FA; --skip: #8A94A3; color-scheme: dark; }
+
+html, body { background: var(--bg); }
+body { color: var(--ink); font: 400 15px/1.55 var(--sans); -webkit-text-size-adjust: 100%; }
+.wrap { max-width: 760px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 22px 56px; display: grid; gap: 20px; }
+.box { background: var(--screen); border: 3px solid var(--edge); box-shadow: 4px 4px 0 var(--drop); padding: 16px; min-width: 0; }
+.pix { font-family: var(--pix); font-weight: 400; letter-spacing: 0; }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+svg.ic, svg.sofa-svg { display: block; }
+.px-k { fill: var(--ink); } .px-b { fill: var(--accent); } .px-l { fill: var(--screen); } .px-w { fill: var(--on); }
+
+/* Шапка-счёт */
+.hud { display: grid; gap: 14px; }
+.player { font: 400 10px/1.6 var(--pix); color: var(--muted); }
+h1 { font: 400 clamp(18px, 5.4vw, 26px)/1.35 var(--pix); text-wrap: balance; }
+.sub { color: var(--muted); max-width: 52ch; }
+.score { display: grid; gap: 8px; }
+.score-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.score-row b { font: 400 16px/1.4 var(--pix); font-variant-numeric: tabular-nums; }
+.score-row span { font-size: 14px; color: var(--muted); }
+.xp { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px; height: 18px; padding: 3px; border: 3px solid var(--edge); background: var(--bg); }
+.xp i { display: block; background: transparent; }
+.xp i.on { background: var(--ok); }
+.counters { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 620px) { .counters { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.counters li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; align-items: center; }
+.counters b { display: block; font: 400 14px/1.3 var(--pix); font-variant-numeric: tabular-nums; }
+.counters span.l { display: block; font-size: 13px; color: var(--muted); line-height: 1.3; }
+
+/* Значок статуса — цветной пиксельный блок */
+.st { width: 30px; height: 30px; display: grid; place-items: center; border: 3px solid var(--edge); flex: none; }
+.st svg { width: 14px; height: 14px; }
+.st-done { background: var(--ok); } .st-work { background: var(--work); } .st-owner { background: var(--key); }
+.st-next { background: var(--next); } .st-skip { background: var(--skip); }
+
+/* Карта уровней */
+.map { display: grid; gap: 12px; }
+.map-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.map-h h2 { font: 400 12px/1.5 var(--pix); }
+.track { position: relative; padding-top: 34px; }
+.sofa { position: absolute; top: 0; left: 0; width: 48px; height: 27px; transform: translateX(0); }
+.sofa.walk { transition: transform 1.1s steps(9, end); }
+.sofa svg { width: 48px; height: 27px; }
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; position: relative; }
+.tiles::before { content: ""; position: absolute; left: 6%; right: 6%; top: calc(50% - 10px); height: 3px; background: repeating-linear-gradient(90deg, var(--edge) 0 6px, transparent 6px 12px); }
+.tiles li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; justify-items: center; min-width: 0; position: relative; }
+.tile { width: 100%; max-width: 56px; aspect-ratio: 1; display: grid; place-items: center; border: 3px solid var(--edge); background: var(--screen); color: var(--ink); font: 400 12px/1 var(--pix); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.tile:active { transform: translate(2px, 2px); }
+.tile svg { width: 14px; height: 14px; }
+.tile .px-w { fill: currentColor; }
+.t-done { background: var(--ok); color: var(--on); } .t-work { background: var(--work); color: var(--on); } .t-key { background: var(--key); color: var(--on); }
+.tp { font: 400 7px/1.4 var(--pix); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (min-width: 600px) { .tp { font-size: 8px; } .tiles { gap: 10px; } }
+@media (max-width: 370px) { .tp { display: none; } .tiles { gap: 4px; } .tile { font-size: 10px; border-width: 2px; } }
+.now { font-size: 14px; }
+.legend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border: 2px solid var(--edge); display: inline-block; }
+
+/* Фильтры */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.fbtn { min-height: 44px; padding: 0 12px; border: 3px solid var(--edge); background: var(--screen); color: var(--ink); font: 500 14px/1 var(--sans); box-shadow: 3px 3px 0 var(--drop); cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.fbtn b { font: 400 10px/1 var(--pix); margin-left: 6px; font-variant-numeric: tabular-nums; }
+.fbtn[aria-pressed="true"] { background: var(--ink); color: var(--screen); }
+.fbtn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--drop); }
+
+/* Уровни и квесты */
+#levels { display: grid; gap: 20px; }
+.level { display: grid; gap: 10px; scroll-margin-top: 16px; }
+.lv-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tag { font: 400 10px/1 var(--pix); padding: 7px 8px; border: 3px solid var(--edge); background: var(--screen); }
+.lv-done .tag { background: var(--ok); color: var(--on); } .lv-work .tag { background: var(--work); color: var(--on); } .lv-key .tag { background: var(--key); color: var(--on); }
+.lv-st { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lv-name { font: 600 19px/1.3 var(--sans); text-wrap: balance; }
+.lv-goal { color: var(--muted); font-size: 14px; }
+.quests { list-style: none; margin: 4px 0 0; padding: 0; display: grid; }
+.q { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 2px dashed var(--drop); }
+.q:first-child { border-top: 0; padding-top: 4px; }
+.qb { display: grid; gap: 5px; min-width: 0; }
+.qt { font: 600 15px/1.4 var(--sans); overflow-wrap: anywhere; }
+.q-skip .qt { color: var(--muted); }
+.qn { font-size: 14px; color: var(--muted); }
+.qm { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: 13px; color: var(--muted); }
+.ql { font: 400 9px/1.6 var(--pix); color: var(--ink); }
+.qa { font-weight: 500; color: var(--ink); min-height: 24px; display: inline-flex; align-items: center; }
+.btn { justify-self: start; margin-top: 4px; min-height: 44px; padding: 0 16px; border: 3px solid var(--edge); background: var(--key); color: var(--on); font: 400 11px/1 var(--pix); box-shadow: 3px 3px 0 var(--drop); cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--drop); }
+.btn:disabled { opacity: .5; cursor: default; }
+.mark { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 13px; padding: 8px 10px; border: 2px solid var(--edge); background: var(--bg); }
+.linkbtn { border: 0; background: none; padding: 0; min-height: 32px; font: 500 13px/1 var(--sans); color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.empty { display: grid; gap: 8px; justify-items: start; }
+.empty .pix { font-size: 11px; line-height: 1.6; }
+
+/* Ход работы и сроки */
+.log, .terms { display: grid; gap: 12px; }
+.log h2, .terms h2 { font: 400 12px/1.5 var(--pix); }
+.log ol, .terms ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.log li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; font-size: 14px; }
+.log .ld { font: 400 9px/1.9 var(--pix); color: var(--muted); }
+@media (max-width: 380px) { .log li { grid-template-columns: 1fr; gap: 2px; } }
+.terms li { display: grid; gap: 2px; font-size: 14px; }
+.terms li b { font-weight: 600; }
+footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
+.toast { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); max-width: calc(100% - 32px); background: var(--ink); color: var(--screen); border: 3px solid var(--edge); padding: 10px 14px; font-size: 14px; z-index: 20; }
+@media (prefers-reduced-motion: reduce) { .sofa.walk { transition: none; } .tile:active, .fbtn:active, .btn:active { transform: none; } }
+</style>
+
+<div class="wrap">
+  <header class="box hud">
+    <p class="player">Игрок: RICCA DESIGNS</p>
+    <h1>План SEO</h1>
+    <p class="sub">Ваш «План SEO для ricca.design» по уровням. Зелёное уже работает на сайте, жёлтое ждёт вашего шага.</p>
+    <div class="score">
+      <div class="score-row"><b><span id="sc-done">–</span> / <span id="sc-total">–</span></b><span id="sc-pct">пунктов готово</span></div>
+      <div class="xp" id="xp" role="img" aria-label="Загружаю счёт"></div>
+    </div>
+    <ul class="counters">
+      <li><span class="st st-done" data-ic="done"></span><span><b id="c-done">–</b><span class="l">готово</span></span></li>
+      <li><span class="st st-owner" data-ic="owner"></span><span><b id="c-owner">–</b><span class="l">ждут вас</span></span></li>
+      <li><span class="st st-work" data-ic="work"></span><span><b id="c-work">–</b><span class="l">в работе и дальше</span></span></li>
+      <li><span class="st st-skip" data-ic="skip"></span><span><b id="c-skip">–</b><span class="l">не делаем</span></span></li>
+    </ul>
+  </header>
+
+  <section class="box map" aria-label="Карта уровней">
+    <div class="map-h"><h2>Карта</h2><span class="lv-st">нажмите уровень</span></div>
+    <div class="track">
+      <div class="sofa" id="sofa" aria-hidden="true"></div>
+      <ol class="tiles" id="tiles">
+        <li><a class="tile" href="#lv-L0" aria-label="Уровень 0">0</a><span class="tp">–</span></li>
+        <li><a class="tile" href="#lv-L1" aria-label="Уровень 1">1</a><span class="tp">–</span></li>
+        <li><a class="tile" href="#lv-L2" aria-label="Уровень 2">2</a><span class="tp">–</span></li>
+        <li><a class="tile" href="#lv-L3" aria-label="Уровень 3">3</a><span class="tp">–</span></li>
+        <li><a class="tile" href="#lv-L4" aria-label="Уровень 4">4</a><span class="tp">–</span></li>
+        <li><a class="tile" href="#lv-L5" aria-label="Уровень 5">5</a><span class="tp">–</span></li>
+        <li><a class="tile" href="#lv-L6" aria-label="Уровень 6">6</a><span class="tp">–</span></li>
+        <li><a class="tile" href="#lv-LB" aria-label="Сверх плана">+</a><span class="tp">–</span></li>
+      </ol>
+    </div>
+    <p class="now" id="now">Загружаю карту…</p>
+    <ul class="legend">
+      <li><i style="background:var(--ok)"></i>уровень пройден</li>
+      <li><i style="background:var(--work)"></i>идёт работа</li>
+      <li><i style="background:var(--key)"></i>нужен ваш шаг</li>
+    </ul>
+  </section>
+
+  <nav class="filters" aria-label="Показать">
+    <button class="fbtn" type="button" data-f="all" aria-pressed="true">Все<b id="f-all"></b></button>
+    <button class="fbtn" type="button" data-f="owner" aria-pressed="false">Ждут вас<b id="f-owner"></b></button>
+    <button class="fbtn" type="button" data-f="work" aria-pressed="false">В работе<b id="f-work"></b></button>
+    <button class="fbtn" type="button" data-f="done" aria-pressed="false">Готово<b id="f-done"></b></button>
+  </nav>
+
+  <main id="levels">
+    <div class="box empty" id="empty">
+      <p class="pix">Загружаю уровни…</p>
+      <p class="qn">Здесь появятся все пункты плана: этапы 1–6 и то, что сделано сверх плана, у каждого — отметка «готово», «в работе» или «ждёт вас».</p>
+    </div>
+  </main>
+
+  <section class="box log" aria-labelledby="log-h">
+    <h2 id="log-h">Ход работы</h2>
+    <ol id="log"><li><span class="ld">…</span><span class="qn">Загружаю записи.</span></li></ol>
+  </section>
+
+  <section class="box terms" aria-labelledby="terms-h">
+    <h2 id="terms-h">Сроки из плана</h2>
+    <ul>
+      <li><b>Этапы 1–3</b><span class="qn">1–2 недели работы.</span></li>
+      <li><b>Google Бизнес-профиль</b><span class="qn">Сделать можно за один день, первые показы — через 1–3 недели.</span></li>
+      <li><b>Рост в обычной выдаче</b><span class="qn">Обычно 1–3 месяца после появления страниц.</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Отметки обновляет Claude по ходу работы. Пункт «Ждёт вас» можно отметить кнопкой «Я сделал».</p>
+    <p>Обновлено: <span id="upd">–</span>. <a id="plan-link" href="https://claude.ai/artifact/1d947SJwxj2oN5dJ3tsf2H" target="_blank" rel="noopener">Открыть документ плана</a></p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+  // Пиксельные спрайты: k — контур, b — обивка, l — блик, w — значок на цветном блоке
+  const SOFA = ['..kkkkkkkkkkkk..', '.kbbbbbbbbbbbbk.', '.kbllbbbbbbbbbk.', 'kkbbbbbbbbbbbbkk', 'kbkkkkkkkkkkkkbk', 'kbbbbbbbbbbbbbbk', 'kbbbbbbbbbbbbbbk', 'kkkkkkkkkkkkkkkk', '.kk..........kk.'];
+  const ICON = {
+    done: ['.......', '......w', '.....ww', 'w...ww.', 'ww.ww..', '.www...', '..w....'],
+    work: ['w......', 'www....', 'wwwww..', 'wwwwwww', 'wwwww..', 'www....', 'w......'],
+    owner: ['.......', '.ww....', 'w..w...', 'w..wwww', 'w..w.ww', '.ww....', '.......'],
+    next: ['w......', 'wwwww..', 'wwwww..', 'www....', 'w......', 'w......', 'w......'],
+    skip: ['w.....w', '.w...w.', '..w.w..', '...w...', '..w.w..', '.w...w.', 'w.....w'],
+    star: ['...w...', '...w...', 'wwwwwww', '.wwwww.', '..www..', '.ww.ww.', 'w.....w'],
+  };
+  function sprite(rows, cls) {
+    const h = rows.length, w = rows[0].length; let r = '';
+    rows.forEach((row, y) => { for (let x = 0; x < w; x++) if (row[x] !== '.') r += `<rect x="${x}" y="${y}" width="1.02" height="1.02" class="px-${row[x]}"/>`; });
+    return `<svg class="${cls}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${r}</svg>`;
+  }
+  $('#sofa').innerHTML = sprite(SOFA, 'sofa-svg');
+  $$('[data-ic]').forEach((n) => { n.innerHTML = sprite(ICON[n.dataset.ic], 'ic'); });
+  $('#tiles li:last-child .tile').innerHTML = sprite(ICON.star, 'ic');
+
+  const ST = { done: 'Готово', work: 'В работе', owner: 'Ждёт вас', next: 'Следующее', skip: 'Не делаем' };
+  const MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+  const ruDate = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || '')); return m ? `${+m[3]} ${MON[+m[2] - 1]}` : String(s || ''); };
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const safeLink = (u) => (typeof u === 'string' && u.startsWith('https://') ? u : null);
+
+  let db = null, canEdit = false, levels = [], marks = {}, ready = false, sofaAt = 0, firstWalk = true;
+  let filter = 'all';
+  try { filter = localStorage.getItem('seo-tracker-filter') || 'all'; } catch (e) { /* без памяти фильтра */ }
+  if (!['all', 'owner', 'work', 'done'].includes(filter)) filter = 'all';
+
+  function toast(msg) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { t.hidden = true; }, 4000); }
+  function emptyState(title, text) { const box = el('div', 'box empty'); box.append(el('p', 'pix', title)); if (text) box.append(el('p', 'qn', text)); $('#levels').replaceChildren(box); }
+
+  const itemsOf = (lv) => (Array.isArray(lv.items) ? lv.items : []);
+  function levelState(lv) {
+    const left = itemsOf(lv).filter((i) => i.status !== 'done' && i.status !== 'skip');
+    if (!left.length) return 'done';
+    return left.some((i) => i.status === 'work' || i.status === 'next') ? 'work' : 'key';
+  }
+  const passes = (i) => filter === 'all' || (filter === 'owner' && i.status === 'owner') || (filter === 'work' && (i.status === 'work' || i.status === 'next')) || (filter === 'done' && i.status === 'done');
+
+  function placeSofa(idx, walk) {
+    const tiles = $$('#tiles .tile'); const s = $('#sofa'); const t = tiles[idx]; if (!t) return;
+    s.classList.toggle('walk', !!walk);
+    const tr = $('.track').getBoundingClientRect(), r = t.getBoundingClientRect();
+    const x = r.left - tr.left + r.width / 2 - s.offsetWidth / 2;
+    s.style.transform = `translateX(${Math.round(Math.max(0, x))}px)`;
+  }
+
+  async function setMark(id, val, btn) {
+    if (!db) return; btn.disabled = true;
+    try { await db.doc('marks/' + id).set({ done: !!val, at: today() }); toast(val ? 'Отмечено. Проверю и поставлю «Готово».' : 'Отметка снята.'); }
+    catch (e) { btn.disabled = false; toast(e && e.code === 'invalid_argument' ? 'Отмечать может только владелец плана.' : 'Не сохранилось. Попробуйте ещё раз.'); }
+  }
+
+  function quest(i) {
+    const st = ST[i.status] ? i.status : 'next';
+    const li = el('li', 'q q-' + st);
+    const ic = el('span', 'st st-' + st); ic.innerHTML = sprite(ICON[st], 'ic');
+    const b = el('div', 'qb');
+    b.append(el('h3', 'qt', i.title || ''));
+    if (i.note) b.append(el('p', 'qn', i.note));
+    const m = el('div', 'qm'); m.append(el('span', 'ql', ST[st]));
+    if (i.date) m.append(el('span', '', ruDate(i.date)));
+    const L = safeLink(i.link); if (L) { const a = el('a', 'qa', 'Открыть'); a.href = L; a.target = '_blank'; a.rel = 'noopener'; m.append(a); }
+    b.append(m);
+    if (st === 'owner') {
+      const mk = marks[i.id];
+      if (mk && mk.done) {
+        const r = el('div', 'mark'); r.append(el('span', '', `Вы отметили ${ruDate(mk.at)}. Проверю и поставлю «Готово».`));
+        if (canEdit) { const u = el('button', 'linkbtn', 'Снять отметку'); u.type = 'button'; u.addEventListener('click', () => setMark(i.id, false, u)); r.append(u); }
+        b.append(r);
+      } else if (canEdit) {
+        const btn = el('button', 'btn', 'Я сделал'); btn.type = 'button'; btn.addEventListener('click', () => setMark(i.id, true, btn)); b.append(btn);
+      }
+    }
+    li.append(ic, b); return li;
+  }
+
+  function render() {
+    if (!ready) return;
+    const all = levels.flatMap(itemsOf);
+    const cnt = (s) => all.filter((i) => i.status === s).length;
+    const done = cnt('done'), total = all.length - cnt('skip');
+    $('#sc-done').textContent = done; $('#sc-total').textContent = total;
+    $('#sc-pct').textContent = `пунктов готово · ${total ? Math.round((done / total) * 100) : 0} %`;
+    const xp = $('#xp'), N = 24, f = total ? Math.round((done / total) * N) : 0; xp.replaceChildren();
+    for (let k = 0; k < N; k++) xp.append(el('i', k < f ? 'on' : ''));
+    xp.setAttribute('aria-label', `Готово ${done} из ${total}`);
+    $('#c-done').textContent = done; $('#c-owner').textContent = cnt('owner'); $('#c-work').textContent = cnt('work') + cnt('next'); $('#c-skip').textContent = cnt('skip');
+    $('#f-all').textContent = all.length; $('#f-owner').textContent = cnt('owner'); $('#f-work').textContent = cnt('work') + cnt('next'); $('#f-done').textContent = done;
+    $$('.fbtn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === filter)));
+
+    // Карта
+    const tiles = $('#tiles'); tiles.replaceChildren();
+    levels.forEach((lv) => {
+      const st = levelState(lv), its = itemsOf(lv);
+      const n = its.filter((i) => i.status !== 'skip').length, d = its.filter((i) => i.status === 'done').length;
+      const li = el('li'); const a = el('a', 'tile t-' + st); a.href = '#lv-' + lv.id;
+      a.setAttribute('aria-label', `${lv.bonus ? 'Сверх плана' : 'Уровень ' + lv.num}: ${lv.name || ''}, готово ${d} из ${n}`);
+      if (lv.bonus) a.innerHTML = sprite(ICON.star, 'ic'); else a.textContent = String(lv.num ?? '');
+      li.append(a, el('span', 'tp', `${d}/${n}`)); tiles.append(li);
+    });
+    const curIdx = Math.max(0, levels.findIndex((l) => !l.bonus && levelState(l) !== 'done'));
+    const cur = levels[curIdx];
+    const working = all.find((i) => i.status === 'work') || all.find((i) => i.status === 'next');
+    $('#now').textContent = cur ? `Диван стоит на уровне ${cur.num} «${cur.name}».` + (working ? ` Сейчас: ${working.title}.` : '') : '';
+    if (firstWalk) { placeSofa(0, false); void $('#sofa').offsetWidth; firstWalk = false; requestAnimationFrame(() => placeSofa(curIdx, true)); }
+    else placeSofa(curIdx, curIdx !== sofaAt);
+    sofaAt = curIdx;
+
+    // Уровни
+    const main = $('#levels'); main.replaceChildren(); let shown = 0;
+    levels.forEach((lv) => {
+      const its = itemsOf(lv).filter(passes); if (!its.length) return; shown++;
+      const st = levelState(lv), all2 = itemsOf(lv);
+      const n = all2.filter((i) => i.status !== 'skip').length, d = all2.filter((i) => i.status === 'done').length, k = all2.filter((i) => i.status === 'owner').length;
+      const sec = el('section', 'box level lv-' + st); sec.id = 'lv-' + lv.id;
+      const head = el('div', 'lv-head'); head.append(el('span', 'tag', lv.bonus ? 'Сверх плана' : 'Уровень ' + lv.num));
+      head.append(el('span', 'lv-st', st === 'done' ? `Пройден · ${d} из ${n}` : `Готово ${d} из ${n}` + (k ? ` · ждут вас: ${k}` : '')));
+      sec.append(head, el('h2', 'lv-name', lv.name || ''));
+      if (lv.goal) sec.append(el('p', 'lv-goal', lv.goal));
+      const ul = el('ul', 'quests'); its.forEach((i) => ul.append(quest(i))); sec.append(ul); main.append(sec);
+    });
+    if (!shown) emptyState('Здесь пусто', 'В этом фильтре сейчас нет пунктов. Нажмите «Все», чтобы увидеть весь план.');
+  }
+
+  function renderLog(entries) {
+    const ol = $('#log'); ol.replaceChildren();
+    if (!entries.length) { ol.append(el('li', 'qn', 'Записей пока нет.')); return; }
+    entries.slice(0, 30).forEach((e) => { const li = el('li'); li.append(el('span', 'ld', ruDate(e.date)), el('span', '', e.text || '')); ol.append(li); });
+  }
+
+  $$('.fbtn').forEach((b) => b.addEventListener('click', () => {
+    filter = b.dataset.f; try { localStorage.setItem('seo-tracker-filter', filter); } catch (e) { /* ничего */ }
+    if (ready) render(); else $$('.fbtn').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => placeSofa(sofaAt, false), 120); });
+  placeSofa(0, false);
+
+  (async () => {
+    const C = window.claude;
+    db = C && C.use ? await C.use('db') : null;
+    if (!db) { emptyState('План не открылся', 'Пункты плана хранятся в базе Claude. Откройте эту страницу в Claude, войдя в свой аккаунт.'); $('#now').textContent = 'Карта не загрузилась.'; return; }
+    try { const u = await C.use('user'); canEdit = u ? !!(await u.canEdit()) : false; } catch (e) { canEdit = false; }
+    const timer = setTimeout(() => {
+      if (!ready) { emptyState('План пока не загрузился', 'Проверьте интернет и откройте страницу ещё раз.'); $('#now').textContent = 'Карта не загрузилась.'; }
+      else toast('Нет связи: отметки могут быть не самыми свежими.');
+    }, 10000);
+    const fail = () => { clearTimeout(timer); if (!ready) emptyState('План не открылся', 'Откройте страницу ещё раз чуть позже.'); };
+    db.collection('levels').orderBy('order').onSnapshot((s) => {
+      levels = s.docs.map((d) => ({ id: d.id, ...d.data() }));
+      if (!s.metadata.fromCache) clearTimeout(timer);
+      if (!levels.length) { if (!s.metadata.fromCache) emptyState('Уровней пока нет', 'Claude заполнит план — пункты появятся здесь сами.'); return; }
+      ready = true; render();
+    }, fail);
+    db.collection('marks').onSnapshot((s) => { marks = {}; s.docs.forEach((d) => { marks[d.id] = d.data(); }); render(); }, () => {});
+    db.doc('log/main').onSnapshot((s) => { const d = s.exists ? s.data() : null; renderLog(d && Array.isArray(d.entries) ? d.entries : []); }, () => {});
+    db.doc('meta/info').onSnapshot((s) => {
+      const d = s.exists ? s.data() : null; if (!d) return;
+      $('#upd').textContent = ruDate(d.updated);
+      const L = safeLink(d.plan_url); if (L) $('#plan-link').href = L;
+    }, () => {});
+  })();
+})();
+</script>
