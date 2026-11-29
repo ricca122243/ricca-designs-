@@ -1841,6 +1841,15 @@
       if (el) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
       return;
     }
+    /* 29 ноября («План SEO»): у плиток, значков категорий, меню и «Весь каталог» настоящие адреса (/divany, /krovati …) — по ним ходит
+       поисковик; посетитель, как и раньше, получает окно каталога на главной. Новая вкладка (Ctrl/⌘, средняя кнопка) открывает страницу */
+    const cv = e.target.closest('a[data-cat-view]');
+    if (cv && CATS[cv.dataset.catView]) {
+      e.preventDefault();
+      if (menu.open) { menu.classList.remove('is-in'); menu.close(); lock(); }
+      R.go(`#catalog/${cv.dataset.catView}`, cv);
+      return;
+    }
     const a = e.target.closest('a[href^="#"]');
     if (!a) return;
     const h = a.getAttribute('href');

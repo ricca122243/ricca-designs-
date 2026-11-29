@@ -239,3 +239,8 @@ p { margin: 0; }
   .mp-gal--tall .mp-ph { aspect-ratio: 4 / 5; }
   .mp-gal--tall .mp-ph:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
 }
+/* хлебные крошки (29 ноября, «План SEO», этап 3): «Главная / Диваны / Riola» — мелко, вторичным цветом, над видом мебели */
+.mp-crumbs { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-bottom: 14px; font: 400 12px/1.4 var(--sans); color: var(--ink-2); }
+.mp-crumbs a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.mp-crumbs a:active { opacity: .6; }
+@media (hover: hover) { .mp-crumbs a:hover { color: var(--ink); } }

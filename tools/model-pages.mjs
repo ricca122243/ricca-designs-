@@ -96,6 +96,7 @@ function page(m) {
   <div class="mp-gal" aria-label="Фото модели" data-gal>${heroL.map((p, i) => `<figure class="mp-ph${p.studio && !p.scene ? ' is-studio' : ''}"${p.studio && !p.scene ? zoom(p) : ''}>${img(p, '(min-width: 960px) 60vw, 100vw', i > 0)}</figure>`).join('')}</div>
   ${heroL.length > 1 ? `<p class="mp-gal__n" aria-hidden="true"><span data-gal-i>1</span> / ${heroL.length}</p>` : ''}
   <div class="mp-info">
+    <nav class="mp-crumbs" aria-label="Вы здесь"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="${catHref(m.category)}">${catName}</a><span aria-hidden="true">/</span><span aria-current="page">${nm}</span></nav>
     <p class="mp-k">${esc(kind)}${m.subtitle && m.subtitle !== kind ? ` · ${esc(m.subtitle)}` : ''}</p>
     <h1 class="mp-t">${nm}</h1>
     <p class="mp-d">${nb(m.description)}</p>
@@ -245,6 +246,7 @@ function catPage(c) {
   <div class="mp-gal" aria-label="${c.cat === 'fabrics' ? 'Ткани' : 'Модели'}" data-gal>${heroImgs.join('')}</div>
   ${heroImgs.length > 1 ? `<p class="mp-gal__n" aria-hidden="true"><span data-gal-i>1</span> / ${heroImgs.length}</p>` : ''}
   <div class="mp-info">
+    <nav class="mp-crumbs" aria-label="Вы здесь"><a href="/">Главная</a><span aria-hidden="true">/</span>${par ? `<a href="/${par.slug}">${esc(par.h1.replace(/ на заказ.*$/, ''))}</a><span aria-hidden="true">/</span>` : ''}<span aria-current="page">${esc(c.h1.replace(/ (на заказ|для мягкой мебели).*$/, ''))}</span></nav>
     <p class="mp-k">${k}</p>
     <h1 class="mp-t">${nb(c.h1)}</h1>
     <p class="mp-d">${nb(c.lead)}</p>
