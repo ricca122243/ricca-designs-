@@ -51,6 +51,8 @@ a { color: inherit; text-underline-offset: 3px; }
 .screen { position: relative; aspect-ratio: 4 / 3; width: 100%; overflow: hidden; background: #0B1220; border: 3px solid #05080F; }
 .screen canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; cursor: pointer; touch-action: manipulation; }
 .chin { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; color: #8B95A8; font: 400 8px/1 var(--pix); }
+.mot { margin-left: auto; min-height: 32px; padding: 0 8px; border: 2px solid #5D6C8C; background: #2C3447; color: #DCE3EC; font: 400 8px/1 var(--pix); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mot[aria-pressed="true"] { background: #3554D1; border-color: #7D96FF; color: #FFFFFF; }
 .led { width: 8px; height: 8px; background: #51CF66; box-shadow: 0 0 6px #51CF66; }
 .led.off { background: #F59F00; box-shadow: 0 0 6px #F59F00; }
 .plaque { position: absolute; left: 50%; top: 4.2%; transform: translateX(-50%); width: 34%; text-align: center; pointer-events: none; color: #E7EDF7; font: 400 clamp(6px, 1.55vw, 11px)/1.5 var(--pix); text-shadow: 1px 1px 0 #05080F; }
@@ -153,9 +155,10 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
           <canvas id="cv" width="320" height="240" role="img" aria-label="Пиксельный офис: сотрудники за компьютерами"></canvas>
           <div class="plaque" id="plaque" aria-hidden="true"></div>
           <div class="bubbles" id="bubbles"></div>
+          <span class="ntag boss" id="wtag" hidden>Claude</span>
           <noscript><div class="nojs">Для офиса нужен JavaScript</div></noscript>
         </div>
-        <div class="chin"><span>RICCA OS</span><span id="clock">--:--</span><span class="led" id="led" title="Связь с базой"></span></div>
+        <div class="chin"><span>RICCA OS</span><span id="clock">--:--</span><button class="mot" id="mot" type="button" aria-pressed="true">Движение</button><span class="led" id="led" title="Связь с базой"></span></div>
       </section>
 
       <div class="pult">
@@ -203,6 +206,9 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const W = 320, H = 240, COLS = 5, ROWS = 3, PER = COLS * ROWS, CW = 64, CH = 56, FY = 72;
   const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* движение: по умолчанию выключено, если на телефоне включено «Уменьшение движения»; кнопка «Движение» под экраном включает его вручную */
+  let MOTION = !REDUCED;
+  try { const v = localStorage.getItem('office-motion'); if (v === '1' || v === '0') MOTION = v === '1'; } catch (e) { /* без памяти */ }
 
   const ROOMS = [
     { n: 0, name: 'Штаб', sub: 'Claude и помощники' },
@@ -287,12 +293,12 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
     if (st === 'work') {
       px('#10233F', sx, sy, sw, sh);
       const cols = ['#7FB2FF', '#9BE7C4', '#FFD479', '#C7A6FF'];
-      for (let r = 0; r < 4; r++) { const k = (r + (REDUCED ? 0 : t)) | 0, len = 4 + ((seed >> (r * 3 + (k % 5))) % 12); px(cols[(k + r) % 4], sx + 1 + (k % 3), sy + 1 + r * 3, Math.min(len, sw - 3), 1); }
-      if (REDUCED || t % 2) px('#E7EDF7', sx + sw - 3, sy + sh - 3, 2, 2);
+      for (let r = 0; r < 4; r++) { const k = (r + (MOTION ? t : 0)) | 0, len = 4 + ((seed >> (r * 3 + (k % 5))) % 12); px(cols[(k + r) % 4], sx + 1 + (k % 3), sy + 1 + r * 3, Math.min(len, sw - 3), 1); }
+      if (!MOTION || t % 2) px('#E7EDF7', sx + sw - 3, sy + sh - 3, 2, 2);
     } else if (st === 'check') {
       px('#1E6B3A', sx, sy, sw, sh); const c = '#E9F8EE';
       px(c, sx + 5, sy + 6, 2, 2); px(c, sx + 7, sy + 8, 2, 2); px(c, sx + 9, sy + 6, 2, 2); px(c, sx + 11, sy + 4, 2, 2); px(c, sx + 13, sy + 2, 2, 2);
-      if (!REDUCED && t % 4 < 2) { g.strokeStyle = '#51CF66'; g.lineWidth = 1; g.strokeRect(sx + .5, sy + .5, sw - 1, sh - 1); }
+      if (MOTION && t % 4 < 2) { g.strokeStyle = '#51CF66'; g.lineWidth = 1; g.strokeRect(sx + .5, sy + .5, sw - 1, sh - 1); }
     } else if (st === 'wait') {
       px('#8A6A10', sx, sy, sw, sh); const c = '#FFF4DB';
       px(c, sx + 7, sy + 1, 6, 2); px(c, sx + 11, sy + 3, 2, 2); px(c, sx + 9, sy + 5, 2, 2); px(c, sx + 9, sy + 9, 2, 2);
@@ -304,21 +310,82 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
     px('#D9DFE7', x + 23, y + 21, 18, 1);
     if (a.boss) { px('#F2F0D8', x + 46, y + 18, 4, 4); px('#C8A15A', x + 47, y + 16, 2, 2); }   // кружка руководителя
     /* сотрудник со спины */
-    const sleep = st === 'idle', bob = !REDUCED && st === 'work' && t % 2 ? 1 : 0;
-    const hx = x + 27, hy = y + 20 + (sleep ? 3 : 0) + bob;
-    px(hair, hx, hy, 10, 9); px(hair, hx + 1, hy - 1, 8, 1); px(skin, hx + 3, hy + 9, 4, 2);
+    /* сотрудник со спины. Движения крупные (2–6 точек), иначе на телефоне их не видно; фаза сдвинута по имени, чтобы не двигались хором */
+    const M = MOTION, ph = (t + (seed % 24)) | 0, sleep = st === 'idle';
+    let dy = 0, dx = 0;
+    if (M && sleep) dy = ph % 16 < 8 ? 0 : 1;                                   // дышит во сне
+    if (M && st === 'work') dy = t % 2;                                          // кивает в такт печати
+    if (M && st === 'wait') dx = [0, 0, -2, -2, 0, 0, 2, 2][(ph >> 2) % 8];      // оглядывается
+    if (st === 'done') dy = -1;                                                  // откинулся на спинку
+    const hx = x + 27 + dx, hy = y + 20 + (sleep ? 3 : 0) + dy;
+    px(hair, hx, hy, 10, 9); px(hair, hx + 1, hy - 1, 8, 1); px(skin, x + 30, hy + 9, 4, 2);
     if (!sleep) { px(skin, hx - 1, hy + 4, 1, 2); px(skin, hx + 10, hy + 4, 1, 2); }
-    const by = y + 31 + bob;
+    const sway = M && st === 'work' ? (t >> 1) % 2 : (M && sleep && ph % 16 >= 8 ? 1 : 0);
+    const by = y + 31 + sway;
     px(shirt, x + 23, by, 18, 10); px('rgba(0,0,0,.18)', x + 31, by + 1, 2, 9);
-    if (st === 'work') { const k = REDUCED ? 0 : t % 2; px(shirt, x + 20, by + 1 - k, 3, 5); px(shirt, x + 41, by + k, 3, 5); px(skin, x + 20, by - k, 3, 1); px(skin, x + 41, by - 1 + k, 3, 1); }
-    else if (st === 'check' || st === 'wait') { px(shirt, x + 41, by - 8, 3, 9); px(skin, x + 41, by - 10, 3, 2); }   // рука вверх: «проверьте меня»
-    else { px(shirt, x + 21, by + 2, 3, 6); px(shirt, x + 40, by + 2, 3, 6); }
+    if (st === 'work') {                       // печатает: локти по очереди
+      const k = M ? t % 2 : 0;
+      px(shirt, x + 20, by + 1 - 2 * k, 3, 5); px(shirt, x + 41, by - 1 + 2 * k, 3, 5);
+      px(skin, x + 20, by - 2 * k, 3, 1); px(skin, x + 41, by - 2 + 2 * k, 3, 1);
+      if (M && ph % 30 < 5) { px('#FFD479', hx + 12, hy - 9, 4, 4); px('#FFFFFF', hx + 13, hy - 8, 1, 1); px('#8C97A8', hx + 13, hy - 5, 2, 1); }   // лампочка: идея
+    } else if (st === 'check') {               // машет рукой: «проверьте меня»
+      const up = !M || (ph >> 1) % 2 === 0;
+      if (up) { px(shirt, x + 41, by - 8, 3, 9); px(skin, x + 41, by - 11, 3, 3); }
+      else { px(shirt, x + 42, by - 6, 3, 7); px(shirt, x + 44, by - 9, 3, 4); px(skin, x + 46, by - 12, 3, 3); }
+      px(shirt, x + 21, by + 2, 3, 6);
+    } else if (st === 'wait') {                // рука вверх и знак вопроса над головой
+      px(shirt, x + 41, by - 8, 3, 9); px(skin, x + 41, by - 11, 3, 3); px(shirt, x + 21, by + 2, 3, 6);
+      const qx = hx + 3, qy = hy - 13 + (M ? ((ph >> 2) % 2) * 2 : 0), q = '#FFD479';
+      px(q, qx, qy, 4, 1); px(q, qx + 3, qy + 1, 1, 2); px(q, qx + 1, qy + 3, 2, 1); px(q, qx + 1, qy + 4, 1, 1); px(q, qx + 1, qy + 6, 1, 1);
+    } else if (st === 'done') {                // отдыхает и иногда пьёт кофе
+      px(shirt, x + 21, by + 2, 3, 6);
+      if (M && ph % 36 < 8) { px(shirt, x + 40, by - 4, 3, 7); px('#F2F0D8', x + 39, hy + 6, 4, 4); px('#C8A15A', x + 40, hy + 5, 2, 1); }
+      else { px(shirt, x + 40, by + 2, 3, 6); if (!a.boss) px('#F2F0D8', x + 46, y + 18, 4, 4); }
+    } else { px(shirt, x + 21, by + 2, 3, 6); px(shirt, x + 40, by + 2, 3, 6); }
     /* кресло */
     px('#2A3245', x + 24, by + 6, 16, 10); px('#3A4356', x + 25, by + 7, 14, 2); px('#2A3245', x + 31, by + 16, 2, 4); px('#2A3245', x + 26, by + 20, 12, 1); px('#141A26', x + 26, by + 21, 2, 1); px('#141A26', x + 36, by + 21, 2, 1);
     if (a.boss) px('#FFD479', x + 30, by + 9, 4, 2);
-    if (sleep && !REDUCED) { const zz = (t + (seed % 8)) % 12; if (zz < 9) { const zx = hx + 11 + (zz >> 1), zy = hy - 2 - zz; px('#B9C4D6', zx, zy, 3, 1); px('#B9C4D6', zx + 1, zy + 1, 1, 1); px('#B9C4D6', zx, zy + 2, 3, 1); } }
-    if (sel) { const k = REDUCED ? 0 : (t % 2); const ax = hx + 3, ay = y - 6 + k; px('#FFFFFF', ax, ay, 5, 1); px('#FFFFFF', ax + 1, ay + 1, 3, 1); px('#FFFFFF', ax + 2, ay + 2, 1, 1);
+    if (sleep && M) {                          // три «Z» поднимаются над головой
+      for (let k = 0; k < 3; k++) { const zt = (ph + k * 8) % 24; if (zt > 17) continue; const zx = hx + 10 + (zt >> 2), zy = hy - 3 - zt, c = zt > 11 ? '#8C97A8' : '#DCE3EC';
+        px(c, zx, zy, 4, 1); px(c, zx + 2, zy + 1, 1, 1); px(c, zx + 1, zy + 2, 1, 1); px(c, zx, zy + 3, 4, 1); }
+    }
+    if (sel) { const k = M ? (t % 2) : 0; const ax = hx + 3, ay = y - 6 + k; px('#FFFFFF', ax, ay, 5, 1); px('#FFFFFF', ax + 1, ay + 1, 3, 1); px('#FFFFFF', ax + 2, ay + 2, 1, 1);
       g.strokeStyle = '#FFD479'; g.lineWidth = 1; g.strokeRect(x + 4.5, y + .5, CW - 9, CH - 2); }
+  }
+
+  /* Гость в комнате: если здесь кто-то работает или ждёт проверки — заходит Claude с бумагами и обходит их столы;
+     если все спят — по полу ездит робот-пылесос */
+  const LANE = 220;
+  function drawPerson(x, y, dir, step) {      // Claude сбоку, 12 × 18 точек; step −1 — стоит
+    const hair = '#1B2C6B', skin = SKIN[0], shirt = '#3554D1', pants = '#2A3245';
+    px('rgba(15, 23, 40, .2)', x - 5, y + 17, 11, 2);
+    px(hair, x - 3, y, 7, 3); px(skin, x - 3, y + 3, 7, 4); px(hair, dir > 0 ? x - 3 : x + 2, y + 2, 2, 3); px('#0F1728', dir > 0 ? x + 2 : x - 2, y + 4, 1, 1);
+    px(shirt, x - 3, y + 7, 7, 6);
+    px('#FFFFFF', dir > 0 ? x + 3 : x - 6, y + 8, 3, 4); px(skin, dir > 0 ? x + 2 : x - 3, y + 10, 2, 2);   // бумаги с задачей
+    if (step === 0) { px(pants, x - 4, y + 13, 3, 4); px(pants, x + 2, y + 13, 3, 4); }
+    else if (step === 1) { px(pants, x - 2, y + 13, 3, 4); px(pants, x, y + 13, 3, 4); }
+    else { px(pants, x - 3, y + 13, 3, 4); px(pants, x + 1, y + 13, 3, 4); }
+    px('#141A26', step === 0 ? x - 4 : x - 3, y + 17, 3, 1); px('#141A26', step === 0 ? x + 2 : x + 1, y + 17, 3, 1);
+  }
+  function drawWalker(t) {
+    const r = curRoom(), tag = $('#wtag'); tag.hidden = true; if (!r) return;
+    const act = pageItems().map((a, i) => ({ a, i })).filter(({ a }) => ['work', 'check', 'wait'].includes(stateOf(a.id)));
+    if (r.n === 0 || !act.length) {           // робот-пылесос
+      const span = W - 40, p = MOTION ? (t * 2) % (span * 2) : 0, x = 20 + (p < span ? p : span * 2 - p), dir = p < span ? 1 : -1;
+      px('rgba(15, 23, 40, .2)', x - 7, 237, 15, 2); px('#3A4356', x - 7, 232, 14, 5); px('#596479', x - 6, 231, 12, 1); px(t % 4 < 2 ? '#51CF66' : '#2B8A3E', x + (dir > 0 ? 4 : -5), 233, 2, 1);
+      return;
+    }
+    const pts = [-14, ...act.map(({ i }) => (i % COLS) * CW + 46), W + 14], SPEED = 2, STOP = 18;
+    let x = pts[1], moving = false, dir = 1;
+    if (MOTION) {
+      const legs = []; let total = 0;
+      for (let k = 0; k < pts.length - 1; k++) { const d = Math.max(1, Math.abs(pts[k + 1] - pts[k]) / SPEED), stop = k < pts.length - 2 ? STOP : 24; legs.push({ from: pts[k], to: pts[k + 1], d, stop }); total += d + stop; }
+      let tt = t % total;
+      for (const L of legs) { if (tt < L.d) { x = L.from + (L.to - L.from) * (tt / L.d); moving = true; dir = L.to > L.from ? 1 : -1; break; } tt -= L.d; if (tt < L.stop) { x = L.to; break; } tt -= L.stop; }
+    }
+    if (x < -8 || x > W + 8) return;
+    drawPerson(Math.round(x), LANE, dir, moving ? (t >> 1) % 2 : -1);
+    tag.hidden = false; tag.style.left = `${(x / W) * 100}%`; tag.style.top = `${((LANE - 1) / H) * 100}%`;
   }
 
   const stateOf = (id) => (states[id] && ST[states[id].state] ? states[id].state : 'idle');
@@ -330,6 +397,7 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
     $('#clock').textContent = `Алматы ${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
     drawRoomBack(sky, frame);
     pageItems().forEach((a, i) => drawDesk(a, (i % COLS) * CW, FY + Math.floor(i / COLS) * CH, stateOf(a.id), selected === a.id, frame));
+    drawWalker(frame);
     const r = cv.getBoundingClientRect(), dpr = Math.min(3, window.devicePixelRatio || 1);
     const tw = Math.max(W, Math.round(r.width * dpr)), th = Math.max(H, Math.round(r.height * dpr));
     if (cv.width !== tw || cv.height !== th) { cv.width = tw; cv.height = th; }
@@ -488,9 +556,13 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
   /* ---------- Анимация: 6 кадров в секунду, только когда экран виден ---------- */
   let visible = true, timer = null;
   new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe($('#screen'));
-  function tick() { if (visible && !document.hidden) { frame++; paint(); } }
-  if (!REDUCED) timer = setInterval(tick, 166);
-  setInterval(() => { if (REDUCED) paint(); }, 30000);
+  function tick() { if (MOTION && visible && !document.hidden) { frame++; paint(); } }
+  timer = setInterval(tick, 166);
+  setInterval(() => { if (!MOTION) paint(); }, 30000);
+  const mot = $('#mot');
+  const setMot = (v) => { MOTION = v; mot.setAttribute('aria-pressed', String(v)); mot.textContent = v ? 'Движение: вкл' : 'Движение: выкл'; try { localStorage.setItem('office-motion', v ? '1' : '0'); } catch (e) { /* ничего */ } paint(); };
+  mot.addEventListener('click', () => setMot(!MOTION)); setMot(MOTION);
+  if (REDUCED && !MOTION) setTimeout(() => toast('Офис стоит: на телефоне включено «Уменьшение движения». Нажмите «Движение» под экраном.'), 1500);
 
   /* ---------- Данные ---------- */
   function build(list) {
