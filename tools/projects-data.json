@@ -13,12 +13,13 @@
       "slug": "office",
       "dir": "img/objects/office",
       "prefix": "office-",
-      "cover": "01",
+      "cover": "16",
       "home": {
         "title": "Офис в Esentai City",
         "line": "Диван со стёжкой, кожаные кресла и полукресла",
         "link": "Подробнее",
         "strip": [
+          "16",
           "01",
           "03",
           "02",
@@ -72,6 +73,7 @@
             "name": "Лаунж",
             "text": "Диван, низкое кресло и шезлонг стоят вокруг круглых столиков, полукресла — у овального стола. Стёжка на пуговицах собирает скруглённую спинку и сиденье дивана в мягкий рельеф. У низкого кресла чёрная кожа лежит свободными складками. Подушка шезлонга набрана из поперечных валиков. На полукреслах кожа натянута ровно по круглому сиденью и спинке-дуге.",
             "photos": [
+              "01",
               "04",
               "03",
               "02"
@@ -176,6 +178,13 @@
           "fx": 50,
           "fy": 70,
           "altEn": "Private office: an executive chair in brown leather behind a light desk, a visitor chair in the foreground"
+        },
+        "16": {
+          "alt": "Лаунж офиса в Esentai City: коричневый диван со стёжкой на фоне подсвеченных стеллажей, на диване трое гостей",
+          "caption": "Лаунж офиса в Esentai City",
+          "fx": 45,
+          "fy": 78,
+          "altEn": "The lounge of an office in Esentai City: a brown button-tufted sofa against lit shelving, three guests on the sofa"
         }
       },
       "horecaHero": [
@@ -194,7 +203,7 @@
     "lead": {
       "date": "2026-11-30",
       "project": "office",
-      "photo": "02",
+      "photo": "16",
       "href": "/projects/office.html",
       "tag": "Проекты",
       "title": "Новый проект в Esentai City",
