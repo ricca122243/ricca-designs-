@@ -2,8 +2,9 @@
    Работает, только когда у <html> есть data-ny — его ставит js/season.js с 1 декабря по 14 января (заранее — ?ny=1).
    Первый экран сайта — заголовок и линейные рисунки категорий на светлом (зимой — светло-голубом) фоне. Поэтому:
    1) поздравление над заголовком: до праздника «С наступающим 2027», после 1 января «С Новым 2027 годом»;
-   2) снежинки тонкой линией 1,1 px, тем же чернилом, что рисунки категорий, — медленно падают и чуть поворачиваются.
-      Прозрачные (0,12–0,3), их немного: 10–26 по площади экрана; лежат под текстом и рисунками, к низу блока сходят на нет.
+   2) снежинки тонкой линией 1,1 px, тем же чернилом, что рисунки категорий, — медленно падают и чуть поворачиваются;
+      с 30 ноября долетают до низа блока и ложатся в сугроб, по которому ездит ратрак (см. блок «сугроб и ратрак» ниже).
+      Прозрачные (0,12–0,3), их немного: 10–26 по площади экрана; лежат под текстом и рисунками.
       Холст 2D (не WebGL). Если на первом экране фото (?hero=1|2), снег — мягкие белые точки над фото, под текстом.
    Бесконечное движение — то же исключение, что смена кадров первого экрана (DESIGN.md, 3.2, п. 10): снег стоит, когда блок
    прокручен, вкладка в фоне или нажата пауза кадров; при «меньше движения» снега нет. Стартует после того, как рисунки
@@ -47,6 +48,121 @@
     g.fillStyle = rg; g.fillRect(0, 0, SP, SP);
   }
   const ink = getComputedStyle(box).color || '#0A0A0A';
+  const paper = getComputedStyle(document.body).backgroundColor || '#EDF3FA';
+
+  /* ---------- сугроб и ратрак (30 ноября, владелец: «анимацию снега и вездехода, который очищает снег снизу… плавно, качественно»).
+     Только на первом экране без фото. Снежинки, долетев до низа блока, ложатся в сугроб (под категориями — своя полоса земли,
+     css/home.css). Раз в 10–16 с по низу проезжает ратрак — линейный рисунок тем же чернилом и той же линией, что рисунки
+     категорий: отвал впереди сгребает снег в валик, с валика летят крошки, сзади остаётся укатанная полоса с «вельветом».
+     Туда и обратно по очереди; вечером (с 17 до 8 по Алматы) светит фарами. Колёса и гусеница крутятся по пройденному пути. */
+  const G = photo ? null : { step: 3, h: [], groom: [], base: 3, max: 20, car: null, wait: 4, dir: 1, puffs: [], bits: [], berm: 0, puffT: 0, seed: Math.random() * 100 };
+  const night = () => { let hr = new Date().getHours(); try { hr = +new Intl.DateTimeFormat('en', { timeZone: 'Asia/Almaty', hour: 'numeric', hour12: false }).format(new Date()) % 24; } catch (e) { /* местное время */ } return hr >= 17 || hr < 8; };
+  function gInit() {
+    const n = Math.ceil(W / G.step) + 2, sd = G.seed;
+    G.max = W < 600 ? 15 : 20;
+    G.h = Array.from({ length: n }, (_, i) => G.base + 3 + 3.2 * (1 + Math.sin(i * 0.11 + sd)) + 2.2 * (1 + Math.sin(i * 0.37 + sd * 2.3)) * 0.5);
+    G.groom = new Array(n).fill(0); G.car = null; G.bits.length = 0; G.puffs.length = 0; G.berm = 0;
+  }
+  const col = (x) => Math.max(0, Math.min(G.h.length - 1, Math.round(x / G.step)));
+  const gH = (x) => { const f = x / G.step, i = Math.max(0, Math.min(G.h.length - 2, Math.floor(f))), k = Math.min(1, Math.max(0, f - i)); return G.h[i] * (1 - k) + G.h[i + 1] * k; };
+  function gAdd(x, amt, w) {   // насыпать снег горкой шириной w px
+    const c0 = col(x - w), c1 = col(x + w);
+    for (let c = c0; c <= c1; c++) { const d = (c * G.step - x) / w; const add = amt * Math.max(0, 1 - d * d); G.h[c] = Math.min(G.max, G.h[c] + add); if (G.h[c] > G.base + 2.5) G.groom[c] *= 0.97; }
+  }
+  const S = () => (W < 600 ? 0.72 : W < 1000 ? 0.86 : 1);   // масштаб ратрака: 72 px на телефоне, 100 px на компьютере
+  function gUpdate(dt) {
+    if (!dt) return;
+    if (Math.random() < dt * 1.6) gAdd(rnd(0, W), 0.5, rnd(6, 16));   // мелкий снег, которого не видно глазом, — сугроб растёт сам
+    for (let c = 0; c < G.groom.length; c++) if (G.groom[c] > 0) G.groom[c] = Math.max(0, G.groom[c] - dt * 0.012);
+    const s = S(), half = 50 * s;
+    if (!G.car) {
+      G.wait -= dt;
+      if (G.wait <= 0) G.car = { x: G.dir > 0 ? -half - 30 : W + half + 30, v: 0, dist: 0, bx: null, tx: null };
+    } else {
+      const c = G.car, vmax = Math.max(34, Math.min(80, W / 16));
+      c.v += (vmax - c.v) * Math.min(1, dt * 1.2);   // плавный разгон
+      const dx = c.v * dt; c.x += dx * G.dir; c.dist += dx;
+      const bx = c.x + G.dir * 47 * s, tx = c.x - G.dir * 42 * s;
+      if (c.bx != null) {   // отвал: всё, что выше укатанного слоя, уходит в валик
+        const a = Math.min(c.bx, bx), b = Math.max(c.bx, bx);
+        for (let k = col(a); k <= col(b); k++) { const over = G.h[k] - G.base; if (over > 0) { G.berm += over * G.step; G.h[k] = G.base; } }
+      }
+      if (c.tx != null) { const a = Math.min(c.tx, tx), b = Math.max(c.tx, tx); for (let k = col(a); k <= col(b); k++) { G.h[k] = G.base; G.groom[k] = 1; } }
+      c.bx = bx; c.tx = tx;
+      const lose = G.berm * Math.min(1, dt * 0.35); G.berm -= lose;   // часть валика уходит по краям отвала
+      if (G.berm > 30 && Math.random() < dt * Math.min(28, G.berm / 6)) {   // крошки с валика
+        G.bits.push({ x: bx + G.dir * rnd(0, 6) * s, y: H - G.base - rnd(4, 12) * s, vx: G.dir * rnd(18, 55), vy: -rnd(25, 70), r: rnd(0.7, 1.5), life: 0 });
+      }
+      G.puffT -= dt;
+      if (G.puffT <= 0) { G.puffT = 0.42; G.puffs.push({ x: c.x - G.dir * 24 * s, y: H - G.base - 41 * s, r: 1.4 * s + 0.6, life: 0, vx: -G.dir * rnd(4, 9) }); }
+      if ((G.dir > 0 && c.x - half > W + 40) || (G.dir < 0 && c.x + half < -40)) { G.car = null; G.wait = rnd(10, 16); G.dir = -G.dir; G.berm = 0; }
+    }
+    for (const b of G.bits) { b.life += dt; b.vy += 160 * dt; b.x += b.vx * dt; b.y += b.vy * dt; const gy = H - gH(b.x); if (b.y >= gy) { gAdd(b.x, 0.25, 4); b.life = 9; } }
+    G.bits = G.bits.filter((b) => b.life < 3);
+    for (const p of G.puffs) { p.life += dt; p.y -= 9 * dt; p.x += p.vx * dt; p.r += 2.4 * dt; }
+    G.puffs = G.puffs.filter((p) => p.life < 1.6);
+  }
+  function gDraw() {
+    const s = S(), c = G.car, n = G.h.length;
+    /* валик перед отвалом — горка, которая едет вместе с ним */
+    const bh = c ? Math.min(13 * s, Math.sqrt(G.berm) * 0.55) : 0, bx = c ? c.x + G.dir * 49 * s : 0, bw = 7 + bh * 1.6;
+    const top = (i) => { const x = i * G.step; let h = G.h[i]; if (bh > 0.5) { const d = (x - bx) * G.dir; if (d > -2 && d < bw) h += bh * Math.cos(((d + 2) / (bw + 2)) * Math.PI / 2); } return H - h; };
+    ctx.beginPath(); ctx.moveTo(0, H + 2); ctx.lineTo(0, top(0));
+    for (let i = 1; i < n; i++) { const x0 = (i - 1) * G.step, x1 = i * G.step; ctx.quadraticCurveTo(x0, top(i - 1), (x0 + x1) / 2, (top(i - 1) + top(i)) / 2); }
+    ctx.lineTo(W, top(n - 1)); ctx.lineTo(W, H + 2); ctx.closePath();
+    ctx.globalAlpha = 1; ctx.fillStyle = 'rgba(255,255,255,0.94)'; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(0, top(0));
+    for (let i = 1; i < n; i++) { const x0 = (i - 1) * G.step, x1 = i * G.step; ctx.quadraticCurveTo(x0, top(i - 1), (x0 + x1) / 2, (top(i - 1) + top(i)) / 2); }
+    ctx.strokeStyle = ink; ctx.lineWidth = 1.1; ctx.globalAlpha = 0.32; ctx.stroke();
+    /* «вельвет» укатанной полосы — частые короткие штрихи, со временем заносит снегом */
+    ctx.beginPath();
+    for (let i = 0; i < n; i += 1) if (G.groom[i] > 0.04 && i % 2 === 0) { const x = i * G.step, y = H - G.h[i]; ctx.moveTo(x, y + 1.2); ctx.lineTo(x, y + 1.2 + 2.6 * G.groom[i]); }
+    ctx.globalAlpha = 0.22; ctx.lineWidth = 1; ctx.stroke();
+    ctx.globalAlpha = 1;
+    if (c) car(c.x, H - G.base + Math.sin(c.dist * 0.16) * 0.35, G.dir, c.dist, s);
+    /* дым и крошки */
+    ctx.lineWidth = 1; ctx.strokeStyle = ink;
+    for (const p of G.puffs) { ctx.globalAlpha = 0.28 * (1 - p.life / 1.6); ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.fillStyle = ink;
+    for (const b of G.bits) { ctx.globalAlpha = 0.38; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); }
+    ctx.globalAlpha = 1;
+  }
+  /* ратрак, вид сбоку: локальные координаты 100 × 50, низ гусеницы — y = 0, перед — справа (x > 0) */
+  function car(cx, gy, dir, dist, s) {
+    const lw = 1.35 / s, d = dist / s;
+    ctx.save(); ctx.translate(cx, gy); ctx.scale(dir * s, s);
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = ink; ctx.fillStyle = paper; ctx.lineWidth = lw;
+    if (night()) {   // фары: мягкий свет вперёд
+      const g2 = ctx.createLinearGradient(30, -26, 96, -18); g2.addColorStop(0, 'rgba(255,255,255,0.75)'); g2.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g2; ctx.beginPath(); ctx.moveTo(29, -28); ctx.lineTo(98, -46); ctx.lineTo(98, -2); ctx.closePath(); ctx.fill(); ctx.fillStyle = paper;
+    }
+    const path = (f) => { ctx.beginPath(); f(); ctx.fill(); ctx.stroke(); };
+    const rr = (x, y, w, h, r) => { ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
+    /* задняя фреза — она и оставляет «вельвет» */
+    path(() => rr(-44, -10, 9, 8, 2)); ctx.beginPath(); for (let k = 0; k < 3; k++) { ctx.moveTo(-42 + k * 3, -2); ctx.lineTo(-42 + k * 3, 0); } ctx.moveTo(-35, -7); ctx.lineTo(-30, -13); ctx.stroke();
+    /* корпус, моторный отсек, кабина */
+    path(() => rr(-30, -24, 62, 10, 2));
+    path(() => rr(-32, -33, 27, 9, 2)); ctx.beginPath(); for (let k = 0; k < 3; k++) { ctx.moveTo(-28 + k * 5, -31); ctx.lineTo(-28 + k * 5, -26); } ctx.stroke();
+    path(() => { ctx.moveTo(-4, -24); ctx.lineTo(-4, -44); ctx.lineTo(14, -44); ctx.lineTo(24, -32); ctx.lineTo(30, -24); ctx.closePath(); });
+    ctx.beginPath(); ctx.moveTo(-1, -41); ctx.lineTo(12, -41); ctx.lineTo(19.5, -32); ctx.lineTo(-1, -32); ctx.closePath(); ctx.moveTo(6, -41); ctx.lineTo(6, -32); ctx.stroke();
+    /* маячок мигает раз в секунду, выхлопная труба, фара */
+    const blink = (Math.floor(d / 22) % 2 === 0);
+    ctx.beginPath(); ctx.rect(3, -47.5, 5, 3.5); ctx.fillStyle = blink ? ink : paper; ctx.fill(); ctx.stroke(); ctx.fillStyle = paper;
+    ctx.beginPath(); ctx.moveTo(-24, -33); ctx.lineTo(-24, -41); ctx.moveTo(-25.5, -41); ctx.lineTo(-22.5, -41); ctx.stroke();
+    path(() => ctx.arc(26.5, -27, 1.6, 0, Math.PI * 2));
+    /* гусеница: рамка, бегущие траки, катки с поворотом по пути */
+    path(() => rr(-34, -14, 66, 14, 7));
+    ctx.save(); ctx.beginPath(); rr(-32, -12, 62, 10, 5); ctx.setLineDash([2.2, 2.6]); ctx.lineDashOffset = d; ctx.lineWidth = lw * 0.9; ctx.stroke(); ctx.restore();
+    for (const wx of [-26, -13, 0, 13, 25]) {
+      const a = d / 4.5;
+      ctx.beginPath(); ctx.arc(wx, -7, 4.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); for (let k = 0; k < 3; k++) { const b = a + k * 2.094; ctx.moveTo(wx, -7); ctx.lineTo(wx + Math.cos(b) * 3.2, -7 + Math.sin(b) * 3.2); } ctx.stroke();
+    }
+    /* отвал впереди на двух тягах */
+    ctx.beginPath(); ctx.moveTo(32, -20); ctx.lineTo(39, -17); ctx.moveTo(31, -11); ctx.lineTo(39, -9); ctx.stroke();
+    path(() => { ctx.moveTo(38, -25); ctx.quadraticCurveTo(51, -15, 47, 0); ctx.lineTo(41, 0); ctx.quadraticCurveTo(44, -13, 36.5, -22); ctx.closePath(); });
+    ctx.restore();
+  }
 
   let W = 0, H = 0, dpr = 1, flakes = [];
   const rnd = (a, b) => a + Math.random() * (b - a);
@@ -78,6 +194,7 @@
     const n = photo ? Math.max(30, Math.min(90, Math.round((W * H) / 9000))) : Math.max(10, Math.min(26, Math.round((W * H) / 26000)));
     while (flakes.length < n) flakes.push(make());
     flakes.length = n;
+    if (G && (!G.h.length || Math.abs(G.h.length - (Math.ceil(W / G.step) + 2)) > 2)) gInit();
     draw(0);
   }
   function draw(dt) {
@@ -87,13 +204,15 @@
     for (const f of flakes) {
       f.ph += f.fr * Math.PI * 2 * dt; f.rot += f.vr * dt;
       f.y += f.vy * dt; f.x += f.vx * dt;
-      if (f.y - f.r * 3 > H) Object.assign(f, make(-f.r * 3 - rnd(0, 40)));
+      if (G) { if (f.y > H - gH(f.x + Math.sin(f.ph) * f.amp) - 1) { gAdd(f.x + Math.sin(f.ph) * f.amp, f.r * 0.1, f.r * 1.5); Object.assign(f, make(-f.r * 3 - rnd(0, 40))); } }
+      else if (f.y - f.r * 3 > H) Object.assign(f, make(-f.r * 3 - rnd(0, 40)));
       if (f.x < -30) f.x += W + 60; else if (f.x > W + 30) f.x -= W + 60;
       const x = f.x + Math.sin(f.ph) * f.amp;
       ctx.globalAlpha = f.a;
       if (photo) { const d = f.r * 3.2; ctx.drawImage(dot, x - d / 2, f.y - d / 2, d, d); } else flake(f, x);
     }
     ctx.globalAlpha = 1;
+    if (G) { gUpdate(dt); gDraw(); }
   }
 
   /* ---------- когда идёт: блок виден, вкладка открыта, пауза кадров не нажата ---------- */

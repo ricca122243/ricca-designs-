@@ -432,8 +432,14 @@ details.qa .about-seo__p { max-width: 62ch; line-height: 1.7; }
 html[data-ny] .intro { position: relative; }
 html[data-ny] .intro > :not(.intro__snow) { position: relative; z-index: 1; }
 .intro__ny { margin: 0 0 clamp(14px, 1.8vw, 22px); font: 500 12px/1.5 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
-.intro__snow { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1200ms var(--ease);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 70%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0, #000 70%, transparent 100%); }
+.intro__snow { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1200ms var(--ease); }
+/* 30 ноября (владелец: «вездеход, который очищает снег снизу»): снежинки ложатся в сугроб, по низу ездит ратрак (js/snow.js) —
+   под рисунками категорий своя полоса «земли»; при «меньше движения» снега, сугроба и полосы нет */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-ny] .intro { padding-bottom: clamp(72px, 7vw, 100px); }
+  /* края сугроба растворяются на ширине поля страницы — ратрак въезжает и уезжает плавно, без обрыва */
+  .intro__snow { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--g, 20px), #000 calc(100% - var(--g, 20px)), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 var(--g, 20px), #000 calc(100% - var(--g, 20px)), transparent 100%); }
+}
 .intro__snow.is-on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .intro__snow { display: none; } }
 
