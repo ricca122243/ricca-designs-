@@ -168,6 +168,41 @@ ${zonesHtml}
 `;
 }
 
+/* ───── «Новости» на главной (владелец, 30 ноября: «наш последний проект… надо добавить в последние новости») ─────
+   Главная новость — крупно, с фото и ссылкой; ниже — короткие новости строками. Данные — DATA.news в tools/projects-data.json.
+   Стоит после «В деталях» (#popular), перед конструктором; вид — css/home.css, блок «Новости». */
+const MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+const MON_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (d, en) => { const [, m, dd] = d.split('-').map(Number); return en ? `${MON_EN[m - 1]} ${dd}` : `${dd} ${MON[m - 1]}`; };
+function newsBlock(lang) {
+  const N = DATA.news; if (!N) return '';
+  const en = lang === 'en', T = en ? N.en : N, tx = (s) => (en ? esc(s) : nb(s));
+  const p = DATA.projects.find((x) => x.slug === N.lead.project), q = photo(p, N.lead.photo);
+  const L = en ? N.lead.en : N.lead, url = en ? N.lead.hrefEn || N.lead.href : N.lead.href;
+  return `<!-- news:start — раздел «Новости» собирает tools/project-pages.mjs из tools/projects-data.json (news); руками не править -->
+<section class="sec news" id="news" aria-labelledby="news-title">
+  <div class="wrap">
+    <header class="shead rv">
+      <h2 class="title" id="news-title">${esc(T.title)}</h2>
+      <p class="shead__line">${tx(T.line)}</p>
+    </header>
+    <div class="news__grid">
+      <article class="news__lead rv">
+        <a class="news__ph" href="${url}" tabindex="-1" aria-hidden="true" style="--fx:${q.fx}%;--fy:${q.fy}%">${img(q, '(min-width: 960px) 56vw, 100vw', { alt: '' })}</a>
+        <p class="news__k"><time datetime="${N.lead.date}">${day(N.lead.date, en)}</time> · ${esc(L.tag)}</p>
+        <h3 class="news__t"><a href="${url}">${tx(L.title)}</a></h3>
+        <p class="news__p">${tx(L.text)}</p>
+        <p class="news__more"><a class="more" href="${url}">${esc(L.link)}</a></p>
+      </article>
+      <ul class="news__list rv" role="list">
+${N.items.map((it) => { const I = en ? it.en : it, h = en ? it.hrefEn || it.href : it.href; return `        <li><p class="news__k"><time datetime="${it.date}">${day(it.date, en)}</time> · ${esc(I.tag)}</p><a class="news__a" href="${h}">${tx(I.title)}</a></li>`; }).join('\n')}
+      </ul>
+    </div>
+  </div>
+</section>
+<!-- news:end -->`;
+}
+
 /* ───── запись ───── */
 const between = (s, block, findAnchor, file) => {
   const a = s.indexOf('<!-- projects:start'), b = s.indexOf('<!-- projects:end -->');
@@ -190,6 +225,16 @@ patch('ricca/index.html', homeBlock('ru'), beforeTrust);
 patch('dist/RICCA-site/index.html', homeBlock('ru'), beforeTrust);
 patch('dist/RICCA-site/en.html', homeBlock('en'), beforeTrust);
 patch('ricca/en.html', homeBlock('en'), beforeTrust);   // после python3 tools/gen-en.py: английский блок — из данных проекта
+/* «Новости»: между метками news:start … news:end; при первой записи — перед разделом конструктора (с его комментарием) */
+const beforeCfg = (s) => { const sec = s.indexOf('<section class="sec cfg"'); if (sec < 0) return -1;
+  const c = s.lastIndexOf('<!--', sec), ce = s.indexOf('-->', c); return c >= 0 && ce >= 0 && ce < sec && !s.slice(ce + 3, sec).trim() ? c : sec; };
+const patchNews = (file, block) => { const f = ROOT + file; if (!fs.existsSync(f) || !block) return; let t = fs.readFileSync(f, 'utf8');
+  const a = t.indexOf('<!-- news:start'), b = t.indexOf('<!-- news:end -->');
+  if (a >= 0 && b > a) t = t.slice(0, a) + block + t.slice(b + '<!-- news:end -->'.length);
+  else { const at = beforeCfg(t); if (at < 0) throw new Error('нет места для «Новостей»: ' + file); t = t.slice(0, at) + block + '\n\n' + t.slice(at); }
+  fs.writeFileSync(f, t); };
+patchNews('ricca/index.html', newsBlock('ru')); patchNews('dist/RICCA-site/index.html', newsBlock('ru'));
+patchNews('ricca/en.html', newsBlock('en')); patchNews('dist/RICCA-site/en.html', newsBlock('en'));
 patch('ricca/horeca.html', horecaBlock(), beforeClients);
 { const f = ROOT + 'ricca/horeca.html', t = fs.readFileSync(f, 'utf8'), a = t.indexOf('<!-- horeca-gal:start'), b = t.indexOf('<!-- horeca-gal:end -->');
   if (a >= 0 && b > a) fs.writeFileSync(f, t.slice(0, a) + horecaGal() + t.slice(b + '<!-- horeca-gal:end -->'.length)); }

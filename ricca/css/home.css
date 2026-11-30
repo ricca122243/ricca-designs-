@@ -443,3 +443,33 @@ html[data-ny] .intro > :not(.intro__snow) { position: relative; z-index: 1; }
 .intro__snow.is-on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .intro__snow { display: none; } }
 
+
+/* ---------- Новости (30 ноября, владелец: «наш последний проект… надо добавить в последние новости»; tools/project-pages.mjs) ----------
+   Главная новость — фото 4:3 со скруглением фото, строка «дата · тема», заголовок тонким шрифтом как имя проекта, строка, ссылка;
+   ниже (на компьютере — справа) — короткие новости строками между волосяными линиями. Один акцент — фото главной новости. */
+.news__grid { display: grid; gap: clamp(36px, 5vw, 56px); }
+.news__lead { display: grid; gap: 10px; min-width: 0; }
+.news__ph { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-photo); background: var(--paper-2); margin-bottom: 8px; -webkit-tap-highlight-color: transparent; }
+.news__ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--fx, 50%) var(--fy, 50%); }
+.news__ph:active { opacity: .88; }
+.news__k { margin: 0; font: 500 11px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); font-variant-numeric: lining-nums; }
+.news__t { margin: 0; font: 300 clamp(26px, 6.6vw, 38px)/1.1 var(--sans); letter-spacing: -.02em; text-wrap: balance; }
+.news__t a { color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.news__t a:active { opacity: .6; }
+.news__p { margin: 0; max-width: 46ch; font: 400 15px/1.55 var(--sans); color: var(--ink-2); }
+.news__more { margin: 6px 0 0; }
+.news__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-2); }
+.news__list li { display: grid; gap: 6px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.news__a { font: 400 17px/1.4 var(--sans); color: var(--ink); text-decoration: none; text-wrap: balance; -webkit-tap-highlight-color: transparent; }
+.news__a:active { opacity: .6; }
+@media (min-width: 960px) {
+  .news__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 64px; align-items: start; }
+  .news__list { margin-top: 0; }
+  .news__list li { padding: 22px 0; }
+}
+@media (hover: hover) {
+  .news__ph img { transition: transform 700ms var(--ease); }
+  .news__ph:hover img, .news__lead:hover .news__ph img { transform: scale(1.03); }
+  .news__t a, .news__a { transition: color 300ms var(--ease); }
+  .news__t a:hover, .news__a:hover { color: var(--ink-2); }
+}
