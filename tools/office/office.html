@@ -61,6 +61,11 @@ a { color: inherit; text-underline-offset: 3px; }
 .bub::after { content: ""; position: absolute; }
 .bub.r { transform: translate(-100%, -100%); }
 .bub.st-check { background: #E9F8EE; } .bub.st-wait { background: #FFF4DB; }
+.bub b { font-weight: 700; margin-right: 4px; }
+/* табличка с именем над головой каждого сотрудника (владелец, 30 ноября: «добавь в голову их название») */
+.ntag { position: absolute; transform: translate(-50%, -100%); max-width: 19.5%; padding: 0 3px; background: rgba(15, 23, 40, .82); color: #FFFFFF; font: 600 clamp(7px, 2.1vw, 11px)/1.45 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.ntag.boss { background: #3554D1; }
+.ntag.sel { background: #FFD479; color: #0F1728; }
 .dots { position: absolute; width: 4px; height: 4px; background: #FFFFFF; border: 1px solid #0F1728; pointer-events: none; }
 .nojs { position: absolute; inset: 0; display: grid; place-items: center; color: #E7EDF7; font: 400 10px/1.6 var(--pix); text-align: center; padding: 20px; }
 
@@ -333,18 +338,26 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
 
   function placeBubbles() {
     const box = $('#bubbles'); box.replaceChildren();
+    /* имя над головой — у каждого сотрудника на экране; полное имя — в карточке */
+    pageItems().forEach((a, i) => {
+      const x = (i % COLS) * CW, y = FY + Math.floor(i / COLS) * CH;
+      const t = el('span', `ntag${a.boss ? ' boss' : ''}${selected === a.id ? ' sel' : ''}`, a.role);
+      t.style.left = `${((x + 32) / W) * 100}%`; t.style.top = `${((y + 3) / H) * 100}%`;
+      box.append(t);
+    });
     pageItems().forEach((a, i) => {
       const s = states[a.id], st = stateOf(a.id);
       if (!s || !['work', 'check', 'wait'].includes(st) || !s.thought) return;
       /* облачко — над монитором, соседние столбцы на разной высоте, чтобы облачка не наезжали; хвостик из точек спускается справа от монитора к голове */
       const col = i % COLS, x = col * CW, y = FY + Math.floor(i / COLS) * CH, right = col >= 3, lift = col % 2 ? 12 : 0;
-      const b = el('button', `bub st-${st}${right ? ' r' : ''}`, s.thought);
+      const b = el('button', `bub st-${st}${right ? ' r' : ''}`);
+      b.append(el('b', '', a.role), document.createTextNode(s.thought));   // в облачке: кто думает и что
       b.type = 'button'; b.setAttribute('aria-label', `${a.role}: ${s.thought}`);
-      b.style.left = `${((right ? x + 58 : x + 6) / W) * 100}%`; b.style.top = `${((y + 1 - lift) / H) * 100}%`;
+      b.style.left = `${((right ? x + 58 : x + 6) / W) * 100}%`; b.style.top = `${((y - 7 - lift) / H) * 100}%`;
       b.addEventListener('click', () => select(a.id));
       const d1 = el('span', 'dots'), d2 = el('span', 'dots');
-      d1.style.left = `${((x + 46) / W) * 100}%`; d1.style.top = `${((y + 6) / H) * 100}%`;
-      d2.style.left = `${((x + 41) / W) * 100}%`; d2.style.top = `${((y + 14) / H) * 100}%`;
+      d1.style.left = `${((x + 50) / W) * 100}%`; d1.style.top = `${((y + 4) / H) * 100}%`;
+      d2.style.left = `${((x + 45) / W) * 100}%`; d2.style.top = `${((y + 13) / H) * 100}%`;
       box.append(d1, d2, b);
     });
   }
