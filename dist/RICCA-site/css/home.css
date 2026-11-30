@@ -443,3 +443,33 @@ html[data-ny] .intro > :not(.intro__snow) { position: relative; z-index: 1; }
 .intro__snow.is-on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .intro__snow { display: none; } }
 
+
+/* ---------- Новости (30 ноября, владелец: «наш последний проект… надо добавить в последние новости»; tools/project-pages.mjs) ----------
+   Главная новость — фото 4:3 со скруглением фото, строка «дата · тема», заголовок тонким шрифтом как имя проекта, строка, ссылка;
+   ниже (на компьютере — справа) — короткие новости строками между волосяными линиями. Один акцент — фото главной новости. */
+.nws__grid { display: grid; gap: clamp(36px, 5vw, 56px); }
+.nws__lead { display: grid; gap: 10px; min-width: 0; }
+.nws__ph { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-photo); background: var(--paper-2); margin-bottom: 8px; -webkit-tap-highlight-color: transparent; }
+.nws__ph img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--fx, 50%) var(--fy, 50%); }
+.nws__ph:active { opacity: .88; }
+.nws__k { margin: 0; font: 500 11px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); font-variant-numeric: lining-nums; }
+.nws__t { margin: 0; font: 300 clamp(26px, 6.6vw, 38px)/1.1 var(--sans); letter-spacing: -.02em; text-wrap: balance; }
+.nws__t a { color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.nws__t a:active { opacity: .6; }
+.nws__p { margin: 0; max-width: 46ch; font: 400 15px/1.55 var(--sans); color: var(--ink-2); }
+.nws__more { margin: 6px 0 0; }
+.nws__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line-2); }
+.nws__list li { display: grid; gap: 6px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.nws__a { font: 400 17px/1.4 var(--sans); color: var(--ink); text-decoration: none; text-wrap: balance; -webkit-tap-highlight-color: transparent; }
+.nws__a:active { opacity: .6; }
+@media (min-width: 960px) {
+  .nws__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 64px; align-items: start; }
+  .nws__list { margin-top: 0; }
+  .nws__list li { padding: 22px 0; }
+}
+@media (hover: hover) {
+  .nws__ph img { transition: transform 700ms var(--ease); }
+  .nws__ph:hover img, .nws__lead:hover .nws__ph img { transform: scale(1.03); }
+  .nws__t a, .nws__a { transition: color 300ms var(--ease); }
+  .nws__t a:hover, .nws__a:hover { color: var(--ink-2); }
+}

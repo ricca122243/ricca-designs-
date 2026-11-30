@@ -77,7 +77,7 @@ function horecaGal() {
 }
 function horecaBlock() {
   return `<!-- projects:start — собирает tools/project-pages.mjs; руками не править -->
-    <p class="mp-link hr-prj">${DATA.projects.map((p) => `<a href="${href(p)}">Проект: ${nb(p.home.title.toLowerCase())}</a>`).join('')}</p>
+    <p class="mp-link hr-prj">${DATA.projects.map((p) => `<a href="${href(p)}">Проект: ${nb(p.home.title.charAt(0).toLowerCase() + p.home.title.slice(1))}</a>`).join('')}</p>
     <!-- projects:end -->`;
 }
 
@@ -180,22 +180,22 @@ function newsBlock(lang) {
   const p = DATA.projects.find((x) => x.slug === N.lead.project), q = photo(p, N.lead.photo);
   const L = en ? N.lead.en : N.lead, url = en ? N.lead.hrefEn || N.lead.href : N.lead.href;
   return `<!-- news:start — раздел «Новости» собирает tools/project-pages.mjs из tools/projects-data.json (news); руками не править -->
-<section class="sec news" id="news" aria-labelledby="news-title">
+<section class="sec nws" id="news" aria-labelledby="news-title">
   <div class="wrap">
     <header class="shead rv">
       <h2 class="title" id="news-title">${esc(T.title)}</h2>
       <p class="shead__line">${tx(T.line)}</p>
     </header>
-    <div class="news__grid">
-      <article class="news__lead rv">
-        <a class="news__ph" href="${url}" tabindex="-1" aria-hidden="true" style="--fx:${q.fx}%;--fy:${q.fy}%">${img(q, '(min-width: 960px) 56vw, 100vw', { alt: '' })}</a>
-        <p class="news__k"><time datetime="${N.lead.date}">${day(N.lead.date, en)}</time> · ${esc(L.tag)}</p>
-        <h3 class="news__t"><a href="${url}">${tx(L.title)}</a></h3>
-        <p class="news__p">${tx(L.text)}</p>
-        <p class="news__more"><a class="more" href="${url}">${esc(L.link)}</a></p>
+    <div class="nws__grid">
+      <article class="nws__lead rv">
+        <a class="nws__ph" href="${url}" tabindex="-1" aria-hidden="true" style="--fx:${q.fx}%;--fy:${q.fy}%">${img(q, '(min-width: 960px) 56vw, 100vw', { alt: '' })}</a>
+        <p class="nws__k"><time datetime="${N.lead.date}">${day(N.lead.date, en)}</time> · ${esc(L.tag)}</p>
+        <h3 class="nws__t"><a href="${url}">${tx(L.title)}</a></h3>
+        <p class="nws__p">${tx(L.text)}</p>
+        <p class="nws__more"><a class="more" href="${url}">${esc(L.link)}</a></p>
       </article>
-      <ul class="news__list rv" role="list">
-${N.items.map((it) => { const I = en ? it.en : it, h = en ? it.hrefEn || it.href : it.href; return `        <li><p class="news__k"><time datetime="${it.date}">${day(it.date, en)}</time> · ${esc(I.tag)}</p><a class="news__a" href="${h}">${tx(I.title)}</a></li>`; }).join('\n')}
+      <ul class="nws__list rv" role="list">
+${N.items.map((it) => { const I = en ? it.en : it, h = en ? it.hrefEn || it.href : it.href; return `        <li><p class="nws__k"><time datetime="${it.date}">${day(it.date, en)}</time> · ${esc(I.tag)}</p><a class="nws__a" href="${h}">${tx(I.title)}</a></li>`; }).join('\n')}
       </ul>
     </div>
   </div>
