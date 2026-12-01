@@ -137,6 +137,10 @@
 <button class="vp__tool" type="button" id="t-photo" title="Сохранить фото"><svg class="ico" aria-hidden="true"><use href="img/cfg/icons.svg#i-camera"/></svg><span class="sr-only">Сохранить фото</span></button>
 <button class="vp__tool" type="button" id="t-real" title="Фотореалистичный кадр" hidden><svg class="ico" aria-hidden="true"><use href="img/cfg/icons.svg#i-spark"/></svg><span class="sr-only">Фотореалистичный кадр</span></button>
 <button class="vp__tool" type="button" id="t-frame" title="Сбросить вид"><svg class="ico" aria-hidden="true"><use href="img/cfg/icons.svg#i-frame"/></svg><span class="sr-only">Сбросить вид</span></button>
+<!-- 1 декабря: снег в окне 3D (js/cfg/snow3d.js) — кнопку показывает скрипт, только в новогодний сезон и без «меньше движения».
+     Значок — по адресу с ?v=1201: картинки sw.js отдаёт из памяти телефона, а в сохранённом там icons.svg снежинки ещё нет.
+     Снег идёт — снежинка; убран — снежинка бледнее и перечёркнута (черта с просветом, как у кнопки снега на сайте) -->
+<button class="vp__tool" type="button" id="t-snow" aria-pressed="true" title="Убрать снег" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use class="snow-ico__f" href="img/cfg/icons.svg?v=1201#i-snow"/><g class="snow-ico__x"><path class="snow-ico__gap" d="M4.6 4.6 19.4 19.4"/><path d="M4.6 4.6 19.4 19.4"/></g></svg><span class="sr-only">Убрать снег</span></button>
 </div>
 
 <p class="vp__size" id="vp-size"></p>

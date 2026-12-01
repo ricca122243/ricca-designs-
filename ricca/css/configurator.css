@@ -202,6 +202,36 @@ html[data-bg="white"] .vp__stage canvas { filter: brightness(1.06); }
 .vp__tool:disabled { opacity: .4; }
 @media (hover: hover) { .vp__tool:not([aria-pressed="true"]):hover { background: var(--paper-2); } }
 @media (min-width: 900px) and (max-width: 1099px) { .vp__tools { flex-direction: column; } .vp__tool + .vp__tool { border-left: 0; border-top: 1px solid var(--line); } }   /* iPad 1024: 4 кнопки окна в ряд ложились на «Сверху» */
+/* 1 декабря (владелец: «И в 3 д снег добавь… и кнопку типо убрать снег»): снег — 2D-холст над моделью и размерными линиями, под кнопками
+   окна (у них z-index 3), касания не ловит; появляется и гаснет за 500 мс (js/cfg/snow3d.js). Кнопка «Снег» (#t-snow) — в ряду кнопок
+   окна (место — ниже), только в режиме «Модель» и не на плоских видах с размерами (там снега нет) */
+.vp__snow { position: absolute; inset: 0; z-index: 2; display: block; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 500ms var(--ease); }
+.vp__snow.is-on { opacity: 1; }
+.cfg:not([data-mode="model"]) #t-snow, #vp[data-dims]:not([data-view="3d"]) #t-snow { display: none; }
+@media print { .vp__snow { display: none; } }
+/* 1 декабря (проверка: «весь сезон кнопка — сплошной чёрный квадрат, самый тёмный элемент окна»): «Снег» — сезонный переключатель,
+   а не инструмент. Снег идёт (aria-pressed="true") — кнопка светлая, как соседние, и в ней снежинка; снег убран — снежинка бледнее
+   и перечёркнута (как кнопка снега на сайте, .ny-toggle в site.css). Чёрным остаётся только то, что меняет модель («Размеры») */
+#t-snow[aria-pressed="true"] { background: none; color: var(--ink); }
+#t-snow .ico { overflow: visible; }
+.snow-ico__f { transition: opacity var(--t) var(--ease); }
+.snow-ico__x { opacity: 0; transform: scale(.4); transform-box: fill-box; transform-origin: center; transition: opacity 200ms var(--ease), transform 300ms var(--ease); }
+.snow-ico__gap { stroke: var(--paper); stroke-width: 4; }   /* просвет вокруг черты — цвет кнопки */
+#t-snow[aria-pressed="false"] .snow-ico__f { opacity: .5; }
+#t-snow[aria-pressed="false"] .snow-ico__x { opacity: 1; transform: none; }
+@media (hover: hover) { #t-snow:hover { background: var(--paper-2); } #t-snow:hover .snow-ico__gap { stroke: var(--paper-2); } }
+#t-snow:active { background: var(--paper-2); }
+#t-snow:active .snow-ico__gap { stroke: var(--paper-2); }
+/* в ряду кнопок (телефон и компьютер) «Снег» — первым слева: ряд прижат к правому краю, и когда кнопку прячут (плоский вид
+   с «Размерами»), остальные не съезжают — «Размеры» остаются под пальцем или курсором. В столбце (iPad, 900–1099) — последней снизу */
+@media (max-width: 899px), (min-width: 1100px) {
+  .vp__tools #t-snow { order: -1; border-left: 0; border-right: 1px solid var(--line); }
+}
+/* телефоны уже 375 px (320, 360): в ряду четыре кнопки по 44 px — в 3D до «3D ›» остаётся 10 px и с «‹» выхода. На плоских видах
+   надпись вида длиннее («Спереди ›») — там «Снег» не показываем (снег идёт, переключить — в 3D); он слева, остальные стоят на месте */
+@media (max-width: 374px) {
+  #vp:not([data-view="3d"]) #t-snow { display: none; }
+}
 
 .vp__size { position: absolute; z-index: 3; right: 20px; bottom: 18px; font: 500 13px/1 var(--sans); letter-spacing: .02em; font-variant-numeric: tabular-nums; color: var(--ink); pointer-events: none; }
 /* подсказка (app.js → toast): светлая плашка в тон образцу ткани, не на модели; касание — убрать */
