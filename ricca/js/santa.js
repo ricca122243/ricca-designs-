@@ -9,10 +9,13 @@
       по пикселям. Чётко на DPR до 3.
    2) Полёт — фиксированный холст поверх страницы во всю ширину, от верха окна до низа полосы полёта (ниже Санта не бывает —
       так меньше пикселей, чем весь экран); не ловит нажатий, слой ниже шапки, кнопок и окон (окна <dialog> и так
-      выше всего). По очереди справа налево и слева направо, по плавной дуге ниже шапки и гирлянды, набирая высоту.
-      Полосу выбирает перед каждым пролётом: где упряжка меньше всего закроет строки, кнопки и фото (заголовок — «дороже»
-      всего); на главной это просвет между заголовком и значками разделов. Не ниже ~56 % окна на телефоне и ~62 % на
-      компьютере. Упряжка изгибается по дуге, сани чуть покачиваются; за санями — след искорок и снежинок, гаснут за ~1 с.
+      выше всего). По очереди справа налево и слева направо, по пологой дуге: над серединой выше всего, к краям ниже,
+      к концу пролёта чуть выше, чем в начале.
+      1 декабря (ночь), владелец: «санта слишком низко летает». Санта летит «по небу» — сразу под лампочками гирлянды, в
+      верхней трети окна под шапкой; из подходящих полос — самая высокая (подробно — «где лететь» ниже). На главной без
+      прокрутки — между гирляндой и крупным заголовком: над маленькой строкой «С наступающим 2027» и перед ёлочными
+      шарами, строки заголовка не задевает. Если просвет мал, Санта немного меньше (до 0,7) и меньше покачивается.
+      Сани чуть покачиваются; за санями — след искорок и снежинок, гаснут за ~1 с и не опускаются на строки под упряжкой.
       Скорость — по часам, а не по кадрам: на экранах 60 и 120 Гц и на медленном телефоне пролёт длится одинаково.
       Телефон: упряжка ~155 px, пролёт 5–6 с; компьютер: ~260 px, 8–10 с. Первый пролёт — через 4–6 с после загрузки
       (на главной — не раньше, чем уйдёт занавес входа), дальше раз в 45–75 с, пока вкладка видна. Между пролётами
@@ -351,6 +354,7 @@
     });
     const dot = (r, col) => sprite(dpr, -r - 1, -r - 1, r + 1, r + 1, (g) => { g.beginPath(); g.arc(0, 0, r, 0, TAU); g.fillStyle = col; g.fill(); });
     SPARK = {
+      dpr,
       trail: [star(2.4, INK), star(3.4, INK), star(2.8, WINE), flake(3.2), flake(4), dot(0.9, INK), dot(0.8, INK)],
       burst: [star(3.8, INK), star(5.2, INK), star(4.4, WINE), star(3.6, WINE), flake(5), flake(4), dot(1.6, WINE), dot(1.6, PINE), dot(1.2, INK), star(4, PINE)],
     };
@@ -387,106 +391,248 @@
     ctx = cv.getContext('2d');
   };
 
-  /* размеры под экран: телефон — 2 оленя и ~155 px, компьютер — 3 оленя и ~260 px */
+  /* размеры под экран: телефон — 2 оленя и ~155 px, компьютер — 3 оленя и ~260 px (S0). Перед пролётом размер может
+     стать немного меньше — до 0,7 от обычного, если иначе над заголовком не помещается (см. «где лететь») */
   const TEAM = (n) => ({ x0: -3, x1: 106 + (n - 1) * 50 + 30 });   // от задка полоза до носа вожака
+  let S0 = 1;
+  const SPRS = new Map();   // заготовки по размеру: размер выбирается перед каждым пролётом из четырёх, рисуем один раз
+  const setScale = (s) => {
+    S = s;
+    const key = S.toFixed(4) + '|' + DPR;
+    if (key === sprKey) return;
+    sprKey = key;
+    let spr = SPRS.get(key);
+    if (!spr) {
+      const k = S * DPR, kd = S * RS * DPR;
+      spr = {
+        sl: sprite(k, -5.5, -62.5, 81.5, 4.5, (g) => paintSleigh(g, S)),
+        deer: sprite(kd, -21, -34.4, 37.6, 9, (g) => paintDeer(g, S * RS)),
+        ko: sprite(kd, -22, -35.6, 38.8, 10, (g) => paintDeerKO(g, S * RS)),
+      };
+      if (SPRS.size >= 6) SPRS.clear();
+      SPRS.set(key, spr);
+    }
+    SPR = spr;
+  };
   const layout = () => {
     W = document.documentElement.clientWidth || window.innerWidth; H = window.innerHeight;
     DPR = Math.min(window.devicePixelRatio || 1, 3);
     phone = W < 600; N = phone ? 2 : 3;
     const tw = phone ? clamp(W * 0.4, 140, 165) : clamp(W * 0.18, 220, 275);
-    const tm = TEAM(N); S = tw / (tm.x1 - tm.x0);
-    const key = S.toFixed(4) + '|' + DPR;
-    if (key !== sprKey) {
-      sprKey = key; const k = S * DPR, kd = S * RS * DPR;
-      SPR = {
-        sl: sprite(k, -5.5, -62.5, 81.5, 4.5, (g) => paintSleigh(g, S)),
-        deer: sprite(kd, -21, -34.4, 37.6, 9, (g) => paintDeer(g, S * RS)),
-        ko: sprite(kd, -22, -35.6, 38.8, 10, (g) => paintDeerKO(g, S * RS)),
-      };
-      makeSparks(DPR);
-    }
+    const tm = TEAM(N); S0 = tw / (tm.x1 - tm.x0);
+    if (!SPARK || SPARK.dpr !== DPR) makeSparks(DPR);
+    setScale(S0);
     parts.length = 0;
     parts.push({ k: 'sl', dx: 0, x: 0, y: 0, th: 0, ph: 0, bob: 0 });
     for (let i = 0; i < N; i++) parts.push({ k: 'deer', dx: 106 + i * 50, x: 0, y: 0, th: 0, ph: rnd(0, TAU), bob: 0 });
   };
 
-  /* дуга полёта: y(x) для полоза саней, в пикселях окна */
-  const pathY = (x) => {
-    const u = (x - F.xa) / (F.xb - F.xa);
-    return F.ya + (F.yb - F.ya) * u - F.arc * Math.sin(Math.PI * clamp(u, -0.35, 1.35));
+  /* дуга полёта: y(x) полоза саней в пикселях окна. c — высота в середине экрана; A — насколько ниже края дуги (пологая
+     арка: к краям экрана упряжка опускается, над серединой — выше всего); Cl — набор высоты: вход ниже выхода на Cl */
+  const pY = (x, c, A, Cl, dir) => {
+    const u = x / W;
+    return c + A * (1 - Math.sin(Math.PI * clamp(u, -0.35, 1.35))) + Cl * (dir > 0 ? 1 - u : u);
   };
+  const pathY = (x) => pY(x, F.c, F.A, F.Cl, F.dir);
 
-  /* ---------- где лететь: перед пролётом смотрим, что лежит в верхней части окна ----------
-     Строки текста (заголовок H1 «дороже» всего), кнопки и фото. Упряжка выбирает полосу, где закроет меньше всего:
-     на главной — между заголовком и значками разделов, на странице модели на телефоне — по краю фото, не по тексту.
-     Обход один раз за пролёт, внутрь блоков вне полосы не заходит (~1 мс). Холсты (снег, гирлянда, шары) не считаются. */
-  const OB = [];   // [верх, низ, вес] подряд
-  let rng = null;
+  /* ---------- где лететь ----------
+     1 декабря (ночь), владелец: «санта слишком низко летает». Санта летит «по небу» — в верхней части окна, сразу под
+     гирляндой; правило — «как можно выше, из подходящих», а не «где меньше всего текста по всему экрану».
+     Перед пролётом смотрим, что лежит от гирлянды до ~34 % окна под шапкой: каждая строка текста — своим прямоугольником
+     (у крупных — по самим буквам, без пустоты строки), кнопки, рисунки, фото. Крупные заголовки (H1, H2 и всё от 22 px)
+     и кнопки упряжка не закрывает, если есть другой высокий просвет; обычный текст — по возможности; рисунки — лучше нет;
+     фото и маленькие строки (поздравление «С наступающим 2027») — можно. Холсты (снег, гирлянда, шары) не считаются:
+     Санта пролетает перед шарами. Проверяется весь путь упряжки по дуге — по столбцам экрана (6 px на телефоне, до 24 px
+     на большом экране): края дуги могут опускаться там, где текста нет (у шаров по бокам заголовка на главной).
+     Если просвет над заголовком мал, Санта немного меньше (0,9 / 0,8 / 0,7 обычного размера) и меньше покачивается.
+     Обход страницы — один раз за пролёт, внутрь блоков вне зоны не заходит; подбор — несколько миллисекунд. */
+  const HARD = 300;                    // вес крупного заголовка и кнопки: задеть их хоть краем — как опуститься на сотни px
+  const LAMBDA = 0.7;                  // «цена» каждого пикселя ниже верхней границы зоны (по средней высоте упряжки)
+  const OB = [];                       // препятствия: x0, y0, x1, y1, вес — подряд
+  let rng = null, mctx = null;
+  const INK_M = new Map();
+  /* где у строки этого шрифта буквы, относительно её прямоугольника: по 'Мбйё' (верх) и 'ру' (низ) */
+  const inkOf = (el) => {
+    const cs = getComputedStyle(el), f = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    if (INK_M.has(f)) return INK_M.get(f);
+    let m = null;
+    try {
+      mctx = mctx || document.createElement('canvas').getContext('2d');
+      mctx.font = f; const a = mctx.measureText('Мбйё'), d = mctx.measureText('ру');
+      if (a.fontBoundingBoxAscent > 0 && a.actualBoundingBoxAscent > 0) m = { fa: a.fontBoundingBoxAscent, fd: a.fontBoundingBoxDescent, ia: a.actualBoundingBoxAscent, id: d.actualBoundingBoxDescent };
+    } catch (e) { /* старый браузер — строка целиком */ }
+    INK_M.set(f, m);
+    return m;
+  };
+  const isBtn = (c, tg) => tg === 'BUTTON' || tg === 'INPUT' || tg === 'SELECT' || tg === 'TEXTAREA' || c.getAttribute('role') === 'button'
+    || (typeof c.className === 'string' && /(^|[\s_-])btn/.test(c.className));
   const scan = (el, w, y0, y1) => {
     for (let c = el.firstChild; c; c = c.nextSibling) {
       if (c.nodeType === 3) {
         if (!/\S/.test(c.data)) continue;
+        const pe = c.parentNode;
+        let tw = w, m = null;
+        if (w < HARD) { const fs = parseFloat(getComputedStyle(pe).fontSize) || 16; tw = fs >= 22 ? HARD : fs < 14 ? w * 0.5 : w; }
+        if (tw >= HARD) m = inkOf(pe);
         rng.selectNodeContents(c);
-        const b = rng.getBoundingClientRect();
-        if (b.height > 2 && b.width > 2 && b.bottom > y0 && b.top < y1 && b.right > 0 && b.left < W) OB.push(b.top, b.bottom, w);
+        const rs = rng.getClientRects();
+        for (let i = 0; i < rs.length; i++) {
+          const b = rs[i];
+          if (b.height <= 2 || b.width <= 2 || b.bottom <= y0 || b.top >= y1 || b.right <= 0 || b.left >= W) continue;
+          let t = b.top, d = b.bottom;
+          if (m) { const base = b.top + (b.height + m.fa - m.fd) / 2; t = Math.max(t, base - m.ia - 1); d = Math.min(d, base + m.id + 1); }
+          OB.push(b.left, t, b.right, d, tw);
+        }
       } else if (c.nodeType === 1) {
         const tg = c.tagName.toUpperCase();
-        if (tg === 'SCRIPT' || tg === 'STYLE' || tg === 'NOSCRIPT' || tg === 'TEMPLATE' || tg === 'CANVAS') continue;
+        if (tg === 'SCRIPT' || tg === 'STYLE' || tg === 'NOSCRIPT' || tg === 'TEMPLATE' || tg === 'CANVAS' || tg === 'DIALOG') continue;
         const b = c.getBoundingClientRect();
         if (!b.width && !b.height) { if (getComputedStyle(c).display === 'contents') scan(c, w, y0, y1); continue; }
-        if (b.bottom <= y0 || b.top >= y1 || b.right <= 0 || b.left >= W) continue;   // целиком вне полосы — внутрь не идём
-        if (tg === 'IMG' || tg === 'VIDEO' || tg === 'SVG' || tg === 'IFRAME') { OB.push(b.top, b.bottom, 0.3); continue; }   // фото и значки — можно задеть
+        if (b.bottom <= y0 || b.top >= y1 || b.right <= 0 || b.left >= W) continue;   // целиком вне зоны — внутрь не идём
+        if (tg === 'IMG' || tg === 'VIDEO' || tg === 'IFRAME' || tg === 'PICTURE') { OB.push(b.left, b.top, b.right, b.bottom, 0.04); continue; }   // фото — можно
+        if (tg === 'SVG') { OB.push(b.left, b.top, b.right, b.bottom, 0.6); continue; }   // рисунки и значки — лучше не закрывать
         if (b.width <= 2 || b.height <= 2) continue;   // текст «только для чтения с экрана»
-        if (tg === 'BUTTON' || tg === 'INPUT' || tg === 'SELECT' || tg === 'TEXTAREA' || (typeof c.className === 'string' && /btn/.test(c.className))) OB.push(b.top, b.bottom, 1.5);
-        scan(c, tg === 'H1' ? 4 : tg === 'H2' || tg === 'H3' ? 2.5 : w, y0, y1);
+        let cw = w;
+        if (isBtn(c, tg)) { OB.push(b.left, b.top, b.right, b.bottom, HARD); cw = HARD; }
+        else if (tg === 'H1' || tg === 'H2') cw = HARD;
+        else if (/^H[3-6]$/.test(tg)) cw = Math.max(w, 2);
+        scan(c, cw, y0, y1);
       }
     }
   };
-  /* a — верх упряжки (не выше yMin), упряжка с размахом по высоте D — не ниже yMax. Цена — сколько пикселей
-     строк, кнопок и фото она закрывает; размах по высоте ужимается, если места мало. Возвращает c — самую высокую
-     точку полоза и D */
-  const pickBand = (yMin, yMax, hiTop, lo, Dw) => {
-    OB.length = 0;
-    try { rng = rng || document.createRange(); scan(document.body, 1.5, yMin, yMax); } catch (e) { OB.length = 0; }
-    let best = null;
-    for (const D of [Dw, Dw * 0.6, Dw * 0.3, 0]) {
-      for (let a = yMin; a + hiTop + D + lo <= yMax; a += 3) {
-        const b = a + hiTop + D + lo;
-        let ov = 0;
-        for (let i = 0; i < OB.length; i += 3) { const o = Math.min(b, OB[i + 1]) - Math.max(a, OB[i]); if (o > 0) ov += o * OB[i + 2]; }
-        const cost = ov + (Dw - D) * 0.1 + (a - yMin) * 0.004 + Math.random() * 0.5;   // чуть выше и с размахом — лучше; немного случая
-        if (!best || cost < best.cost) best = { cost, ov, c: a + hiTop, D };
+  /* верх зоны: под шапкой и под лампочками гирлянды (они висят на ~26 px ниже шапки на телефоне и ~32 px на компьютере —
+     провис провода и сама лампочка, js/winter.js); шапка спрятана при прокрутке — место под неё всё равно оставляем */
+  const zoneTop = () => {
+    const hdr = getHdr();
+    let y = hdr ? Math.max(hdr.offsetHeight, hdr.getBoundingClientRect().bottom) : 0;
+    const gl = hdr && hdr.querySelector('.ny-garland');
+    y += gl ? (gl.getBoundingClientRect().width < 600 ? 26 : 32) + 2 : 8;
+    return Math.round(y);
+  };
+  /* Путь упряжки по столбцам экрана. Для размера s заранее считаем дугу в точках, где может оказаться рисунок, накрывающий
+     столбец (по 5 точек на сани и на оленя): арка AF и подъём CF. Дальше любая дуга (A, Cl) — только сложения, без синусов */
+  let TE = null, BE = null;
+  const prep = (s, dir, cw, nc) => {
+    const ks = KO + 0.5, ext = [[-4 * s - ks, 80 * s + ks], [-33 * RS * s - ks, 38 * RS * s + ks]];
+    const AF = new Float32Array(nc * 10), CF = new Float32Array(nc * 10);
+    for (let i = 0; i < nc; i++) {
+      const xa = i * cw, xb = Math.min(W, xa + cw);
+      for (let e = 0; e < 2; e++) {
+        const e0 = dir > 0 ? ext[e][0] : -ext[e][1], e1 = dir > 0 ? ext[e][1] : -ext[e][0], lo = xa - e1, hi = xb - e0;
+        for (let j = 0; j <= 4; j++) { const x = lo + ((hi - lo) * j) / 4, q = i * 10 + e * 5 + j; AF[q] = pY(x, 0, 1, 0, dir); CF[q] = pY(x, 0, 0, 1, dir); }
       }
     }
-    return best;
+    return { s, AF, CF };
+  };
+  /* верх и низ рисунка в каждом столбце за весь пролёт (без сдвига c); возвращает среднюю высоту верха */
+  const envelope = (P, bk, A, Cl, nc) => {
+    const s = P.s, ks = KO + 0.5, bob = 2.4 * s * bk, AF = P.AF, CF = P.CF;
+    const st = -66 * s - ks - bob, sb = 3 * s + ks + bob, dt = -26 * s - 35 * RS * s - ks - s, db = -26 * s + 22 * RS * s + ks + 0.6 * s;
+    let mt = 0;
+    for (let i = 0; i < nc; i++) {
+      let t = 1e9, b = -1e9;
+      for (let j = 0; j < 10; j++) {
+        const q = i * 10 + j, y = A * AF[q] + Cl * CF[q], yt = y + (j < 5 ? st : dt), yb = y + (j < 5 ? sb : db);
+        if (yt < t) t = yt; if (yb > b) b = yb;
+      }
+      TE[i] = t; BE[i] = b; mt += t;
+    }
+    return mt / nc;
+  };
+  const plan = (dir) => {
+    const hdr = getHdr(), yMin = zoneTop(), hdrB = hdr ? hdr.offsetHeight : 0;
+    /* низ зоны: верхние ~34 % окна под шапкой (до кнопок под пальцем и середины экрана не доходит) */
+    const yLim = Math.max(yMin + 75 * S0 + 24, Math.round(hdrB + (H - hdrB) * 0.34));
+    OB.length = 0;
+    const ts = performance.now();
+    try { rng = rng || document.createRange(); scan(document.body, 1, yMin - 2, yLim + 2); } catch (e) { OB.length = 0; }
+    const tScan = performance.now() - ts;
+    const cw = Math.max(6, W / 80), nc = Math.ceil(W / cw);
+    TE = new Float32Array(nc); BE = new Float32Array(nc);
+    /* препятствия по столбцам: сперва крупные (раньше видно, что вариант дорогой); для каждого — первый и последний столбец
+       и ширина препятствия в каждом своём столбце (в общем массиве CWd с начала base) */
+    const no = OB.length / 5, ord = [];
+    for (let o = 0; o < no; o++) ord.push(o);
+    ord.sort((u, v) => OB[v * 5 + 4] - OB[u * 5 + 4]);
+    const OY0 = new Float32Array(no), OY1 = new Float32Array(no), OWt = new Float32Array(no);
+    const OC0 = new Int32Array(no), OC1 = new Int32Array(no), OBS = new Int32Array(no), CWd = [];
+    ord.forEach((o, r) => {
+      const ox0 = OB[o * 5], ox1 = OB[o * 5 + 2], i0 = Math.max(0, Math.floor(ox0 / cw)), i1 = Math.min(nc - 1, Math.floor((ox1 - 0.01) / cw));
+      OY0[r] = OB[o * 5 + 1]; OY1[r] = OB[o * 5 + 3]; OWt[r] = OB[o * 5 + 4]; OC0[r] = i0; OC1[r] = i1; OBS[r] = CWd.length - i0;
+      for (let i = i0; i <= i1; i++) CWd.push(Math.max(0, Math.min((i + 1) * cw, ox1) - Math.max(i * cw, ox0)));
+    });
+    /* желаемая дуга: края ниже середины на A, вход ниже выхода на Cl («лёгкий подъём к концу»); немного случая.
+       Варианты — по «цене» без препятствий: сперва обычный размер с полной дугой; дешевле найденного уже не будет — стоп */
+    const Aw = clamp(W * 0.05, 14, 44) * rnd(0.85, 1.1), Cw = clamp(W * 0.03, 8, 30) * rnd(0.7, 1.1);
+    const shapes = [];
+    for (const k of [1, 0.9, 0.8, 0.7]) for (const bk of [1, 0.35]) for (const [A, Cl] of [[Aw, Cw], [Aw, 0], [Aw * 0.4, Cw * 0.5], [0, 0]]) {
+      shapes.push({ k, bk, A, Cl, fixed: 150 * (1 - k) + (bk < 1 ? 3 : 0) + 0.35 * (Aw - A) + 0.2 * (Cw - Cl) + Math.random() * 1.5 });
+    }
+    shapes.sort((u, v) => u.fixed - v.fixed);
+    const PS = new Map();
+    let best = null, n = 0;
+    for (const sh of shapes) {
+      if (best && sh.fixed >= best.cost) break;   // средняя высота не выше верха зоны — дальше только дороже
+      const { k, bk, A, Cl } = sh;
+      let P = PS.get(k); if (!P) { P = prep(S0 * k, dir, cw, nc); PS.set(k, P); }
+      const mt = envelope(P, bk, A, Cl, nc);
+      let cLo = -1e9, cHi = 1e9, tMin = 1e9, bMax = -1e9;
+      for (let i = 0; i < nc; i++) { cLo = Math.max(cLo, yMin - TE[i]); cHi = Math.min(cHi, yLim - BE[i]); tMin = Math.min(tMin, TE[i]); bMax = Math.max(bMax, BE[i]); }
+      cLo = Math.ceil(cLo); if (cHi < cLo) cHi = cLo;   // в зону не помещается — только самая высокая полоса
+      for (let c = cLo, m = 0; c <= cHi && m < 200; c += 3, m++) {
+        const lb = sh.fixed + LAMBDA * (mt + c - yMin);
+        if (best && lb >= best.cost) break;   // ниже будет только дороже
+        let ov = 0, hard = 0;
+        for (let r = 0; r < no; r++) {
+          const oy0 = OY0[r] - c, oy1 = OY1[r] - c, ow = OWt[r];
+          if (oy0 >= bMax || oy1 <= tMin) continue;
+          const i0 = OC0[r], i1 = OC1[r], base = OBS[r];
+          let a = 0;
+          for (let i = i0; i <= i1; i++) {
+            const v = (BE[i] < oy1 ? BE[i] : oy1) - (TE[i] > oy0 ? TE[i] : oy0);
+            if (v > 0) a += v * CWd[base + i];
+          }
+          if (a) { ov += a * ow; if (ow >= HARD) hard += a; if (best && lb + ov / W >= best.cost) break; }
+        }
+        n++;
+        const cost = lb + ov / W;
+        if (!best || cost < best.cost) best = { cost, k, s: S0 * k, bk, A, Cl, c, hard: hard / W, yMin, yLim, top: tMin + c, bot: bMax + c };
+      }
+    }
+    /* искры следа не опускаются на строки под упряжкой: для каждого столбца — «пол» (верх ближней строки, кнопки или рисунка ниже) */
+    const p = best, fl = new Float32Array(nc);
+    envelope(PS.get(p.k), p.bk, p.A, p.Cl, nc);
+    for (let i = 0; i < nc; i++) fl[i] = H + 50;
+    for (let o = 0; o < OB.length; o += 5) {
+      if (OB[o + 4] < 0.5) continue;
+      const i0 = Math.max(0, Math.floor(OB[o] / cw)), i1 = Math.min(nc - 1, Math.floor((OB[o + 2] - 0.01) / cw));
+      for (let i = i0; i <= i1; i++) if (OB[o + 1] >= BE[i] + p.c - 2 && OB[o + 1] - 2 < fl[i]) fl[i] = OB[o + 1] - 2;
+    }
+    p.floor = fl; p.cw = cw; p.n = n; p.obs = OB.length / 5; p.tScan = tScan;
+    return p;
   };
 
   const start = (dir) => {
     ensureCanvas(); layout();
-    const hdr = getHdr(), tm = TEAM(N), len = (tm.x1 - tm.x0) * S;
-    /* сверху — ниже шапки и гирлянды; снизу — не ниже ~56 % окна на телефоне и ~62 % на компьютере (до кнопок под пальцем не доходит) */
-    const yMin = (hdr ? Math.max(hdr.offsetHeight, hdr.getBoundingClientRect().bottom) : 0) + (phone ? 44 : 50);
-    const yMax = Math.max(yMin + 80 * S, H * (phone ? 0.56 : 0.62));
-    /* желаемый размах: набор высоты (вход ниже, выход выше) и дуга; упряжка над полозом — 66 единиц, под ним с покачиванием — 4 */
-    const climbW = rnd(0.04, 0.1) * W * (phone ? 1 : 0.6), arcW = Math.min(W * (phone ? 0.035 : 0.04), H * 0.06) * rnd(0.5, 0.9);
-    const hiTop = 66 * S + KO, lo = 4 * S + KO + arcW * 0.1;
-    const band = pickBand(yMin, yMax, hiTop, lo, climbW + arcW) || { c: yMin + hiTop, D: 0, ov: -1 };
-    const kD = band.D / (climbW + arcW || 1), arc = arcW * kD;
-    const yIn = band.c + band.D, yOut = band.c + arc;   // низ полосы и верх (дуга поднимает середину ещё на arc — до c)
-    const ya = dir > 0 ? yIn : yOut, yb = dir > 0 ? yOut : yIn;
+    const t0p = performance.now();
+    const p = plan(dir), tPlan = performance.now() - t0p;
+    setScale(p.s);
+    const tm = TEAM(N), len = (tm.x1 - tm.x0) * S;
     /* холст — во всю ширину и от верха окна до низа полосы полёта с запасом на искры (ниже Санта не бывает) */
-    const ch = Math.min(H, Math.ceil(band.c + band.D + lo + 80));
+    const ch = Math.min(H, Math.ceil(p.bot + 80));
     cv.width = Math.max(1, Math.round(W * DPR)); cv.height = Math.max(1, Math.round(ch * DPR));
     cv.style.width = W + 'px'; cv.style.height = ch + 'px'; cv.style.opacity = '1'; cv.hidden = false;
+    /* скорость прежняя: телефон 5–6 с, планшет 6,5–8 с, компьютер 8–10 с на весь пролёт */
     const dur = phone ? rnd(5, 6) : W < 900 ? rnd(6.5, 8) : rnd(8, 10);
-    const m = 30 + 30 * S;
+    const m = 30 + 30 * S0;
     F = {
-      band: [Math.round(band.c - hiTop), Math.round(band.c + band.D + lo), Math.round(band.ov)],   // для отладки: верх, низ, «сколько закрыто»
-      dir, xa: 0, xb: W, ya, yb, arc,
+      band: [Math.round(p.top), Math.round(p.bot), Math.round(p.hard * 10) / 10],   // для отладки: верх, низ, «сколько закрыто крупного»
+      plan: { k: p.k, S: +p.s.toFixed(3), bk: p.bk, A: Math.round(p.A), Cl: Math.round(p.Cl), c: p.c, cost: Math.round(p.cost * 10) / 10, yMin: p.yMin, yLim: p.yLim, n: p.n, obs: p.obs, ms: +tPlan.toFixed(1), all: +(performance.now() - t0p).toFixed(1), scan: +p.tScan.toFixed(1) },
+      dir, c: p.c, A: p.A, Cl: p.Cl, bk: p.bk, floor: p.floor, cw: p.cw,
       x: dir > 0 ? -len - m : W + len + m, end: dir > 0 ? W + 6 * S + m : -6 * S - m,
       v: (W + 2 * len + 2 * m) / dur, boost: 0, wave: -1, waveEnd: -1, fade: -1, emit: 0, bbox: [0, 0, 0, 0], prev: null,
     };
-    for (const p of sparks) pool.push(p); sparks = [];
+    for (const q of sparks) pool.push(q); sparks = [];
     flying = true; T = 0; run();
   };
   const finish = () => {
@@ -547,7 +693,7 @@
       const pt = parts[i];
       pt.x = F.x + F.dir * pt.dx * S;
       if (pt.k === 'sl') {
-        pt.bob = Math.sin(T * 2.6) * 1.3 * S + Math.sin(T * 1.1 + 1) * 1.1 * S;
+        pt.bob = (Math.sin(T * 2.6) * 1.3 + Math.sin(T * 1.1 + 1) * 1.1) * S * F.bk;   // в тесном просвете покачивание меньше
         pt.y = pathY(pt.x) + pt.bob;
         pt.th = 0;
       } else {
@@ -578,9 +724,11 @@
     for (let i = sparks.length - 1; i >= 0; i--) {
       const p = sparks[i];
       p.age += dt;
-      if (p.age >= p.life) { pool.push(p); sparks[i] = sparks[sparks.length - 1]; sparks.pop(); continue; }
       p.vx *= Math.exp(-1.6 * dt); p.vy = p.vy * Math.exp(-1.6 * dt) + p.g * dt;
       p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+      /* искра не опускается на строку под упряжкой: у «пола» своего столбца гаснет за 8 px */
+      p.fl = F.floor[clamp(Math.floor(p.x / F.cw), 0, F.floor.length - 1)] - p.y;
+      if (p.age >= p.life || p.fl <= 0) { pool.push(p); sparks[i] = sparks[sparks.length - 1]; sparks.pop(); continue; }
       if (p.x < sx0) sx0 = p.x; if (p.x > sx1) sx1 = p.x; if (p.y < sy0) sy0 = p.y; if (p.y > sy1) sy1 = p.y;
     }
 
@@ -595,7 +743,7 @@
 
     // 1) искры (под упряжкой)
     for (const p of sparks) {
-      const k = p.age / p.life, a = (1 - k) * (2 - k) * 0.5 * (k < 0.06 ? k / 0.06 : 1);
+      const k = p.age / p.life, a = (1 - k) * (2 - k) * 0.5 * (k < 0.06 ? k / 0.06 : 1) * (p.fl < 8 ? p.fl / 8 : 1);
       const sp = p.spr, sc = p.sc * (1 - k * 0.3) * (1 + 0.18 * Math.sin(p.tw + p.age * 14));   // искра чуть мерцает
       g.globalAlpha = a * p.am;
       const c = Math.cos(p.rot) * sc * DPR, s = Math.sin(p.rot) * sc * DPR;
@@ -691,6 +839,7 @@
     if (mqStill.matches) return;
     if (!snowOn) { schedule(NOW ? 10 : rnd(45, 75), true); return; }   // снег убран — этот пролёт пропускаем, ждём следующего
     if (root.classList.contains('intro') || locked()) { schedule(1.5, true); return; }   // занавес входа или открыто окно — чуть позже
+    if ((document.documentElement.clientWidth || window.innerWidth) < 200 || window.innerHeight < 200) { schedule(rnd(45, 75), true); return; }   // окно крошечное (или скрытая рамка) — не летим
     const dir = dirNext; dirNext = -dirNext;
     start(dir);
   };
@@ -748,7 +897,7 @@
   if (QS) {
     window.RICCA_SANTA = {
       fly: (dir) => { if (flying) return false; clearTimeout(timer); timer = 0; start(dir || dirNext); dirNext = -(dir || dirNext); return true; },
-      info: () => ({ flying, x: F && F.x, dir: F && F.dir, bbox: F && F.bbox.slice(), band: F && F.band, T, sparks: sparks.length, S, N, DPR, W, H, z: cv && cv.style.zIndex, raf: !!raf, snowOn, frameMs: DBG.ms.slice(-240) }),
+      info: () => ({ flying, x: F && F.x, dir: F && F.dir, bbox: F && F.bbox.slice(), band: F && F.band, plan: F && F.plan, parts: parts.map((q) => [q.k, q.x, q.y]), T, sparks: sparks.length, S, N, DPR, W, H, z: cv && cv.style.zIndex, raf: !!raf, snowOn, frameMs: DBG.ms.slice(-240) }),
       poster: (c, opt) => {   // рисунок на чужом холсте — для проверки рисунка крупно
         opt = opt || {};
         const s0 = opt.s || 4, d0 = opt.dpr || 1, n = opt.n || 3, sv = { S, DPR, SPR, SPARK, sprKey, F, parts: parts.slice(), N, T, phone };
