@@ -439,6 +439,17 @@ html[data-ny] .intro > :not(.intro__snow) { position: relative; z-index: 1; }
   html[data-ny] .intro { padding-bottom: clamp(72px, 7vw, 100px); }
   /* края сугроба растворяются на ширине поля страницы — ратрак въезжает и уезжает плавно, без обрыва */
   .intro__snow { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--g, 20px), #000 calc(100% - var(--g, 20px)), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 var(--g, 20px), #000 calc(100% - var(--g, 20px)), transparent 100%); }
+  /* 1 декабря, владелец: «Ёлку добавь» (js/snow.js). От 1100 px все категории в один ряд — ёлка стоит под подписями, ей нужна
+     земля чуть выше (+24 px). Только в окнах от 800 px высотой: низ блока тогда не ниже 771 px, сугроб и ратрак видны целиком;
+     в окне ниже (ноутбук, браузер не на весь экран) — прежние 100 px, ёлка подбирается сама.
+     На телефоне последняя плитка во всю ширину — ссылка только на рисунке и подписи (и сама ссылка ловит касание только там),
+     чтобы касание ёлки рядом не открывало конструктор */
+  @media (min-width: 1100px) and (min-height: 800px) { html[data-ny] .intro { padding-bottom: 124px; } }
+  @media (max-width: 767.98px) {
+    html[data-ny] .cats > li:last-child:nth-child(odd) > .cats__a { width: fit-content; margin-inline: auto; pointer-events: none; }
+    html[data-ny] .cats > li:last-child:nth-child(odd) > .cats__a > * { pointer-events: auto; }
+    html[data-ny] .cats > li:last-child:nth-child(odd) .cats__i { width: 172px; }   /* тот же размер, что и был: min(172px, 92 %) */
+  }
 }
 .intro__snow.is-on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .intro__snow { display: none; } }

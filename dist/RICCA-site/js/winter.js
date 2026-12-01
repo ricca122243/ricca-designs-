@@ -1,10 +1,10 @@
 /* RICCA · Новый год по всему сайту (1 декабря, владелец: «снег повсюду, надо быть гирлянды, шарики для ёлок где-то добавляй»).
    Работает с 1 декабря по 14 января по времени Алматы (как js/season.js); заранее — ?ny=1, выключить показ — ?ny=0.
-   1) Гирлянда — под шапкой каждой страницы: тонкий провод провисает дугами, на нём лампочки холодных тонов сайта
-      (белая с голубым ореолом, ледяной голубой, морозно-сиреневый, ледяной мятный) — мягко мерцают, каждая в своём ритме.
-   2) Ёлочные шары — на первом экране главной, по краям (на телефоне — по одному с каждой стороны, на компьютере — по два):
-      висят на нитках и чуть качаются; стекло — светлый перелив с бликом, рисунок тонкой линией (полоски, точки,
-      снежинка); колпачок и петелька — тем же чернилом, что рисунки категорий.
+   1) Гирлянда — под шапкой каждой страницы: тонкий витой тёмно-зелёный провод провисает дугами, на нём стеклянные
+      лампочки «C9» — бордо и изумруд через одну (?nylamps=red — только красные); медленно «дышат» по очереди (см. раздел 1).
+   2) Ёлочные шары — на первом экране главной, по краям (на телефоне — два, на компьютере — до шести, сколько поместится
+      рядом с заголовком, не задевая его): висят на нитках и чуть качаются. Цветное стекло в гамме гирлянды — бордо,
+      изумруд, серебро; тонкий узор (пояс с точками, снежинка, горошек, полосы), колпачок — серебристая сталь (см. раздел 2).
    3) Снег повсюду — редкие снежинки тонкой линией поверх страницы (не мешают читать: прозрачность 0,1–0,2, 10–28 штук
       на экран, не ловят нажатия). На первом экране главной у снега свой холст (js/snow.js) — там этот слой не рисует.
    1 декабря (вечер), владелец: «Чтобы при касании двигались прям плавно», «Гирлянды чтобы засвечивались», «кнопку типо убрать снег».
@@ -15,9 +15,10 @@
       всегда сверху слева. Гирлянда — у каждого пролёта точка провиса на пружине: толчок уходит к соседям затухающей
       волной, лампочки качаются следом за проводом. Снежинки у пальца мягко расступаются. Всё через скорость и пружины:
       без скачков, от частоты кадров не зависит.
-   5) Свечение. При открытии страницы лампочки засвечиваются одна за другой (на главной с занавесом входа — когда он ушёл), ореолы — насыщенные холодные цвета (нарисованы
-      заранее в маленькие холсты, каждый кадр только переносятся), время от времени по гирлянде пробегает мягкая волна
-      света, от касания ближние лампочки вспыхивают и за ~1,2 с гаснут до обычного.
+   5) Свечение. При открытии страницы лампочки засвечиваются одна за другой (на главной с занавесом входа — когда он ушёл), ореолы — в цвет стекла,
+      небольшие и мягкие (нарисованы заранее в маленькие холсты, каждый кадр только переносятся); бордовые и зелёные
+      разгораются по очереди за 6 с, время от времени по гирлянде пробегает мягкая волна света, от касания ближние
+      лампочки вспыхивают и за ~1,2 с гаснут до обычного.
    6) Кнопка «Убрать снег» — слева внизу, зеркально кнопке WhatsApp. Выбор запоминается: localStorage 'ricca:snow' = 'off',
       <html data-snow="off"> и событие 'ricca:snow' { on } — тот же договор, что в конструкторе; снег первого экрана
       (js/snow.js) слушает то же событие. Гирлянда и шары остаются всегда. Уступает место, как WhatsApp, только кнопкам, полям,
@@ -49,7 +50,14 @@
   if (!ny) return;
 
   const STILL = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const EN = root.lang === 'en' || /^\/en(\/|\.html|$)/.test(location.pathname);
+  /* Санта (js/santa.js) — подключаем отсюда, чтобы не править 130 страниц; тот же ?v=, что у этого файла */
+  if (!STILL && document.currentScript && document.currentScript.src) {
+    try {
+      const me = new URL(document.currentScript.src), u = new URL('santa.js', me); u.search = me.search;
+      const s = document.createElement('script'); s.src = u.href; s.defer = true; document.head.appendChild(s);
+    } catch (e) { /* без Санты */ }
+  }
+  const EN =root.lang === 'en' || /^\/en(\/|\.html|$)/.test(location.pathname);
   const DEBUG = /[?&]nydebug=1\b/.test(location.search);
   const INK = '#0A0A0A';
   const TAU = Math.PI * 2;
@@ -111,13 +119,75 @@
   }
 
   /* ---------- 1. гирлянда под шапкой ---------- */
-  const LAMPS = [
-    { glass: '#FFFFFF', halo: [112, 168, 244] },   // белая — с голубым ореолом
-    { glass: '#A9CFF7', halo: [74, 148, 238] },    // ледяной голубой
-    { glass: '#CDBFF6', halo: [140, 112, 232] },   // морозно-сиреневый
-    { glass: '#A3E2D6', halo: [52, 184, 162] },    // ледяной мятный
-    { glass: '#8DB8F0', halo: [64, 124, 226] },    // глубокий ледяной
-  ];
+  /* 1 декабря (ночь), владелец: «Лампочки получше сделай… Красными только. Или… зелёный и бордовый. Попремиальнее, интереснее».
+     Исключение из холодной палитры сайта — только для лампочек гирлянды (золота, латуни, бежевого по-прежнему нет).
+     Тема по умолчанию — бордо и изумруд через одну; ?nylamps=red — только красные (рубин, гранат, бордо), для просмотра,
+     не запоминается. Лампочка — стеклянная «C9» (конус с плечиками): тёмный край, насыщенное тело, светлая горячая
+     сердцевина, тонкий блик сверху слева; цоколь — воронёный графит с тонким светлым бликом. Всё нарисовано заранее
+     в маленькие холсты: «стекло не горит», «стекло горит», «жар сердцевины» и ореол — в кадре только drawImage.
+     rim — край, deep/body/bright — тело от края к середине, core — сердцевина, hot — жар при вспышке, off — стекло без света
+     (off — тёмное, но цветное стекло: на спаде «дыхания» лампочка остаётся бордовой или изумрудной, а не чёрной каплей) */
+  const LAMP_SETS = {
+    duo: [
+      { rim: '#260410', deep: '#4E081B', body: '#80102B', bright: '#B21B3A', core: '#FF8294', hot: '#FFEAED', off: ['#5A0C1C', '#3A0714', '#22040B'], halo: [160, 16, 44] },   // бордо
+      { rim: '#03241A', deep: '#06503A', body: '#0B7A50', bright: '#16A86C', core: '#8CEBC0', hot: '#EAFFF5', off: ['#0E5A40', '#083A2A', '#04231A'], halo: [6, 146, 96] },     // изумруд, бутылочное стекло
+    ],
+    red: [
+      { rim: '#33040C', deep: '#780A1C', body: '#BC132D', bright: '#EA2B43', core: '#FF9CA6', hot: '#FFEBED', off: ['#741020', '#4C0814', '#2A040B'], halo: [200, 22, 48] },    // рубин
+      { rim: '#26030A', deep: '#5E0816', body: '#991027', bright: '#C91F3A', core: '#FF8494', hot: '#FFE8EB', off: ['#62101E', '#3E0711', '#230309'], halo: [168, 18, 44] },    // гранат
+      { rim: '#1E0208', deep: '#480614', body: '#7A0E26', bright: '#A5193B', core: '#F27C92', hot: '#FFE6EB', off: ['#560C1C', '#360613', '#1E030A'], halo: [138, 16, 44] },    // бордо
+    ],
+  };
+  const LAMPS = LAMP_SETS[/[?&]nylamps=red\b/.test(location.search) ? 'red' : 'duo'];
+  const BREATH = 6;   // «дыхание»: два канала (бордо и изумруд, в красной теме — чётные и нечётные) разгораются по очереди, период 6 с
+  const WIRE = ['#122A1D', '#356349'];   // провод: две тонкие тёмно-зелёные нити — тёмная по оси, светлее обвивает
+  /* форма стекла «C9»: узкое горлышко под цоколем, плечики, конус к скруглённому кончику. y0 — верх стекла, W × H — размер */
+  const glassPath = (g, W, H, y0) => {
+    const h = W / 2, n = W * 0.36;
+    g.beginPath(); g.moveTo(-n, y0);
+    g.bezierCurveTo(-h * 0.95, y0 + H * 0.04, -h, y0 + H * 0.16, -h, y0 + H * 0.34);
+    g.bezierCurveTo(-h, y0 + H * 0.6, -h * 0.34, y0 + H * 0.86, -h * 0.12, y0 + H * 0.98);
+    g.quadraticCurveTo(0, y0 + H * 1.03, h * 0.12, y0 + H * 0.98);
+    g.bezierCurveTo(h * 0.34, y0 + H * 0.86, h, y0 + H * 0.6, h, y0 + H * 0.34);
+    g.bezierCurveTo(h, y0 + H * 0.16, h * 0.95, y0 + H * 0.04, n, y0);
+    g.closePath();
+  };
+  /* заготовки одной лампочки: off — стекло без света с цоколем, on — горящее стекло с цоколем, hot — жар сердцевины.
+     Начало координат — точка на проводе, ось лампочки — вниз */
+  const lampSprites = (L, cw, ch, W, H) => {
+    const y0 = ch - 0.35, pad = 1.5, sw = W + pad * 2, sh = ch + H + pad * 2, cx = -W * 0.06, cy = y0 + H * 0.44;
+    const one = (paint) => sprite(sw, sh, (g) => { g.translate(sw / 2, pad); paint(g); });
+    const shine = (g, a) => {   // тонкий блик сверху слева
+      g.save(); g.globalAlpha = a; g.strokeStyle = '#FFFFFF'; g.lineWidth = Math.max(0.45, W * 0.1); g.lineCap = 'round';
+      g.beginPath(); g.moveTo(-W * 0.3, y0 + H * 0.2); g.quadraticCurveTo(-W * 0.34, y0 + H * 0.36, -W * 0.22, y0 + H * 0.54); g.stroke(); g.restore();
+    };
+    const cap = (g) => {   // воронёный графит: хомутик на проводе, гильза, светлая тонкая полоска слева, одна насечка
+      const lg = g.createLinearGradient(-cw / 2, 0, cw / 2, 0);
+      lg.addColorStop(0, '#121418'); lg.addColorStop(0.3, '#4A515B'); lg.addColorStop(0.55, '#262A30'); lg.addColorStop(1, '#0E1013');
+      g.fillStyle = lg; g.fillRect(-cw / 2 - 0.3, -0.4, cw + 0.6, 1.1); g.fillRect(-cw / 2, 0.5, cw, ch - 0.5);
+      g.globalAlpha = 0.75; g.fillStyle = '#C3CBD5'; g.fillRect(-cw * 0.28, 0.9, Math.max(0.45, cw * 0.14), ch - 1.3);
+      g.globalAlpha = 0.6; g.fillStyle = '#050607'; g.fillRect(-cw / 2, ch * 0.58, cw, 0.45); g.globalAlpha = 1;
+    };
+    const glass = (g, stops, rimA, shineA) => {
+      glassPath(g, W, H, y0);
+      const rg = g.createRadialGradient(cx, cy, 0, cx, cy, H * 0.66);
+      stops.forEach(([o, c]) => rg.addColorStop(o, c));
+      g.fillStyle = rg; g.fill();
+      g.lineWidth = 0.55; g.strokeStyle = L.rim; g.globalAlpha = rimA; g.stroke(); g.globalAlpha = 1;
+      shine(g, shineA); cap(g);
+    };
+    return {
+      off: one((g) => glass(g, [[0, L.off[0]], [0.6, L.off[1]], [1, L.off[2]]], 0.9, 0.5)),
+      on: one((g) => glass(g, [[0, L.core], [0.14, L.bright], [0.4, L.body], [0.78, L.deep], [1, L.rim]], 0.8, 0.85)),
+      hot: one((g) => {
+        glassPath(g, W, H, y0); g.clip();
+        const rg = g.createRadialGradient(cx, cy, 0, cx, cy, W * 0.4);
+        rg.addColorStop(0, L.hot); rg.addColorStop(0.45, L.core); rg.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = rg; g.fillRect(-W, y0, W * 2, H);
+      }),
+      sw, sh, ox: sw / 2, oy: pad, mid: ch + H * 0.45,
+    };
+  };
   const GX = (TAU * 1.05) ** 2, GY = (TAU * 1.5) ** 2, GC = 2.6;   // провод: вбок ~1 Гц, вверх-вниз 1,5 Гц, гаснет за ~2 с
   const BK = (TAU * 2.1) ** 2, BC = 3.4, BG = 0.045;               // лампочка — короткий маятник: 2 Гц, отстаёт от провода
   const hdr = document.querySelector('.hdr, .mp-top');
@@ -127,22 +197,31 @@
     /* on0 — когда начинают засвечиваться лампочки (с); при занавесе входа главной — после него (см. start ниже) */
     G = { cv, g: null, w: 0, h: 64, spans: [], bulbs: [], halo: [], q: [], wave: null, nextWave: 2.6, on0: 0.25, rect: null, vis: true };
     G.size = () => {
-      const w = hdr.getBoundingClientRect().width || window.innerWidth;
+      /* холст и заготовки — в 2x, как весь слой (проверено: 3x на телефоне роняет кадры при CPU ×6 на ~14 %) */
+      const w = hdr.getBoundingClientRect().width || window.innerWidth, d = DPR();
       G.g = fit(cv, w, G.h);
-      if (w === G.w && G.spans.length) return;   // ширина та же (на телефоне прячется панель адреса) — провод не сбрасываем
-      G.w = w;
+      if (w === G.w && d === G.d && G.spans.length) return;   // ширина та же (на телефоне прячется панель адреса) — провод не сбрасываем
+      G.w = w; G.d = d;
       const phone = w < 600, S = phone ? 118 : 168, n = Math.max(2, Math.round(w / S)), step = w / n, sag = phone ? 11 : 15, per = phone ? 4 : 5;
-      G.R = phone ? 20 : 24;                                   // радиус ореола
+      G.R = phone ? 17 : 20;                                   // радиус ореола: небольшой и мягкий — красный не расплывается розовым пятном
       G.AX = phone ? 10 : 14; G.AY = phone ? 6 : 8;           // наибольший размах точки провиса вбок и вверх-вниз, px
+      G.hp = phone ? 3.4 : 3.8;                                // шаг перекрута провода, px
+      /* 1 декабря (ночь), владелец: «внимание должно падать на них». Ореол насыщеннее: у стекла — яркий плотный цвет
+         (в 1,2 раза светлее цвета ореола), дальше — глубокий (0,85) и быстро сходит на нет. Плотная середина и короткий
+         хвост — свет читается цветным, а не розовым пятном на голубой и белой шапке. Радиус прежний */
       G.halo = LAMPS.map((l) => sprite(G.R * 2, G.R * 2, (g) => {
-        const [r, gg, b] = l.halo, c = (a) => `rgba(${r},${gg},${b},${a})`, rg = g.createRadialGradient(G.R, G.R, 0, G.R, G.R, G.R);
-        rg.addColorStop(0, c(0.95)); rg.addColorStop(0.15, c(0.72)); rg.addColorStop(0.36, c(0.36)); rg.addColorStop(0.62, c(0.12)); rg.addColorStop(1, c(0));
+        const tone = (k, a) => `rgba(${l.halo.map((v) => Math.min(255, Math.round(v * k))).join(',')},${a})`, rg = g.createRadialGradient(G.R, G.R, 0, G.R, G.R, G.R);
+        rg.addColorStop(0, tone(1.22, 0.9)); rg.addColorStop(0.12, tone(1.22, 0.72)); rg.addColorStop(0.28, tone(1, 0.36)); rg.addColorStop(0.5, tone(0.85, 0.1)); rg.addColorStop(0.75, tone(0.85, 0.02)); rg.addColorStop(1, tone(0.85, 0));
         g.fillStyle = rg; g.fillRect(0, 0, G.R * 2, G.R * 2);
       }));
+      /* стекло 7 × 11 px на телефоне и 7,6 × 12 px на компьютере, цоколь 3,8 × 4 и 4,2 × 4,4 px —
+         крупнее прежних холодных лампочек (эллипс 6,4 × 9,6 px). В холсте 64 px с запасом: при самом сильном размахе
+         кончик лампочки не ниже ~41 px, край ореола не ниже ~58 px */
+      G.lamp = LAMPS.map((l) => (phone ? lampSprites(l, 3.8, 4, 7, 11) : lampSprites(l, 4.2, 4.4, 7.6, 12)));
       G.spans = []; G.bulbs = []; G.q = [];
       for (let i = 0; i < n; i++) {
-        G.spans.push({ x0: i * step, x1: (i + 1) * step, sag, ox: 0, oy: 0, vx: 0, vy: 0, ax: 0, ay: 0, pvx: 0, pvy: 0, ph: rnd(0, TAU) });
-        for (let k = 1; k <= per; k++) G.bulbs.push({ i, t: k / (per + 1), c: (i * per + k) % LAMPS.length, ph: rnd(0, TAU), sp: rnd(0.8, 1.9), b: 0, bv: 0, fl: 0, x: 0, y: 0, a: 0 });
+        G.spans.push({ x0: i * step, x1: (i + 1) * step, sag, ox: 0, oy: 0, vx: 0, vy: 0, ax: 0, ay: 0, pvx: 0, pvy: 0, ph: rnd(0, TAU), m: Math.max(2, Math.round(step / G.hp)) });
+        for (let k = 1; k <= per; k++) { const j = i * per + k - 1; G.bulbs.push({ i, t: k / (per + 1), c: j % LAMPS.length, ch: j % 2, b: 0, bv: 0, fl: 0, x: 0, y: 0, a: 0 }); }
       }
     };
     /* точка провода: x — от края пролёта до края, вбок сдвигает точка провиса; y — дуга глубиной sag + oy */
@@ -210,11 +289,13 @@
         if (dvx || dvy) G.kick(i, dvx, dvy, T);
       });
     };
-    /* яркость лампочки: тихое мерцание + бегущая волна + вспышка от касания; при открытии — засвечиваются слева направо */
+    /* яркость лампочки: «дыхание» в два канала + бегущая волна + вспышка от касания; при открытии — засвечиваются слева направо.
+       Каналы в противофазе: пока бордовые разгораются, зелёные притихают, общий свет гирлянды ровный. Случайного мерцания нет.
+       На спаде яркость не ниже 0,55 — притихшая лампочка остаётся цветным стеклом */
     const lit = (b, T) => {
-      if (STILL) return 0.8;
+      if (STILL) return 0.85;   // «меньше движения» — горят ровно
       const on = smooth((T - G.on0 - (b.x / Math.max(1, G.w)) * 0.9) / 0.3);
-      let I = 0.55 + 0.35 * (0.5 + 0.5 * Math.sin(T * b.sp + b.ph));
+      let I = 0.55 + 0.45 * (0.5 - 0.5 * Math.cos((TAU * T) / BREATH + (b.ch ? Math.PI : 0)));
       if (G.wave) { const d = (b.x - G.wave.x) / G.wave.wd; I += 0.7 * Math.exp(-d * d); }
       I += 0.85 * smooth(b.fl);
       return on * I;
@@ -234,70 +315,347 @@
         const dx = (s.x1 - s.x0) + 4 * (1 - 2 * b.t) * s.ox, dy = 4 * (1 - 2 * b.t) * (s.sag + s.oy);
         b.x = x; b.y = y; b.a = Math.atan2(dy, dx) * 0.35 + b.b; b.I = lit(b, T);
       }
-      /* ореолы — под проводом и лампочками */
+      /* ореолы — под проводом и лампочками, по центру стекла */
+      const mid = G.lamp[0].mid;
       for (const b of G.bulbs) {
         if (b.I <= 0.01) continue;
-        const R = G.R * (0.92 + 0.28 * clamp(b.I - 0.9, 0, 1)), cx = b.x - Math.sin(b.a) * 8, cy = b.y + Math.cos(b.a) * 8;
-        g.globalAlpha = clamp(0.22 + 0.64 * b.I, 0, 1); g.drawImage(G.halo[b.c], cx - R, cy - R, R * 2, R * 2);
+        const R = G.R * (0.92 + 0.3 * clamp(b.I - 0.9, 0, 1)), cx = b.x - Math.sin(b.a) * mid, cy = b.y + Math.cos(b.a) * mid;
+        g.globalAlpha = clamp(0.14 + 0.76 * b.I, 0, 1); g.drawImage(G.halo[b.c], cx - R, cy - R, R * 2, R * 2);
       }
-      g.globalAlpha = 0.5; g.lineWidth = 1; g.strokeStyle = INK; g.beginPath();
+      /* провод — две тонкие нити: тёмная идёт по оси, светлая обвивает её дужками на шаг перекрута, то сверху, то снизу.
+         Нити тоньше лампочек по весу (0,8 и 0,55 px): главные — лампочки, провод их только держит */
+      g.globalAlpha = 1; g.lineWidth = 0.8; g.strokeStyle = WIRE[0]; g.beginPath();
       for (const s of G.spans) { g.moveTo(s.x0, 1); g.quadraticCurveTo((s.x0 + s.x1) / 2 + 2 * s.ox, 1 + 2 * (s.sag + s.oy), s.x1, 1); }
       g.stroke();
-      for (const b of G.bulbs) {
-        const L = LAMPS[b.c], I = clamp(b.I, 0, 1);
-        g.save(); g.translate(b.x, b.y); g.rotate(b.a);
-        g.globalAlpha = 1; g.fillStyle = INK; g.fillRect(-1.6, 0, 3.2, 3.4);   // цоколь
-        g.beginPath(); g.ellipse(0, 8, 3.2, 4.8, 0, 0, TAU);
-        g.fillStyle = L.glass; g.globalAlpha = 0.7 + 0.3 * I; g.fill();
-        g.globalAlpha = 0.4; g.strokeStyle = INK; g.lineWidth = 0.8; g.stroke();
-        g.globalAlpha = 0.25 + 0.75 * I; g.fillStyle = '#FFFFFF'; g.beginPath(); g.ellipse(-0.6, 7.2, 1.3, 2.6, 0, 0, TAU); g.fill();   // светящаяся сердцевина
-        g.restore();
+      g.lineWidth = 0.55; g.strokeStyle = WIRE[1]; g.beginPath();
+      for (const s of G.spans) {
+        const L = s.x1 - s.x0, Y = s.sag + s.oy, m = s.m, A = 2 * 0.55;   // контрольная точка вдвое дальше — нить отходит от оси на 0,55 px
+        g.moveTo(s.x0, 1);
+        for (let k = 0; k < m; k++) {
+          const tm = (k + 0.5) / m, tb = (k + 1) / m, km = 4 * tm * (1 - tm), kb = 4 * tb * (1 - tb);
+          const tx = L + 4 * (1 - 2 * tm) * s.ox, ty = 4 * (1 - 2 * tm) * Y, il = 1 / Math.sqrt(tx * tx + ty * ty), o = k & 1 ? A : -A;
+          g.quadraticCurveTo(s.x0 + tm * L + km * s.ox - ty * il * o, 1 + km * Y + tx * il * o, s.x0 + tb * L + kb * s.ox, 1 + kb * Y);
+        }
       }
-      g.globalAlpha = 1;
+      g.stroke();
+      /* лампочки: стекло без света, поверх — горящее с прозрачностью по яркости, ярче обычного — жар сердцевины */
+      const d = G.d;
+      for (const b of G.bulbs) {
+        const s = G.lamp[b.c], co = Math.cos(b.a), si = Math.sin(b.a), I = b.I;
+        g.setTransform(d * co, d * si, -d * si, d * co, d * b.x, d * b.y);
+        g.globalAlpha = 1; g.drawImage(s.off, -s.ox, -s.oy, s.sw, s.sh);
+        if (I > 0.01) { g.globalAlpha = I < 1 ? I : 1; g.drawImage(s.on, -s.ox, -s.oy, s.sw, s.sh); }
+        if (I > 1.02) { g.globalAlpha = I < 2 ? I - 1 : 1; g.drawImage(s.hot, -s.ox, -s.oy, s.sw, s.sh); }
+      }
+      g.setTransform(d, 0, 0, d, 0, 0); g.globalAlpha = 1;
     };
   }
 
   /* ---------- 2. ёлочные шары на первом экране главной ---------- */
+  /* 1 декабря (ночь), владелец: «Дай им цвет, внимание должно падать на них — на оформление сайта».
+     Шары — цветное стекло в гамме лампочек гирлянды: глубокое бордо, изумруд и серебристо-белое (зеркальное) стекло.
+     На цветных — тонкий белый узор (пояс с точками, снежинка, горошек), на серебряных — бордовый или изумрудный.
+     Объём: тёмный край, насыщенное тело, мягкое «окно» света сверху слева и тонкий острый блик, рефлекс снизу,
+     еле заметное свечение в цвет стекла вокруг. Колпачок — серебристая сталь с бликом и зубчиками, петелька из проволоки.
+     Каждый шар — четыре заготовки в маленьких холстах (стекло со свечением, узор, свет, колпачок): в кадре только drawImage
+     и поворот, ни одного градиента. Узор и колпачок поворачиваются вместе с шаром, свет и блик — всегда сверху слева.
+     Места шаров не заданы числами намертво: при каждой смене размера ищем, где им свободно — по строкам заголовка
+     и поздравления (а не по рамке блока) и выше рисунков категорий; шар, которому места нет, не рисуем.
+     Место выбираем так, чтобы и от касания шар мог качнуться в обе стороны, не задев строки и не уйдя за край экрана;
+     предел размаха каждого шара считаем по тем же строкам (reach). Шары — парами слева и справа. */
   const intro = document.querySelector('#catalog .intro');
   const BC_ = 0.9;                                      // затухание шара: размах убывает как e^(−0,45 t) — до тихого покачивания за 4–5 с
   const KPHI = (TAU / 0.55) ** 2, CPHI = 5, GPHI = 1.2;   // поворот шара на петельке
   let B = null;
   if (intro) {
     const cv = mk('ny-balls'); intro.appendChild(cv);
-    const TINTS = [['#FFFFFF', '#CFE2FA', '#8FB4E6'], ['#FFFFFF', '#EEF1F6', '#AAB5C6'], ['#FFFFFF', '#E7E3FA', '#A69DDB'], ['#FFFFFF', '#DDF1EE', '#8CC9C0']];
-    B = { cv, g: null, w: 0, h: 0, off: 0, balls: [], rect: null, vis: true };
+    const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const rgba = (h, a) => { const [r, g, b] = hex(h); return `rgba(${r},${g},${b},${a})`; };
+    /* стекло: rim — край, deep/body/bright — тело от края к свету, lit — свет у «окна», refl — рефлекс снизу, glow — свечение вокруг */
+    const GLASS = {
+      bordo: { rim: '#22030D', deep: '#4C0818', body: '#7E0F2B', bright: '#AA1C3B', lit: '#D9546C', refl: '#E8536B', glow: '#A0102E', ga: 0.16, ink: '#FFFFFF' },
+      emerald: { rim: '#021F17', deep: '#044230', body: '#096B47', bright: '#119462', lit: '#4FCB98', refl: '#3CD195', glow: '#08865A', ga: 0.18, ink: '#FFFFFF' },
+      silver: { rim: '#4E5763', deep: '#828C99', body: '#BCC4CE', bright: '#E6EAEF', lit: '#FFFFFF', refl: '#FFFFFF', glow: '#FFFFFF', ga: 0.55, mirror: true },
+    };
+    const INK_BORDO = '#7A0F2A', INK_EMERALD = '#08603F', THREAD = '#2E343B';
+    /* узор лежит на сфере: смотрим чуть сверху (TILT), экватор — пологая дуга ниже середины; у края узор тускнеет */
+    const TILT = 0.24;
+    const proj = (R, la, lo) => { const cl = Math.cos(la), x = R * cl * Math.sin(lo), yu = R * Math.sin(la), z = R * cl * Math.cos(lo); return [x, z * Math.sin(TILT) - yu * Math.cos(TILT), z * Math.cos(TILT) + yu * Math.sin(TILT)]; };
+    const visible = (R, la) => { const out = []; for (let k = 0; k <= 72; k++) { const p = proj(R, la, -Math.PI + (k / 72) * TAU); if (p[2] > -0.5) out.push(p); } return out; };
+    const parallel = (g, R, la) => { visible(R, la).forEach(([x, y], k) => (k ? g.lineTo(x, y) : g.moveTo(x, y))); };
+    const band = (g, R, la, hw) => {   // полоса между двумя параллелями
+      const a = visible(R, la + hw), b = visible(R, la - hw).reverse();
+      g.beginPath(); a.concat(b).forEach(([x, y], k) => (k ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill();
+    };
+    const dot = (g, R, la, lo, r) => { const [x, y, z] = proj(R, la, lo); if (z < R * 0.1) return; g.beginPath(); g.ellipse(x, y, Math.max(0.2, (r * z) / R), r, Math.atan2(y, x), 0, TAU); g.fill(); };
+    const flake = (g, s) => {
+      g.beginPath();
+      for (let k = 0; k < 6; k++) {
+        const q = (k * Math.PI) / 3 - Math.PI / 2, c = Math.cos(q), si = Math.sin(q);
+        g.moveTo(0, 0); g.lineTo(c * s, si * s);
+        for (const [at, tl] of [[0.4, 0.3], [0.68, 0.22]]) for (const sd of [-1, 1]) { const q2 = q + sd * 0.82; g.moveTo(c * s * at, si * s * at); g.lineTo(c * s * at + Math.cos(q2) * s * tl, si * s * at + Math.sin(q2) * s * tl); }
+      }
+      g.stroke();
+    };
+    const PATTERN = {
+      /* пояс: узкая полоса по экватору с тонкой кромкой и два ряда точек */
+      belt: (g, R, ink, lw) => {
+        g.fillStyle = ink; g.strokeStyle = ink; g.lineWidth = lw;
+        g.globalAlpha = 0.2; band(g, R, 0, 0.085);
+        g.globalAlpha = 0.95; for (const la of [0.085, -0.085]) { g.beginPath(); parallel(g, R, la); g.stroke(); }
+        for (const [la, off] of [[0.33, 0], [-0.3, 0.26]]) for (let lo = -Math.PI + off; lo < Math.PI; lo += 0.52) dot(g, R, la, lo, R * 0.048);
+      },
+      /* снежинка спереди и редкие точки вокруг */
+      flake: (g, R, ink, lw) => {
+        g.strokeStyle = ink; g.fillStyle = ink; g.lineWidth = lw; g.lineCap = 'round'; g.globalAlpha = 0.95;
+        g.save(); g.translate(0, R * 0.04); g.scale(1, 0.95); flake(g, R * 0.5); g.restore();
+        for (const [la, lo] of [[0.66, -0.5], [0.62, 0.62], [-0.52, -0.78], [-0.58, 0.66], [0.06, -1.12], [0.02, 1.1]]) dot(g, R, la, lo, R * 0.045);
+      },
+      /* две полосы и ряд точек по экватору */
+      bands: (g, R, ink) => {
+        g.fillStyle = ink; g.globalAlpha = 0.9;
+        band(g, R, 0.34, 0.05); band(g, R, -0.3, 0.05);
+        for (let lo = -Math.PI; lo < Math.PI; lo += 0.42) dot(g, R, 0.02, lo, R * 0.042);
+      },
+      /* горошек по всей сфере, ряды со сдвигом */
+      dots: (g, R, ink) => {
+        g.fillStyle = ink; g.globalAlpha = 0.92;
+        [-0.98, -0.62, -0.25, 0.12, 0.48, 0.84].forEach((la, i) => { for (let lo = -Math.PI + (i % 2) * 0.33; lo < Math.PI; lo += 0.66) dot(g, R, la, lo, R * 0.052); });
+      },
+    };
+    /* заготовки одного шара. Начало координат — центр шара; колпачок — над ним по оси */
+    const ballSprites = (R, gl, pat, ink) => {
+      const GR = R * 1.55, S = Math.ceil(GR * 2 + 2), h = S / 2;
+      const lw = Math.max(0.7, R * 0.04);
+      const base = sprite(S, S, (g) => {
+        g.translate(h, h);
+        /* свечение в цвет стекла: еле заметное, за краем шара быстро сходит на нет */
+        let rg = g.createRadialGradient(0, 0, R * 0.9, 0, 0, GR);
+        rg.addColorStop(0, rgba(gl.glow, gl.ga)); rg.addColorStop(0.35, rgba(gl.glow, gl.ga * 0.4)); rg.addColorStop(0.7, rgba(gl.glow, gl.ga * 0.08)); rg.addColorStop(1, rgba(gl.glow, 0));
+        g.fillStyle = rg; g.fillRect(-h, -h, S, S);
+        /* тело: свет сверху слева, к краю стекло темнее */
+        g.beginPath(); g.arc(0, 0, R, 0, TAU);
+        rg = g.createRadialGradient(-R * 0.34, -R * 0.4, R * 0.02, -R * 0.07, -R * 0.09, R * 1.07);
+        rg.addColorStop(0, gl.lit); rg.addColorStop(0.17, gl.bright); rg.addColorStop(0.5, gl.body); rg.addColorStop(0.82, gl.deep); rg.addColorStop(1, gl.rim);
+        g.fillStyle = rg; g.fill();
+        if (gl.mirror) {   // зеркальное стекло: тёмная полоса «горизонта» чуть ниже середины, светлое «небо» сверху
+          g.save(); g.clip();
+          let lg = g.createLinearGradient(0, -R * 0.12, 0, R * 0.55);
+          lg.addColorStop(0, 'rgba(52,60,72,0)'); lg.addColorStop(0.42, 'rgba(52,60,72,.34)'); lg.addColorStop(1, 'rgba(52,60,72,0)');
+          g.fillStyle = lg; g.fillRect(-R, -R, R * 2, R * 2);
+          lg = g.createLinearGradient(0, -R, 0, 0); lg.addColorStop(0, 'rgba(255,255,255,.35)'); lg.addColorStop(1, 'rgba(255,255,255,0)');
+          g.fillStyle = lg; g.fillRect(-R, -R, R * 2, R);
+          g.restore();
+        }
+      });
+      /* узор: рисуем на сфере, у края гасим (сфера уходит от взгляда) */
+      const P = Math.ceil(R * 2 + 2), ph = P / 2;
+      const patc = sprite(P, P, (g) => {
+        g.translate(ph, ph); g.beginPath(); g.arc(0, 0, R - 0.3, 0, TAU); g.clip();
+        PATTERN[pat](g, R, ink, lw);
+        g.globalAlpha = 1; g.globalCompositeOperation = 'destination-in';
+        const rg = g.createRadialGradient(0, 0, R * 0.45, 0, 0, R);
+        rg.addColorStop(0, 'rgba(0,0,0,1)'); rg.addColorStop(0.6, 'rgba(0,0,0,.7)'); rg.addColorStop(1, 'rgba(0,0,0,.18)');
+        g.fillStyle = rg; g.fillRect(-ph, -ph, P, P);
+      });
+      /* свет: тёмный край поверх узора, рефлекс снизу, светлая кромка, мягкое окно и острый блик */
+      const light = sprite(P, P, (g) => {
+        g.translate(ph, ph);
+        g.save(); g.beginPath(); g.arc(0, 0, R, 0, TAU); g.clip();
+        let rg = g.createRadialGradient(-R * 0.2, -R * 0.24, R * 0.5, -R * 0.04, -R * 0.05, R * 1.04);
+        rg.addColorStop(0, rgba(gl.rim, 0)); rg.addColorStop(0.62, rgba(gl.rim, 0.16)); rg.addColorStop(1, rgba(gl.rim, gl.mirror ? 0.5 : 0.62));
+        g.fillStyle = rg; g.fillRect(-R, -R, R * 2, R * 2);
+        rg = g.createRadialGradient(R * 0.2, R * 0.66, 0, R * 0.2, R * 0.66, R * 0.66);
+        rg.addColorStop(0, rgba(gl.refl, gl.mirror ? 0.55 : 0.42)); rg.addColorStop(1, rgba(gl.refl, 0));
+        g.fillStyle = rg; g.fillRect(-R, -R, R * 2, R * 2);
+        g.restore();
+        g.lineCap = 'round';
+        g.strokeStyle = gl.refl; g.globalAlpha = gl.mirror ? 0.5 : 0.3; g.lineWidth = Math.max(0.6, R * 0.04);
+        g.beginPath(); g.arc(0, 0, R - g.lineWidth * 0.9, 0.12 * Math.PI, 0.64 * Math.PI); g.stroke();
+        /* «окно» — мягкое светлое пятно сверху слева */
+        g.save(); g.translate(-R * 0.37, -R * 0.43); g.rotate(-0.72); g.scale(1, 0.6);
+        rg = g.createRadialGradient(0, 0, 0, 0, 0, R * 0.36);
+        rg.addColorStop(0, 'rgba(255,255,255,.72)'); rg.addColorStop(0.45, 'rgba(255,255,255,.34)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+        g.globalAlpha = 1; g.fillStyle = rg; g.beginPath(); g.arc(0, 0, R * 0.36, 0, TAU); g.fill(); g.restore();
+        /* острый блик — тонкая дуга и точка */
+        g.strokeStyle = '#FFFFFF'; g.globalAlpha = 0.92; g.lineWidth = Math.max(0.7, R * 0.05);
+        g.beginPath(); g.arc(0, 0, R * 0.8, Math.PI * 1.13, Math.PI * 1.31); g.stroke();
+        g.fillStyle = '#FFFFFF'; g.globalAlpha = 1; g.beginPath(); g.arc(-R * 0.2, -R * 0.64, Math.max(0.55, R * 0.042), 0, TAU); g.fill();
+      });
+      /* колпачок: серебристая сталь, блик полосой, насечки, зубчики на стекле; петелька из проволоки */
+      const cw = Math.max(6, R * 0.44), capH = Math.max(4.5, R * 0.27), lr = Math.max(1.9, R * 0.1), tooth = Math.max(1, R * 0.06);
+      const CW = Math.ceil(cw + 4), CH = Math.ceil(capH + lr * 2.4 + tooth + 4), cy0 = CH - tooth - 2;
+      const cap = sprite(CW, CH, (g) => {
+        g.translate(CW / 2, cy0);
+        const lg = g.createLinearGradient(-cw / 2, 0, cw / 2, 0);
+        lg.addColorStop(0, '#4A515C'); lg.addColorStop(0.2, '#AEB6C1'); lg.addColorStop(0.33, '#F5F7FA'); lg.addColorStop(0.47, '#C6CDD6'); lg.addColorStop(0.75, '#78818D'); lg.addColorStop(1, '#3A4049');
+        g.fillStyle = lg;
+        g.beginPath(); g.moveTo(-cw / 2, 0); g.lineTo(-cw * 0.46, -capH + 0.8); g.quadraticCurveTo(-cw * 0.45, -capH, -cw * 0.36, -capH);
+        g.lineTo(cw * 0.36, -capH); g.quadraticCurveTo(cw * 0.45, -capH, cw * 0.46, -capH + 0.8); g.lineTo(cw / 2, 0);
+        const n = 4; for (let k = n; k > 0; k--) { const xa = -cw / 2 + (cw * k) / n, xm = xa - cw / n / 2; g.lineTo(xm, tooth); g.lineTo(xa - cw / n, 0); }
+        g.closePath(); g.fill();
+        g.strokeStyle = 'rgba(30,34,40,.45)'; g.lineWidth = 0.5; g.beginPath();
+        for (let k = 1; k < 4; k++) { const x = -cw / 2 + (cw * k) / 4; g.moveTo(x, -capH + 1.2); g.lineTo(x, -0.6); }
+        g.stroke();
+        g.fillStyle = 'rgba(30,34,40,.5)'; g.fillRect(-cw * 0.44, -capH * 0.52, cw * 0.88, 0.5);
+        /* петелька */
+        g.lineWidth = Math.max(0.8, lr * 0.42); g.strokeStyle = '#7D8692'; g.beginPath(); g.arc(0, -capH - lr * 0.8, lr, 0, TAU); g.stroke();
+        g.strokeStyle = '#F2F4F7'; g.globalAlpha = 0.85; g.lineWidth = Math.max(0.5, lr * 0.22); g.beginPath(); g.arc(0, -capH - lr * 0.8, lr, Math.PI * 1.05, Math.PI * 1.55); g.stroke();
+      });
+      return { base, S, patc, light, P, cap, CW, CH, capY: -R + 1 - cy0, hang: R - 1 + capH + lr * 1.8 };
+    };
+    B = { cv, g: null, w: 0, h: 0, off: 0, key: '', balls: [], rect: null, vis: true };
+    /* свободное место: строки текста (поздравление, заголовок) с запасом и верх рисунков категорий */
+    const lines = (el, ox, oy) => {
+      const out = []; if (!el) return out;
+      const er = el.getBoundingClientRect(); if (er.width < 4 || er.height < 4) return out;   // заголовок спрятан (вариант с фото)
+      const rg = document.createRange(); rg.selectNodeContents(el);
+      const rs = rg.getClientRects();
+      for (let i = 0; i < rs.length; i++) { const q = rs[i]; if (q.width > 1 && q.height > 1) out.push([q.left - ox, q.top - oy, q.right - ox, q.bottom - oy]); }
+      return out;
+    };
+    const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+    /* касание качает шар сильнее тихого покачивания. Шар должен отойти вбок в обе стороны хотя бы на 16 px (телефон) или 20 px
+       (компьютер) и не меньше чем на 0,16 рад — длинной нитке нужно больше, — не задев строки и не уйдя за край экрана */
+    const swing = (len, phone, f) => f * Math.max(phone ? 16 : 20, len * 0.16);
+    /* reach: насколько (рад) шар можно качнуть в сторону s (+1 — вправо, −1 — влево). Шар — рамкой с запасом ms,
+       колпачок с петелькой — узкой рамкой, нитка — отрезком (запас 3 px), поворот шара на петельке — небольшой запас наружу;
+       край экрана — 2 px */
+    const reach = (x0, len, R, hang, s, text, W, ms) => {
+      const Lt = Math.max(2, len - hang), cw = Math.max(3, R * 0.22) + 4; let ok = 0;
+      for (let i = 1; i <= 120; i++) {
+        const t = i * 0.005, th = s * t, a = th + s * 0.08, lx = x0 + Math.sin(th) * Lt, ly = Math.cos(th) * Lt;
+        const cx = lx + Math.sin(a) * hang, cy = ly + Math.cos(a) * hang;
+        if (cx - R < 2 || cx + R > W - 2) break;
+        const bb = [cx - R - ms, cy - R - ms, cx + R + ms, cy + R + ms], cb = [Math.min(cx, lx) - cw, ly - 3, Math.max(cx, lx) + cw, cy - R];
+        let bad = false;
+        for (const q of text) {
+          if (hit(bb, q) || hit(cb, q)) { bad = true; break; }
+          const ya = Math.max(0, q[1] - 3), yb = Math.min(ly, q[3] + 3);   // нитка на высоте строки
+          if (ya < yb) { const xa = x0 + ((lx - x0) * ya) / ly, xb = x0 + ((lx - x0) * yb) / ly; if (Math.max(xa, xb) > q[0] - 3 && Math.min(xa, xb) < q[2] + 3) { bad = true; break; } }
+        }
+        if (bad) break;
+        ok = t;
+      }
+      return ok;
+    };
+    /* place: ищем для каждого шара (по очереди важности) точку подвеса и длину нитки ближе всего к задуманным,
+       чтобы шар с колпачком, его тихий размах и нитка не задевали текст, другие шары и их нитки,
+       а при касании шар мог отойти вбок (swing) и всё равно не задеть строки и край экрана */
+    const place = (spec, W, floor, text, phone) => {
+      /* запас до текста: вбок на телефоне 10 px, на компьютере 2,5 % ширины (18–36 px); по высоте — 6 px и 60 % от бокового.
+         Шары рядом с заголовком, но не жмутся к нему. При качании от касания запас меньше: ms */
+      const mx = phone ? 10 : clamp(W * 0.025, 18, 36), my = phone ? 6 : mx * 0.6, mt = phone ? 6 : 10, edge = phone ? 8 : 12, gap = phone ? 6 : 14, ms = phone ? 3 : 6, out = [];
+      /* шары ставим парами — слева и справа: пара, у которой встала только одна сторона, не нужна (иначе композиция перекошена).
+         Исключение — первая пара (лучше один шар, чем ни одного); третий шар телефона — одиночный, и только при целой первой паре */
+      const groups = phone ? [[0, 1], [2]] : [[0, 1], [2, 3], [4, 5]];
+      for (const grp of groups) {
+        const snap = out.length;
+        if (snap === 1 || (snap === 0 && grp[0] > 0)) break;   // главная пара не встала целиком — остальных шаров не нужно
+        for (const gi of grp) {
+          const s = spec[gi]; if (!s) continue;
+          let placed = false;
+          /* не помещается — пробуем шар поменьше (два главных — до двух третей, остальные — до 0,88), и только потом пропускаем:
+             мелкие «крошки» на компьютере не нужны. Главной паре на каждом размере сначала полный размах от касания, затем 0,6 от него,
+             в крайнем случае 0,35 (узкий телефон 320, en.html: у краёв заголовка мало места); остальным — только полный */
+          const levels = snap < 2 ? [1, 0.88, 0.76, 0.66].flatMap((v) => [[v, 1], [v, 0.6]]).concat([1, 0.88, 0.76, 0.66].map((v) => [v, 0.35])) : [[1, 1], [0.88, 1]];
+          for (const [shrink, sf] of levels) {
+            const R = s.R * shrink, hang = R + Math.max(4.5, R * 0.27) + Math.max(1.9, R * 0.1) * 1.8 - 1, cw2 = Math.max(3, R * 0.22) + 1;
+            const xp = s.fx * W, span = (phone ? 0.25 : 0.09) * W;
+            let x0a = Math.max(R + edge, xp - span), x0b = Math.min(W - R - edge, xp + span);
+            if (s.side === 'L') x0b = Math.min(x0b, W / 2 - R - 20); else x0a = Math.max(x0a, W / 2 + R + 20);
+            if (x0a > x0b) continue;
+            const Lw = s.len * (phone ? 1 : clamp(W / 1440, 0.75, 1));
+            let best = null, bc = Infinity;
+            /* одна длина нитки: все проверки «рамка против рамки» дают запретные отрезки для точки подвеса x0 —
+               склеиваем их и берём свободную точку, ближайшую к задуманной */
+            const bad = [];
+            const tryLen = (len) => {
+              const cl = ((len - Lw) / 36) ** 2; if (cl >= bc) return;
+              /* шар — стекло с размахом; колпачок с петелькой — узкая полоса над ним, нитка — ещё уже */
+              const A = clamp(5 / len + 0.02, 0.04, 0.08), sw = len * A + 1, st = (len - hang) * A + 1, sc = (len - R) * A + cw2;
+              /* размах от касания: шар с колпачком отходит на D, нитка — пропорционально высоте (три куска клина) */
+              const D = swing(len, phone, sf), Lt = len - hang;
+              const lo = Math.max(x0a, R + D + 2), hi = Math.min(x0b, W - R - D - 2); if (lo > hi) return;
+              /* [полуширина, верх, низ] — рамки вокруг x0: покой (шар, нитка, колпачок с запасом) и качание от касания */
+              const rs = [R + sw + mx, len - R - 1 - my, len + R + my, st + mt, 0, len - hang, sc + mt, len - hang - my, len - R,
+                R + D + ms + 3, len - R - ms, len + R + ms, cw2 + 3 + (D * (len - R)) / len, Lt - 3, len - R];
+              for (let k = 1; k <= 3; k++) rs.push((D * Lt * k) / (3 * len) + 3, (Lt * (k - 1)) / 3, (Lt * k) / 3);
+              bad.length = 0;
+              for (const q of text) for (let i = 0; i < rs.length; i += 3) if (rs[i + 1] < q[3] && rs[i + 2] > q[1]) bad.push([q[0] - rs[i], q[2] + rs[i]]);
+              /* другие шары и их нитки — с зазором gap */
+              for (const o of out) {
+                const og = [o.ball[0] - gap, o.ball[1] - gap, o.ball[2] + gap, o.ball[3] + gap];
+                if (len - R - 1 < og[3] && len + R > og[1]) bad.push([og[0] - R - sw, og[2] + R + sw]);
+                if (len - R - 1 > og[1] && og[3] > 0) bad.push([og[0] - sc, og[2] + sc]);
+                if (len - R - 1 - gap < o.thr[3]) bad.push([o.thr[0] - R - sw - gap, o.thr[2] + R + sw + gap]);
+              }
+              /* идём по запретным отрезкам слева направо, в каждом просвете — точка, ближайшая к задуманной */
+              if (bad.length > 1) bad.sort((u, v) => u[0] - v[0]);
+              let x0 = NaN, dx = Infinity, cur = lo;
+              const near = (a, b) => { if (a > b) return; const x = clamp(xp, a, b), d = Math.abs(x - xp); if (d < dx) { dx = d; x0 = x; } };
+              for (const [u, v] of bad) { if (v <= cur) continue; if (u >= cur) near(cur, Math.min(u, hi)); cur = v; if (cur > hi) break; }
+              near(cur, hi);
+              if (x0 !== x0) return;
+              const c = (dx / (0.04 * W)) ** 2 + cl;
+              if (c < bc) { bc = c; best = { s, R, x0, len, A, ball: [x0 - R - sw, len - R - 1, x0 + R + sw, len + R], thr: [x0 - sc, 0, x0 + sc, len - R - 1] }; }
+            };
+            /* длины — шагом 3 px от задуманной наружу (как только отступ по длине сам дороже найденного места — стоп),
+               потом уточняем ±1–2 px вокруг лучшей */
+            const lens = []; for (let len = hang + 2; len + R + 2 <= floor; len += 3) lens.push(len);
+            lens.sort((u, v) => Math.abs(u - Lw) - Math.abs(v - Lw));
+            for (const len of lens) { if (((len - Lw) / 36) ** 2 >= bc) break; tryLen(len); }
+            if (best) { const L0 = best.len; for (const dl of [-2, -1, 1, 2]) if (L0 + dl >= hang + 2 && L0 + dl + R + 2 <= floor) tryLen(L0 + dl); }
+            if (best) { out.push(best); placed = true; break; }
+          }
+          if (!placed && snap > 0 && grp.length > 1) { out.length = snap; break; }   // пара встала не целиком — убираем её
+        }
+      }
+      return out;
+    };
     B.size = () => {
       const r = intro.getBoundingClientRect(), vw = document.documentElement.clientWidth || window.innerWidth;
-      /* холст — во всю ширину экрана (шар может качнуться за поле блока), шары — на прежних местах блока */
+      /* холст — во всю ширину экрана (шар может качнуться за поле блока) */
       const off = Math.max(0, Math.round(r.left)), w = Math.max(r.width, Math.min(vw, r.width + 2 * off));
-      B.h = Math.min(r.height, 260); B.g = fit(cv, w, B.h);
+      B.h = Math.min(r.height, 260); B.g = fit(cv, w, B.h); B.d = DPR();
       cv.style.left = -off + 'px'; cv.style.width = w + 'px'; cv.style.height = B.h + 'px';
-      if (w === B.w && off === B.off && B.balls.length) return;
-      B.w = w; B.off = off;
-      const phone = r.width < 600;
-      const spec = phone
-        ? [[0.06, 22, 10, 'stripes', 0], [0.94, 44, 12, 'dots', 2]]
-        : [[0.05, 64, 15, 'stripes', 0], [0.12, 138, 11, 'dots', 3], [0.88, 112, 13, 'flake', 2], [0.95, 52, 17, 'plain', 1]];
-      B.balls = spec.map(([fx, len, R, pat, tint], i) => {
-        const x0 = off + fx * r.width, w0 = TAU / clamp(1.6 + (len - 22) / 116, 1.6, 2.6), A = 0.06 + 0.02 * (i % 2), ph = i * 1.7;
-        const lim = (room) => (room >= len ? 0.6 : Math.min(0.6, Math.asin(clamp(room / len, 0.05, 1))));
-        const tn = TINTS[tint];
-        const spr = sprite(R * 2 + 4, R * 2 + 4, (g) => {   // стекло: перелив и обводка, блик — сверху слева, не вращается
-          const rg = g.createRadialGradient(R + 2 - R * 0.38, R + 2 - R * 0.42, R * 0.1, R + 2, R + 2, R * 1.05);
-          rg.addColorStop(0, tn[0]); rg.addColorStop(0.55, tn[1]); rg.addColorStop(1, tn[2]);
-          g.fillStyle = rg; g.beginPath(); g.arc(R + 2, R + 2, R, 0, TAU); g.fill();
-          g.lineWidth = 1.2; g.strokeStyle = INK; g.globalAlpha = 0.85; g.stroke();
-        });
+      const ox = r.left - off, oy = r.top, phone = r.width < 600;
+      const text = lines(intro.querySelector('.intro__ny'), ox, oy).concat(lines(intro.querySelector('.intro__title'), ox, oy));
+      /* другие украшения первого экрана могут попросить шары их не загораживать: атрибут data-ny-avoid */
+      intro.querySelectorAll('[data-ny-avoid]').forEach((e) => { const q = e.getBoundingClientRect(); if (q.width > 1 && q.height > 1) text.push([q.left - ox, q.top - oy, q.right - ox, q.bottom - oy]); });
+      const ic = intro.querySelector('.cats__i') || intro.querySelector('.cats');
+      const floor = Math.min(B.h, ic ? ic.getBoundingClientRect().top - oy - (phone ? 10 : 18) : B.h);
+      const key = [w, off, DPR(), Math.round(floor)].concat(text.map((q) => q.map(Math.round).join(','))).join('|');
+      if (key === B.key && B.balls.length) return;
+      B.key = key; B.w = w; B.off = off;
+      /* [сторона, место (доля ширины), радиус, глубина центра, стекло, узор, чернила узора]; порядок — по важности:
+         телефон — бордо слева и изумруд справа, третий (серебряный, на длинной нитке) — только если есть место;
+         компьютер — по три с каждой стороны, разной величины и высоты */
+      const k = phone ? clamp(w / 390, 0.86, 1.1) : clamp(w / 1440, 0.78, 1);
+      const spec = (phone
+        ? [['L', 0.06, 21, 34, 'bordo', 'belt'], ['R', 0.9, 19, 128, 'emerald', 'flake'], ['L', 0.055, 14, 150, 'silver', 'bands', INK_BORDO]]
+        : [['L', 0.06, 31, 86, 'bordo', 'belt'], ['R', 0.94, 29, 104, 'emerald', 'flake'], ['L', 0.14, 24, 176, 'silver', 'bands', INK_BORDO],
+          ['R', 0.86, 25, 182, 'bordo', 'dots'], ['L', 0.215, 26, 120, 'emerald', 'dots'], ['R', 0.785, 23, 70, 'silver', 'flake', INK_EMERALD]]
+      ).map(([side, fx, R, len, gl, pat, ink]) => ({ side, fx: (off + fx * r.width) / w, R: R * k, len, gl, pat, ink }));
+      const spots = place(spec, w, floor, text, phone);
+      const ms = phone ? 3 : 6;
+      B.balls = spots.map(({ s, R, x0, len, A }, i) => {
+        const gl = GLASS[s.gl], sp = ballSprites(R, gl, s.pat, s.ink || gl.ink);
+        const w0 = TAU / clamp(1.6 + (len - 22) / 116, 1.6, 2.6), ph = i * 1.7;
+        /* пределы размаха в каждую сторону — по строкам текста и краю экрана; весь размах — не больше меньшего из них
+           (и не дальше ~56 px вбок у длинной нитки): шар, толкнутый к тексту, не долетит до строки, а качнувшись обратно — до края */
+        const limL = reach(x0, len, R, sp.hang, -1, text, w, ms), limR = reach(x0, len, R, sp.hang, 1, text, w, ms);
+        const am = Math.max(A * 1.2, Math.min(limL, limR, 0.6, 56 / len));
         /* идём сразу с тихого покачивания: привод на собственной частоте даёт ровно размах A */
-        return { x0, len, R, pat, spr, w0, k: w0 * w0, F: A * BC_ * w0, A, ph, th: STILL ? 0 : -A * Math.cos(ph), om: STILL ? 0 : A * w0 * Math.sin(ph), pom: 0, phi: 0, phv: 0,
-          limL: lim(x0 - R - 3), limR: lim(w - x0 - R - 3), lx: x0, ly: 0, cx: x0, cy: len };
+        return { x0, len, R, sp, hang: sp.hang, gl: s.gl, pat: s.pat, w0, k: w0 * w0, F: A * BC_ * w0, A, ph, th: STILL ? 0 : -A * Math.cos(ph), om: STILL ? 0 : A * w0 * Math.sin(ph), pom: 0, phi: 0, phv: 0,
+          am2: am * am, limL, limR, lx: x0, ly: 0, cx: x0, cy: len };
       });
     };
     /* петелька и центр шара: нитка — от верха до петельки, шар висит на петельке с небольшим своим поворотом phi */
     B.pos = (b) => {
-      const a = b.th + b.phi, Lt = Math.max(2, b.len - b.R - 8.1);
+      const a = b.th + b.phi, Lt = Math.max(2, b.len - b.hang);
       b.lx = b.x0 + Math.sin(b.th) * Lt; b.ly = Math.cos(b.th) * Lt;
-      b.cx = b.lx + Math.sin(a) * (b.R + 8.1); b.cy = b.ly + Math.cos(a) * (b.R + 8.1);
+      b.cx = b.lx + Math.sin(a) * b.hang; b.cy = b.ly + Math.cos(a) * b.hang;
     };
     B.calm = () => B.balls.every((b) => Math.abs(b.pom) < 0.02 && b.th * b.th + (b.om * b.om) / b.k < (b.A * 1.8) ** 2 && Math.abs(b.phv) < 0.05);
     B.step = (h, T) => {
@@ -305,14 +663,16 @@
       for (const b of B.balls) {
         const d = b.pom * rel; b.pom -= d;
         let acc = -b.k * Math.sin(b.th) - BC_ * b.om + b.F * Math.sin(b.w0 * T + b.ph) + d / h;
-        /* мягкая стенка у края экрана: шар не уходит за край, а плавно тормозит */
-        const L = b.th > 0 ? b.limR : b.limL, ex = Math.abs(b.th) - 0.8 * L;
+        /* мягкая стенка у края экрана и у строк текста: шар не доходит до предела, а плавно тормозит */
+        const L = Math.max(b.th > 0 ? b.limR : b.limL, b.A * 1.2), ex = Math.abs(b.th) - 0.8 * L;
         if (ex > 0) { acc -= Math.sign(b.th) * 260 * ex; if (b.om * b.th > 0) acc -= 6 * b.om; }
         b.phv += (-KPHI * b.phi - CPHI * b.phv - GPHI * acc) * h;
         b.phi += b.phv * h; if (Math.abs(b.phi) > 0.35) { b.phi = Math.sign(b.phi) * 0.35; b.phv = 0; }
         b.om += acc * h;
-        const amp = b.th * b.th + (b.om * b.om) / b.k;   // предел размаха ~0,6 рад — гасим скорость, не положение
-        if (amp > 0.36) { b.om = Math.sign(b.om) * Math.sqrt(Math.max(0, 0.36 - b.th * b.th) * b.k); b.pom *= 0.5; }
+        /* предел размаха (am2: не больше 0,6 рад, ~56 px вбок и меньшего из пределов по тексту и краю) — гасим скорость,
+           не положение. Если шар уже у предела и идёт назад, его не держим: иначе он застрял бы в крайней точке */
+        const amp = b.th * b.th + (b.om * b.om) / b.k;
+        if (amp > b.am2 && (b.om * b.th > 0 || b.th * b.th < b.am2)) { b.om = Math.sign(b.om) * Math.sqrt(Math.max(0, b.am2 - b.th * b.th) * b.k); b.pom *= 0.5; }
         b.th += b.om * h;
       }
     };
@@ -334,44 +694,42 @@
         if (!wMax) continue;
         const tx = Math.cos(b.th), ty = -Math.sin(b.th);   // куда шар движется при росте угла
         const rc = clamp((qx - b.x0) * ax + qy * ay, 8, b.len);
+        /* толчок не больше, чем шар может принять до своего предела размаха: тогда он сам замедляется к краю дуги,
+           а не упирается в предел (скорость, а не положение) */
+        const vMax = Math.sqrt(Math.max(0, b.am2 * 0.94 - b.th * b.th) * b.k), v0 = b.om + b.pom;
+        const fit = (v) => (Math.abs(v) <= Math.max(vMax, Math.abs(v0)) ? v : Math.sign(v) * Math.max(vMax, Math.abs(v0)));
         if (sg.tap) {   // нажатие без движения — толчок от точки касания
           const dx = b.cx - qx, dy = b.cy - qy, dl = Math.hypot(dx, dy) || 1;
           let dir = (dx * tx + dy * ty) / dl; if (Math.abs(dir) < 0.35) dir = (Math.sign(dx) || 1) * 0.35;
-          b.pom += 0.95 * wMax * dir;
+          b.pom = fit(v0 + 0.95 * wMax * dir) - b.om;
         } else {
           const vt = (((x1 - x0) * tx + (y1 - y0) * ty) / sg.dt) * 0.9;
           const target = clamp(vt / rc, -0.6 * b.w0, 0.6 * b.w0), share = Math.min(1, inLen / 20) * 0.85 * wMax;
-          b.pom += shove(target, b.om + b.pom, share);
+          b.pom = fit(v0 + shove(target, v0, share)) - b.om;
         }
       }
     };
     B.draw = () => {
       const g = B.g; if (!g) return;
-      g.clearRect(0, 0, B.w, B.h);
+      const d = B.d;
+      g.setTransform(d, 0, 0, d, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, B.w, B.h);
+      /* нитки — тонкой графитовой линией, одним путём */
+      g.lineWidth = 0.8; g.strokeStyle = THREAD; g.globalAlpha = 0.55; g.beginPath();
+      for (const b of B.balls) { B.pos(b); g.moveTo(b.x0, 0); g.lineTo(b.lx, b.ly); }
+      g.stroke(); g.globalAlpha = 1;
       for (const b of B.balls) {
-        B.pos(b);
-        const a = b.th + b.phi, R = b.R, lx = b.lx, ly = b.ly, cx = b.cx, cy = b.cy;
-        g.lineWidth = 1; g.strokeStyle = INK; g.globalAlpha = 0.45; g.beginPath(); g.moveTo(b.x0, 0); g.lineTo(lx, ly); g.stroke();
-        g.save(); g.translate(cx, cy); g.rotate(-a);
-        g.globalAlpha = 1;
-        /* петелька и колпачок */
-        g.lineWidth = 1; g.strokeStyle = INK; g.beginPath(); g.arc(0, -R - 6.5, 1.6, 0, TAU); g.stroke();
-        g.fillStyle = '#EEF1F6'; g.beginPath(); g.rect(-R * 0.28, -R - 5, R * 0.56, 5); g.fill(); g.lineWidth = 1; g.stroke();
-        g.beginPath(); for (let k = 1; k < 3; k++) { const x = -R * 0.28 + (R * 0.56 * k) / 3; g.moveTo(x, -R - 5); g.lineTo(x, -R); } g.globalAlpha = 0.5; g.stroke(); g.globalAlpha = 1;
-        g.restore();
-        /* стекло (заранее нарисовано) */
-        g.drawImage(b.spr, cx - R - 2, cy - R - 2, R * 2 + 4, R * 2 + 4);
-        /* рисунок — поворачивается вместе с шаром */
-        g.save(); g.translate(cx, cy); g.rotate(-a); g.beginPath(); g.arc(0, 0, R - 0.6, 0, TAU); g.clip();
-        g.strokeStyle = INK; g.fillStyle = INK; g.lineWidth = 0.9; g.globalAlpha = 0.55;
-        if (b.pat === 'stripes') { for (const yy of [-R * 0.22, R * 0.22]) { g.beginPath(); g.ellipse(0, yy, R, R * 0.16, 0, 0, Math.PI); g.stroke(); } }
-        else if (b.pat === 'dots') { g.beginPath(); g.ellipse(0, 0, R, R * 0.2, 0, 0, Math.PI); g.stroke(); for (let k = 0; k < 5; k++) { const q = Math.PI * (0.15 + k * 0.175); g.beginPath(); g.arc(Math.cos(q) * R * 0.95, Math.sin(q) * R * 0.2 + 0.2, 0.9, 0, TAU); g.fill(); } }
-        else if (b.pat === 'flake') { const s = R * 0.48; g.beginPath(); for (let k = 0; k < 6; k++) { const q = (k * Math.PI) / 3; g.moveTo(0, 0); g.lineTo(Math.cos(q) * s, Math.sin(q) * s); } g.stroke(); }
-        g.restore();
-        /* блик — всегда сверху слева, как от света сверху */
-        g.globalAlpha = 0.85; g.fillStyle = '#FFFFFF'; g.beginPath(); g.ellipse(cx - R * 0.38, cy - R * 0.42, R * 0.2, R * 0.12, -0.6, 0, TAU); g.fill();
-        g.globalAlpha = 1;
+        /* стекло со свечением и свет — не вращаются (свет всегда сверху слева); узор и колпачок — вместе с шаром */
+        const s = b.sp, a = b.th + b.phi, co = Math.cos(a), si = Math.sin(a);
+        g.setTransform(d, 0, 0, d, 0, 0);
+        g.drawImage(s.base, b.cx - s.S / 2, b.cy - s.S / 2, s.S, s.S);
+        g.setTransform(d * co, -d * si, d * si, d * co, d * b.cx, d * b.cy);
+        g.drawImage(s.patc, -s.P / 2, -s.P / 2, s.P, s.P);
+        g.setTransform(d, 0, 0, d, 0, 0);
+        g.drawImage(s.light, b.cx - s.P / 2, b.cy - s.P / 2, s.P, s.P);
+        g.setTransform(d * co, -d * si, d * si, d * co, d * b.cx, d * b.cy);
+        g.drawImage(s.cap, -s.CW / 2, s.capY, s.CW, s.CH);
       }
+      g.setTransform(d, 0, 0, d, 0, 0);
     };
   }
 
@@ -575,6 +933,8 @@
       setTimeout(lightUp, 3200);   // запас, если класс почему-то не сняли
     }
     sizeAll(); run(); root.classList.add('ny-on');
+    /* шрифт заголовка догрузился и строки легли иначе — места шаров пересчитываются (если строки те же — ничего не меняется) */
+    if (B && document.fonts && document.fonts.ready) document.fonts.ready.then(() => { B.size(); if (STILL) B.draw(); });
     /* кнопка снега появляется вместе со снегом первого экрана (главная — после рисования категорий), на остальных — чуть позже загрузки */
     if (btn) setTimeout(() => { btnReady = true; }, intro ? (root.classList.contains('intro') ? 2600 : 1800) : 600);
   };
