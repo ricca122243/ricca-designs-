@@ -51,7 +51,8 @@
 
   const STILL = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* Санта (js/santa.js) — подключаем отсюда, чтобы не править 130 страниц; тот же ?v=, что у этого файла */
-  if (!STILL && document.currentScript && document.currentScript.src) {
+  /* 2 декабря: Санта временно убран (владелец: «ну их или по-другому сделай») — вернётся новым рисунком */
+  if (false && !STILL && document.currentScript && document.currentScript.src) {
     try {
       const me = new URL(document.currentScript.src), u = new URL('santa.js', me); u.search = me.search;
       const s = document.createElement('script'); s.src = u.href; s.defer = true; document.head.appendChild(s);
@@ -190,7 +191,8 @@
   };
   const GX = (TAU * 1.05) ** 2, GY = (TAU * 1.5) ** 2, GC = 2.6;   // провод: вбок ~1 Гц, вверх-вниз 1,5 Гц, гаснет за ~2 с
   const BK = (TAU * 2.1) ** 2, BC = 3.4, BG = 0.045;               // лампочка — короткий маятник: 2 Гц, отстаёт от провода
-  const hdr = document.querySelector('.hdr, .mp-top');
+  /* 2 декабря: гирлянда временно убрана (владелец: «ну их или по-другому сделай») — вернётся новым рисунком */
+  const hdr = null;
   let G = null;
   if (hdr) {
     const cv = mk('ny-garland'); hdr.appendChild(cv);
