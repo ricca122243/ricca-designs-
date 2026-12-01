@@ -42,8 +42,8 @@
   if (!ny) return;
   const mqStill = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   if (mqStill.matches) return;
-  if (window.__riccaSanta) return;   // скрипт подключили дважды
-  window.__riccaSanta = 1;
+  if (root.hasAttribute('data-ny-santa')) return;   // скрипт подключили дважды
+  root.setAttribute('data-ny-santa', '');
 
   const QS = (location.search.match(/[?&]santa=([a-z0-9]+)/i) || [])[1] || '';
   const NOW = QS === 'now';
@@ -52,6 +52,7 @@
   const INK = '#0A0A0A', INK2 = '#6B6E73', PAPER = '#FFFFFF', PAPER2 = '#EEF0F3';
   const WINE = '#6A1526', WINE2 = '#4E0F1C', PINE = '#1D4434', PINE2 = '#122D22', NOSE = '#9E1B2E';
   const TAU = Math.PI * 2;
+  const KO = 2.6;   // белый «просвет» вокруг рисунка, px: рисунок не путается с буквами и фото под ним
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
   const smooth = (v) => { v = clamp(v, 0, 1); return v * v * (3 - 2 * v); };
   const rnd = (a, b) => a + Math.random() * (b - a);
@@ -148,7 +149,12 @@
 
   /* сани, мешок, Санта без колпака и руки. px — толщина основной линии в пикселях экрана, u — сколько пикселей в единице */
   const paintSleigh = (g, u) => {
-    const L = 1.2 / u, Lt = 0.62 / u;
+    const L = 1.2 / u, Lt = 0.62 / u, K = KO / u;
+    // просвет: белая обводка общего силуэта, под всем рисунком
+    g.strokeStyle = PAPER; g.lineWidth = L + K;
+    for (const p of [SACK, SACK_LIP, COAT, HAIR, FACE, BEARD, SL_BODY]) g.stroke(p);
+    g.lineWidth = L * 1.3 + K; g.stroke(SL_RUN); g.lineWidth = L * 0.95 + K; g.stroke(SL_STRUT);
+    g.save(); g.translate(11.4, -50.6); g.rotate(-0.22); g.lineWidth = L + K; g.strokeRect(-4.2, -6.4, 8.2, 7.8); g.restore();
     // мешок за спиной — тёмно-зелёный, складки светлой гравировкой
     fillStroke(g, SACK, PINE, L);
     hatch(g, SACK, SACK_FOLD, 0.7 / u, 0.38, PAPER);
@@ -201,6 +207,14 @@
     g.lineWidth = Lt; g.globalAlpha = 0.6; g.beginPath(); g.moveTo(4.6, -1.5); g.lineTo(59, -1.5); g.stroke(); g.globalAlpha = 1;   // второй край полоза
   };
 
+  /* просвет оленя: белый силуэт чуть шире контура — кладётся под ноги и тело */
+  const paintDeerKO = (g, u) => {
+    const L = 1.2 / u, K = KO / u;
+    g.strokeStyle = PAPER; g.fillStyle = PAPER; g.fill(DEER);
+    g.lineWidth = L + K; for (const p of [DEER, DEER_TAIL, DEER_EAR, DEER_EAR_FAR]) g.stroke(p);
+    g.lineWidth = L * 1.12 + K; g.stroke(ANTLER);
+    g.save(); g.translate(1.8, -0.9); g.lineWidth = L * 1.05 + K; g.stroke(ANTLER); g.restore();
+  };
   /* олень без ног; lead — у вожака красный нос */
   const paintDeer = (g, u, lead) => {
     const L = 1.2 / u, Lt = 0.6 / u;
@@ -246,8 +260,12 @@
     g.arc(ax, ay, wa, Math.atan2(-ny, -nx), Math.atan2(ny, nx), dx * ny - dy * nx > 0);
     g.closePath();
   };
-  const drawLeg = (g, k, b, far, L) => {
+  const drawLeg = (g, k, b, far, L, K) => {
     const p = legPts(k, b, far, LP), W = LEG[k].w, col = far ? INK2 : INK;
+    // просвет вокруг ноги
+    g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = PAPER; g.lineWidth = W[2] * 1.55 + K;
+    g.beginPath(); g.moveTo(p[2], p[3]); g.lineTo(p[4], p[5]); g.lineTo(p[6], p[7]); g.stroke();
+    g.beginPath(); taper(g, p[0], p[1], p[2], p[3], W[0] / 2 + L + K / 2, W[1] / 2 + L + K / 2); g.fillStyle = PAPER; g.fill();
     // нижнее звено — тонкое тёмное, копыто чуть шире
     g.lineCap = 'round'; g.strokeStyle = col;
     g.lineWidth = W[2]; g.beginPath(); g.moveTo(p[2], p[3]); g.lineTo(p[4], p[5]); g.stroke();
@@ -278,11 +296,12 @@
     for (let i = N; i >= 0; i--) g.lineTo(HT[i * 4], HT[i * 4 + 1]);
     g.bezierCurveTo(38.4, -61.6, 39.4, -58.4, 38.8, -55);
     g.closePath();
+    g.lineWidth = L + KO / S; g.strokeStyle = PAPER; g.stroke();
     g.fillStyle = WINE; g.fill(); g.lineWidth = L; g.strokeStyle = INK; g.stroke();
     g.globalAlpha = 0.45; g.lineWidth = L * 0.5; g.beginPath();   // штрих тени на конусе
     g.moveTo(32.6, -54.4); g.quadraticCurveTo(32.4, -58.4, 33.8, -61); g.moveTo(34.4, -54.6); g.quadraticCurveTo(34.2, -58, 35.2, -60.6); g.stroke(); g.globalAlpha = 1;
     fillStroke(g, BRIM, PAPER, L);
-    g.beginPath(); g.arc(tx, ty, 2.3, 0, TAU); fillStroke(g, undefined, PAPER, L);
+    g.beginPath(); g.arc(tx, ty, 2.3, 0, TAU); g.lineWidth = L + KO / S; g.strokeStyle = PAPER; g.stroke(); fillStroke(g, undefined, PAPER, L);
     g.lineWidth = L * 0.55; g.beginPath(); g.arc(tx + 0.3, ty + 0.3, 1.1, 0.4, 2.4); g.stroke();
   };
   /* рука в рукаве: держит вожжи (w = 0) или машет (w = 1, osc — взмах кисти) */
@@ -335,7 +354,7 @@
   /* =====================================================================================================
      ПОЛЁТ
      ===================================================================================================== */
-  const hdr = document.querySelector('.hdr, .mp-top');
+  const getHdr = () => document.querySelector('.hdr, .mp-top');
   let cv = null, ctx = null, W = 0, H = 0, DPR = 1, S = 1, phone = true, N = 2;
   let SPR = null, sprKey = '';
   let raf = 0, flying = false, t0 = 0, T = 0;
@@ -357,7 +376,7 @@
     cv = document.createElement('canvas'); cv.className = 'ny-santa'; cv.setAttribute('aria-hidden', 'true'); cv.hidden = true;
     /* слой: ниже шапки (на главной шапка — 60, WhatsApp и кнопка снега — 54; на страницах моделей шапка — 5), но выше снега (3) */
     let z = 50;
-    try { const zh = parseInt(getComputedStyle(hdr).zIndex, 10); if (zh > 0) z = Math.max(4, Math.min(50, zh - 1)); } catch (e) { /* без шапки — 50 */ }
+    try { const zh = parseInt(getComputedStyle(getHdr()).zIndex, 10); if (zh > 0) z = Math.max(4, Math.min(50, zh - 1)); } catch (e) { /* без шапки — 50 */ }
     cv.style.zIndex = String(z);
     document.body.appendChild(cv);
     ctx = cv.getContext('2d');
@@ -375,9 +394,10 @@
     if (key !== sprKey) {
       sprKey = key; const k = S * DPR, kd = S * RS * DPR;
       SPR = {
-        sl: sprite(k, -4, -61, 80, 3, (g) => paintSleigh(g, S)),
+        sl: sprite(k, -5.5, -62.5, 81.5, 4.5, (g) => paintSleigh(g, S)),
         deer: sprite(kd, -21, -34.4, 37.6, 9, (g) => paintDeer(g, S * RS, false)),
         lead: sprite(kd, -21, -34.4, 37.6, 9, (g) => paintDeer(g, S * RS, true)),
+        ko: sprite(kd, -22, -35.6, 38.8, 10, (g) => paintDeerKO(g, S * RS)),
       };
       makeSparks(DPR);
     }
@@ -394,7 +414,7 @@
 
   const start = (dir) => {
     ensureCanvas(); layout();
-    const tm = TEAM(N), len = (tm.x1 - tm.x0) * S, top = (hdr ? Math.max(hdr.offsetHeight, hdr.getBoundingClientRect().bottom) : 0) + (phone ? 44 : 50);
+    const hdr = getHdr(), tm = TEAM(N), len = (tm.x1 - tm.x0) * S, top = (hdr ? Math.max(hdr.offsetHeight, hdr.getBoundingClientRect().bottom) : 0) + (phone ? 44 : 50);
     /* полоз саней ниже верхнего края упряжки на ~58 единиц; вся упряжка — в верхней трети окна */
     const hi = 64 * S, bandTop = top + hi, bandBot = Math.max(bandTop + 8, H * (phone ? 0.31 : 0.33) - 4 * S);
     /* вход ниже, выход выше: упряжка набирает высоту по ходу полёта */
@@ -545,19 +565,21 @@
     const sl = parts[0], kS = S, kD = S * RS;
     // постромки: от носа саней к ошейникам
     g.setTransform(DPR, 0, 0, DPR, 0, 0);
-    g.strokeStyle = INK; g.lineWidth = 0.9; g.lineCap = 'round'; g.globalAlpha = 0.9;
+    g.lineCap = 'round';
     g.beginPath();
     let [px, py] = toWorld(sl, 63.4, -15.6, kS); g.moveTo(px, py);
     for (let i = 1; i < parts.length; i++) { const [cx, cy] = toWorld(parts[i], D_COLLAR[0], D_COLLAR[1], kD); g.quadraticCurveTo((px + cx) / 2, (py + cy) / 2 + 3 * S, cx, cy); px = cx; py = cy; }
-    g.stroke(); g.globalAlpha = 1;
+    g.strokeStyle = PAPER; g.lineWidth = 0.9 + KO; g.stroke();
+    g.strokeStyle = INK; g.lineWidth = 0.9; g.stroke();
     // олени
-    const Lu = 1.05 / kD;
+    const Lu = 1.05 / kD, Ku = KO / kD;
     for (let i = 1; i < parts.length; i++) {
       const pt = parts[i], b = pt.b, ph = pt.ph;
       setT(g, pt, kD);
       const bf = smooth(0.5 - 0.5 * Math.cos(ph + 0.5)), bh = smooth(0.5 - 0.5 * Math.cos(ph - 0.35)), bh2 = smooth(0.5 - 0.5 * Math.cos(ph + 0.1));
-      drawLeg(g, 'h', bh2, true, Lu); drawLeg(g, 'f', bf, true, Lu);
-      drawLeg(g, 'h', bh, false, Lu); drawLeg(g, 'f', b, false, Lu);
+      const ko = SPR.ko; g.drawImage(ko.c, ko.x, ko.y, ko.w, ko.h);
+      drawLeg(g, 'h', bh2, true, Lu, Ku); drawLeg(g, 'f', bf, true, Lu, Ku);
+      drawLeg(g, 'h', bh, false, Lu, Ku); drawLeg(g, 'f', b, false, Lu, Ku);
       const sp = SPR[pt.k]; g.drawImage(sp.c, sp.x, sp.y, sp.w, sp.h);
       BIT[i] = toWorld(pt, D_BIT[0], D_BIT[1], kD);
     }
@@ -579,12 +601,13 @@
     const [hx, hy] = toWorld(sl, ARM.hx, ARM.hy, kS), [dx2, dy2] = toWorld(sl, 58, -27, kS);
     let rx = lerp(hx, dx2, w), ry = lerp(hy, dy2, w);
     g.setTransform(DPR, 0, 0, DPR, 0, 0);
-    g.strokeStyle = INK; g.lineWidth = 0.85; g.beginPath(); g.moveTo(rx, ry);
+    g.beginPath(); g.moveTo(rx, ry);
     for (let i = 1; i < parts.length; i++) {
       const [bx, by] = BIT[i], sag = (3.2 + Math.sin(T * 5.3 + i * 1.7) * 1.4) * S;
       g.quadraticCurveTo((rx + bx) / 2, Math.max(ry, by) + sag, bx, by); rx = bx; ry = by;
     }
-    g.stroke();
+    g.strokeStyle = PAPER; g.lineWidth = 0.85 + KO * 0.8; g.stroke();
+    g.strokeStyle = INK; g.lineWidth = 0.85; g.stroke();
   };
 
   const run = () => { if (!raf && flying && !document.hidden) { t0 = 0; raf = requestAnimationFrame(frame); } };
@@ -596,7 +619,6 @@
   try { snowOn = localStorage.getItem(KEY) !== 'off'; } catch (e) { /* без хранилища — снег идёт */ }
   if (root.dataset.snow === 'off') snowOn = false;
   const locked = () => root.classList.contains('is-locked') || !!document.querySelector('dialog[open]');
-  const blocked = () => !snowOn || mqStill.matches;
   const fadeOut = () => { if (flying && F && F.fade < 0) { F.fade = T; run(); } };
   let timer = 0, due = 0, left = 0;
   const schedule = (sec, fresh) => {
@@ -668,14 +690,14 @@
   const DBG = { ms: [] };
   if (QS) {
     window.RICCA_SANTA = {
-      fly: (dir) => { if (flying) return false; clearTimeout(timer); start(dir || dirNext); dirNext = -(dir || dirNext); return true; },
+      fly: (dir) => { if (flying) return false; clearTimeout(timer); timer = 0; start(dir || dirNext); dirNext = -(dir || dirNext); return true; },
       info: () => ({ flying, x: F && F.x, dir: F && F.dir, bbox: F && F.bbox.slice(), sparks: sparks.length, S, N, DPR, W, H, z: cv && cv.style.zIndex, raf: !!raf, snowOn, frameMs: DBG.ms.slice(-240) }),
       poster: (c, opt) => {   // рисунок на чужом холсте — для проверки рисунка крупно
         opt = opt || {};
-        const s0 = opt.s || 4, d0 = opt.dpr || 1, n = opt.n || 3, sv = { S, DPR, SPR, sprKey, F, parts: parts.slice(), N, T, phone };
+        const s0 = opt.s || 4, d0 = opt.dpr || 1, n = opt.n || 3, sv = { S, DPR, SPR, SPARK, sprKey, F, parts: parts.slice(), N, T, phone };
         S = s0; DPR = d0; N = n; sprKey = ''; phone = false;
         const k = S * DPR, kd = S * RS * DPR;
-        SPR = { sl: sprite(k, -4, -61, 80, 3, (g) => paintSleigh(g, S)), deer: sprite(kd, -21, -34.4, 37.6, 9, (g) => paintDeer(g, S * RS, false)), lead: sprite(kd, -21, -34.4, 37.6, 9, (g) => paintDeer(g, S * RS, true)) };
+        SPR = { sl: sprite(k, -5.5, -62.5, 81.5, 4.5, (g) => paintSleigh(g, S)), deer: sprite(kd, -21, -34.4, 37.6, 9, (g) => paintDeer(g, S * RS, false)), lead: sprite(kd, -21, -34.4, 37.6, 9, (g) => paintDeer(g, S * RS, true)), ko: sprite(kd, -22, -35.6, 38.8, 10, (g) => paintDeerKO(g, S * RS)) };
         makeSparks(DPR);
         parts.length = 0; parts.push({ k: 'sl', dx: 0, x: 0, y: 0, th: 0, ph: 0, bob: 0 });
         for (let i = 0; i < n; i++) parts.push({ k: i === n - 1 ? 'lead' : 'deer', dx: 106 + i * 50, x: 0, y: 0, th: 0, ph: (opt.ph || 0) + i * 1.1, bob: 0 });
@@ -687,7 +709,7 @@
           if (pt.k === 'sl') { pt.y = y; pt.th = 0; } else { const b = smooth(0.5 - 0.5 * Math.cos(pt.ph)); pt.b = b; pt.y = y - 26 * S + (-1.6 * (1 - b) + 0.6) * S; pt.th = 0; }
         }
         const sc = ctx; ctx = c.getContext('2d'); drawTeam(ctx); ctx = sc;
-        ({ S, DPR, SPR, sprKey, F, N, T, phone } = sv); parts.length = 0; sv.parts.forEach((p) => parts.push(p));
+        ({ S, DPR, SPR, SPARK, sprKey, F, N, T, phone } = sv); parts.length = 0; sv.parts.forEach((p) => parts.push(p));
       },
     };
   }
