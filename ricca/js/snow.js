@@ -131,7 +131,11 @@
     for (const b of G.bits) { ctx.globalAlpha = 0.38; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill(); }
     ctx.globalAlpha = 1;
   }
-  /* ратрак, вид сбоку: локальные координаты 100 × 50, низ гусеницы — y = 0, перед — справа (x > 0) */
+  /* ратрак, вид сбоку: локальные координаты 100 × 50, низ гусеницы — y = 0, перед — справа (x > 0).
+     1 декабря, владелец: «закрасить на жёлтый, там бесцветно — некрасиво»: корпус и кабина сигнально-жёлтые (две ступени —
+     для объёма), стекло голубоватое, гусеница графитовая, катки, фреза и отвал — светлая сталь, маячок оранжевый.
+     Контур — прежние чернила 1,35 px. Исключение из холодной палитры — только для новогоднего ратрака. */
+  const CAR = { y: '#F7C80A', y2: '#E2AF00', glass: '#D3E5F6', steel: '#DCE1E8', track: '#3A3F47', tread: '#99A2AE', beacon: '#FF8A1F', beaconOff: '#FFD9AE', lamp: '#FFFBEA' };
   function car(cx, gy, dir, dist, s) {
     const lw = 1.35 / s, d = dist / s;
     ctx.save(); ctx.translate(cx, gy); ctx.scale(dir * s, s);
@@ -143,20 +147,21 @@
     const path = (f) => { ctx.beginPath(); f(); ctx.fill(); ctx.stroke(); };
     const rr = (x, y, w, h, r) => { ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
     /* задняя фреза — она и оставляет «вельвет» */
-    path(() => rr(-44, -10, 9, 8, 2)); ctx.beginPath(); for (let k = 0; k < 3; k++) { ctx.moveTo(-42 + k * 3, -2); ctx.lineTo(-42 + k * 3, 0); } ctx.moveTo(-35, -7); ctx.lineTo(-30, -13); ctx.stroke();
+    ctx.fillStyle = CAR.steel; path(() => rr(-44, -10, 9, 8, 2)); ctx.beginPath(); for (let k = 0; k < 3; k++) { ctx.moveTo(-42 + k * 3, -2); ctx.lineTo(-42 + k * 3, 0); } ctx.moveTo(-35, -7); ctx.lineTo(-30, -13); ctx.stroke();
     /* корпус, моторный отсек, кабина */
-    path(() => rr(-30, -24, 62, 10, 2));
-    path(() => rr(-32, -33, 27, 9, 2)); ctx.beginPath(); for (let k = 0; k < 3; k++) { ctx.moveTo(-28 + k * 5, -31); ctx.lineTo(-28 + k * 5, -26); } ctx.stroke();
-    path(() => { ctx.moveTo(-4, -24); ctx.lineTo(-4, -44); ctx.lineTo(14, -44); ctx.lineTo(24, -32); ctx.lineTo(30, -24); ctx.closePath(); });
-    ctx.beginPath(); ctx.moveTo(-1, -41); ctx.lineTo(12, -41); ctx.lineTo(19.5, -32); ctx.lineTo(-1, -32); ctx.closePath(); ctx.moveTo(6, -41); ctx.lineTo(6, -32); ctx.stroke();
+    ctx.fillStyle = CAR.y; path(() => rr(-30, -24, 62, 10, 2));
+    ctx.fillStyle = CAR.y2; path(() => rr(-32, -33, 27, 9, 2)); ctx.beginPath(); for (let k = 0; k < 3; k++) { ctx.moveTo(-28 + k * 5, -31); ctx.lineTo(-28 + k * 5, -26); } ctx.stroke();
+    ctx.fillStyle = CAR.y; path(() => { ctx.moveTo(-4, -24); ctx.lineTo(-4, -44); ctx.lineTo(14, -44); ctx.lineTo(24, -32); ctx.lineTo(30, -24); ctx.closePath(); });
+    ctx.fillStyle = CAR.glass; ctx.beginPath(); ctx.moveTo(-1, -41); ctx.lineTo(12, -41); ctx.lineTo(19.5, -32); ctx.lineTo(-1, -32); ctx.closePath(); ctx.fill(); ctx.moveTo(6, -41); ctx.lineTo(6, -32); ctx.stroke();
     /* маячок мигает раз в секунду, выхлопная труба, фара */
     const blink = (Math.floor(d / 22) % 2 === 0);
-    ctx.beginPath(); ctx.rect(3, -47.5, 5, 3.5); ctx.fillStyle = blink ? ink : paper; ctx.fill(); ctx.stroke(); ctx.fillStyle = paper;
+    ctx.beginPath(); ctx.rect(3, -47.5, 5, 3.5); ctx.fillStyle = blink ? CAR.beacon : CAR.beaconOff; ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(-24, -33); ctx.lineTo(-24, -41); ctx.moveTo(-25.5, -41); ctx.lineTo(-22.5, -41); ctx.stroke();
-    path(() => ctx.arc(26.5, -27, 1.6, 0, Math.PI * 2));
+    ctx.fillStyle = CAR.lamp; path(() => ctx.arc(26.5, -27, 1.6, 0, Math.PI * 2));
     /* гусеница: рамка, бегущие траки, катки с поворотом по пути */
-    path(() => rr(-34, -14, 66, 14, 7));
-    ctx.save(); ctx.beginPath(); rr(-32, -12, 62, 10, 5); ctx.setLineDash([2.2, 2.6]); ctx.lineDashOffset = d; ctx.lineWidth = lw * 0.9; ctx.stroke(); ctx.restore();
+    ctx.fillStyle = CAR.track; path(() => rr(-34, -14, 66, 14, 7));
+    ctx.save(); ctx.beginPath(); rr(-32, -12, 62, 10, 5); ctx.setLineDash([2.2, 2.6]); ctx.lineDashOffset = d; ctx.lineWidth = lw * 0.9; ctx.strokeStyle = CAR.tread; ctx.stroke(); ctx.restore();
+    ctx.fillStyle = CAR.steel;
     for (const wx of [-26, -13, 0, 13, 25]) {
       const a = d / 4.5;
       ctx.beginPath(); ctx.arc(wx, -7, 4.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -164,7 +169,7 @@
     }
     /* отвал впереди на двух тягах */
     ctx.beginPath(); ctx.moveTo(32, -20); ctx.lineTo(39, -17); ctx.moveTo(31, -11); ctx.lineTo(39, -9); ctx.stroke();
-    path(() => { ctx.moveTo(38, -25); ctx.quadraticCurveTo(51, -15, 47, 0); ctx.lineTo(41, 0); ctx.quadraticCurveTo(44, -13, 36.5, -22); ctx.closePath(); });
+    ctx.fillStyle = CAR.steel; path(() => { ctx.moveTo(38, -25); ctx.quadraticCurveTo(51, -15, 47, 0); ctx.lineTo(41, 0); ctx.quadraticCurveTo(44, -13, 36.5, -22); ctx.closePath(); });
     ctx.restore();
   }
 
