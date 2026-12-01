@@ -548,7 +548,7 @@
       const mx = phone ? 10 : clamp(W * 0.025, 18, 36), my = phone ? 6 : mx * 0.6, mt = phone ? 6 : 10, edge = phone ? 8 : 12, gap = phone ? 6 : 14, ms = phone ? 3 : 6, out = [];
       /* шары ставим парами — слева и справа: пара, у которой встала только одна сторона, не нужна (иначе композиция перекошена).
          Исключение — первая пара (лучше один шар, чем ни одного); третий шар телефона — одиночный, и только при целой первой паре */
-      const groups = phone ? [[0, 1], [2]] : [[0, 1], [2, 3], [4, 5]];
+      const groups = phone ? [[0, 1], [2, 3], [4, 5], [6, 7]] : [[0, 1], [2, 3], [4, 5]];
       for (const grp of groups) {
         const snap = out.length;
         if (snap === 1 || (snap === 0 && grp[0] > 0)) break;   // главная пара не встала целиком — остальных шаров не нужно
@@ -558,12 +558,13 @@
           /* не помещается — пробуем шар поменьше (два главных — до двух третей, остальные — до 0,88), и только потом пропускаем:
              мелкие «крошки» на компьютере не нужны. Главной паре на каждом размере сначала полный размах от касания, затем 0,6 от него,
              в крайнем случае 0,35 (узкий телефон 320, en.html: у краёв заголовка мало места); остальным — только полный */
-          const levels = snap < 2 ? [1, 0.88, 0.76, 0.66].flatMap((v) => [[v, 1], [v, 0.6]]).concat([1, 0.88, 0.76, 0.66].map((v) => [v, 0.35])) : [[1, 1], [0.88, 1]];
+          const levels = snap < 2 ? [1, 0.88, 0.76, 0.66].flatMap((v) => [[v, 1], [v, 0.6]]).concat([1, 0.88, 0.76, 0.66].map((v) => [v, 0.35]))
+            : phone ? [1, 0.88, 0.76].flatMap((v) => [[v, 1], [v, 0.6], [v, 0.35]]) : [[1, 1], [0.88, 1]];
           for (const [shrink, sf] of levels) {
             const R = s.R * shrink, hang = R + Math.max(4.5, R * 0.27) + Math.max(1.9, R * 0.1) * 1.8 - 1, cw2 = Math.max(3, R * 0.22) + 1;
-            const xp = s.fx * W, span = (phone ? 0.25 : 0.09) * W;
+            const xp = s.fx * W, span = (s.sp || (phone ? 0.25 : 0.09)) * W;
             let x0a = Math.max(R + edge, xp - span), x0b = Math.min(W - R - edge, xp + span);
-            if (s.side === 'L') x0b = Math.min(x0b, W / 2 - R - 20); else x0a = Math.max(x0a, W / 2 + R + 20);
+            if (s.side === 'L') x0b = Math.min(x0b, W / 2 - R - 20); else if (s.side === 'R') x0a = Math.max(x0a, W / 2 + R + 20);
             if (x0a > x0b) continue;
             const Lw = s.len * (phone ? 1 : clamp(W / 1440, 0.75, 1));
             let best = null, bc = Infinity;
@@ -633,10 +634,13 @@
          компьютер — по три с каждой стороны, разной величины и высоты */
       const k = phone ? clamp(w / 390, 0.86, 1.1) : clamp(w / 1440, 0.78, 1);
       const spec = (phone
-        ? [['L', 0.06, 21, 34, 'bordo', 'belt'], ['R', 0.9, 19, 128, 'emerald', 'flake'], ['L', 0.055, 14, 150, 'silver', 'bands', INK_BORDO]]
+        ? [['L', 0.15, 20, 36, 'bordo', 'belt'], ['R', 0.9, 18, 168, 'emerald', 'flake'],
+          ['R', 0.8, 13, 32, 'silver', 'bands', INK_BORDO], ['L', 0.055, 13, 150, 'emerald', 'dots'],
+          ['L', 0.27, 9, 18, 'silver', 'flake', INK_EMERALD, 0.1], ['R', 0.68, 10, 19, 'bordo', 'dots', 0, 0.1],
+          ['C', 0.42, 8, 17, 'emerald', 'belt', 0, 0.06], ['C', 0.58, 8, 17, 'bordo', 'bands', 0, 0.06]]
         : [['L', 0.06, 31, 86, 'bordo', 'belt'], ['R', 0.94, 29, 104, 'emerald', 'flake'], ['L', 0.14, 24, 176, 'silver', 'bands', INK_BORDO],
           ['R', 0.86, 25, 182, 'bordo', 'dots'], ['L', 0.215, 26, 120, 'emerald', 'dots'], ['R', 0.785, 23, 70, 'silver', 'flake', INK_EMERALD]]
-      ).map(([side, fx, R, len, gl, pat, ink]) => ({ side, fx: (off + fx * r.width) / w, R: R * k, len, gl, pat, ink }));
+      ).map(([side, fx, R, len, gl, pat, ink, sp]) => ({ side, fx: (off + fx * r.width) / w, R: R * k, len, gl, pat, ink, sp }));
       const spots = place(spec, w, floor, text, phone);
       const ms = phone ? 3 : 6;
       B.balls = spots.map(({ s, R, x0, len, A }, i) => {

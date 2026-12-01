@@ -445,6 +445,9 @@ html[data-ny] .intro > :not(.intro__snow) { position: relative; z-index: 1; }
      На телефоне последняя плитка во всю ширину — ссылка только на рисунке и подписи (и сама ссылка ловит касание только там),
      чтобы касание ёлки рядом не открывало конструктор */
   @media (min-width: 1100px) and (min-height: 800px) { html[data-ny] .intro { padding-bottom: 124px; } }
+  /* 1 декабря (ночь), владелец: «Шариков мало в телефоне». На телефоне над поздравлением — полоса 32 px: в ней под гирляндой
+     висят мелкие шары на коротких нитках (js/winter.js, раздел 2). Без JS и при «меньше движения» полосы нет */
+  @media (max-width: 599.98px) { html[data-ny] .intro { padding-top: 32px; } }
   @media (max-width: 767.98px) {
     html[data-ny] .cats > li:last-child:nth-child(odd) > .cats__a { width: fit-content; margin-inline: auto; pointer-events: none; }
     html[data-ny] .cats > li:last-child:nth-child(odd) > .cats__a > * { pointer-events: auto; }
