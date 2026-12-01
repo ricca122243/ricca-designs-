@@ -121,6 +121,7 @@ ${rows(z.photos).map((r) => (r.length === 2 ? `    <div class="pj-pair">${r.map(
 <link rel="stylesheet" href="/css/lead.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script src="/js/model.js" defer></script>
+<script src="/js/winter.js" defer></script>
 <script src="/js/analytics.js" defer></script>
 <script src="/js/lead.js" defer></script>
 </head>

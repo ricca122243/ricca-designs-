@@ -473,3 +473,5 @@ html[data-ny] .intro > :not(.intro__snow) { position: relative; z-index: 1; }
   .nws__t a, .nws__a { transition: color 300ms var(--ease); }
   .nws__t a:hover, .nws__a:hover { color: var(--ink-2); }
 }
+/* шары висят от верха первого экрана (js/winter.js): правило выше делает детей блока relative — здесь возвращаем absolute */
+html[data-ny] .intro > .ny-balls { position: absolute; left: 0; top: 0; z-index: 2; }

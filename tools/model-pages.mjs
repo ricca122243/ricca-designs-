@@ -86,6 +86,7 @@ function page(m) {
 <link rel="stylesheet" href="/css/lead.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script src="/js/model.js" defer></script>
+<script src="/js/winter.js" defer></script>
 <script src="/js/analytics.js" defer></script>
 <script src="/js/lead.js" defer></script>
 </head>
@@ -237,6 +238,7 @@ function catPage(c) {
 .mp-accs--qa .mp-acc summary { gap: 16px; padding: 14px 0; font: 400 15px/1.4 var(--sans); letter-spacing: 0; text-transform: none; }</style>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script src="/js/model.js" defer></script>
+<script src="/js/winter.js" defer></script>
 <script src="/js/analytics.js" defer></script>
 <script src="/js/lead.js" defer></script>
 </head>
@@ -327,6 +329,7 @@ function artPage(a) {
 <style>.mp-accs--qa .mp-acc summary { gap: 16px; padding: 14px 0; font: 400 15px/1.4 var(--sans); letter-spacing: 0; text-transform: none; }</style>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <script src="/js/model.js" defer></script>
+<script src="/js/winter.js" defer></script>
 <script src="/js/analytics.js" defer></script>
 <script src="/js/lead.js" defer></script>
 </head>

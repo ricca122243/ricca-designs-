@@ -269,3 +269,10 @@ p { margin: 0; }
   .mp-art .mp-info, .mp-art__body { max-width: 860px; margin-inline: auto; padding-inline: 40px; }
   .mp-art__s p, .mp-art__l { font-size: 16px; line-height: 1.7; }
 }
+
+/* ---------- Новый год по всему сайту (1 декабря, владелец: «снег повсюду, гирлянды, шарики для ёлок»; js/winter.js) ----------
+   Гирлянда — под шапкой, шары — по краям первого экрана главной, снег — слой поверх страницы; ничего не ловит нажатия */
+.ny-garland { position: absolute; left: 0; top: 100%; width: 100%; height: 34px; pointer-events: none; }
+.ny-balls { position: absolute; left: 0; top: 0; width: 100%; z-index: 2; pointer-events: none; }
+.ny-snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+@media print { .ny-garland, .ny-balls, .ny-snow { display: none; } }
