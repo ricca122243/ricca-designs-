@@ -2,7 +2,7 @@
    до этого — «попремиальнее, интереснее»). Подключает js/winter.js; отдельный файл, без глобальных имён.
    1) Рисунок — свой, «как гравюра»: сани с завитками и снежинкой на борту, Санта (шуба и колпак — глубокий бордовый,
       отделка белая), мешок подарков — тёмно-зелёный, упряжка из 2 оленей на телефоне и 3 на компьютере (рога, ноги в галопе,
-      попона — тёмно-зелёная, ошейник с бубенцами, у вожака красный нос). Тонкая чёрная линия 1–1,3 px, штриховка в тенях,
+      попона — тёмно-зелёная, ошейник с бубенцами; носы у всех одинаковые, чёрные). Тонкая чёрная линия 1–1,3 px, штриховка в тенях,
       без теней и градиентов; вокруг рисунка — белый просвет ~1 px, чтобы он не путался с буквами и фото под ним.
       Неподвижные части нарисованы заранее в маленькие холсты (сани с Сантой, олень), каждый кадр — только ноги, колпак,
       рука, вожжи и искры: простыми линиями. Части не поворачиваются, а встают на дугу по высоте — заготовки ложатся ровно
@@ -53,7 +53,7 @@
 
   /* ---------- цвета: линия сайта, бордовый и тёмно-зелёный (как у лампочек гирлянды), белый ---------- */
   const INK = '#0A0A0A', INK2 = '#6B6E73', PAPER = '#FFFFFF', PAPER2 = '#EEF0F3';
-  const WINE = '#6A1526', WINE2 = '#4E0F1C', PINE = '#1D4434', PINE2 = '#122D22', NOSE = '#9E1B2E';
+  const WINE = '#6A1526', WINE2 = '#4E0F1C', PINE = '#1D4434', PINE2 = '#122D22';
   const TAU = Math.PI * 2;
   const KO = 2.1;   // белый «просвет» вокруг рисунка, px: рисунок не путается с буквами и фото под ним
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -218,8 +218,8 @@
     g.lineWidth = L * 1.12 + K; g.stroke(ANTLER);
     g.save(); g.translate(1.8, -0.9); g.lineWidth = L * 1.05 + K; g.stroke(ANTLER); g.restore();
   };
-  /* олень без ног; lead — у вожака красный нос */
-  const paintDeer = (g, u, lead) => {
+  /* олень без ног; у всех оленей одинаковый маленький чёрный нос (красный нос вожака — отсылка к известному персонажу, не берём) */
+  const paintDeer = (g, u) => {
     const L = 1.2 / u, Lt = 0.6 / u;
     // дальние рог и ухо — серым, за головой
     g.save(); g.translate(1.8, -0.9); g.lineWidth = L * 1.05; g.strokeStyle = INK2; g.stroke(ANTLER); g.restore();
@@ -237,8 +237,7 @@
     fillStroke(g, DEER_EAR, PAPER, L * 0.9);
     g.lineWidth = L * 1.12; g.strokeStyle = INK; g.stroke(ANTLER);
     g.fillStyle = INK; g.beginPath(); g.arc(27.4, -13.4, 0.72, 0, TAU); g.fill();
-    if (lead) { g.beginPath(); g.arc(35.1, -10.2, 1.55, 0, TAU); g.fillStyle = NOSE; g.fill(); g.lineWidth = Lt * 1.3; g.strokeStyle = INK; g.stroke(); }
-    else { g.beginPath(); g.arc(34.9, -10.1, 0.62, 0, TAU); g.fillStyle = INK; g.fill(); }
+    g.beginPath(); g.arc(34.9, -10.1, 0.62, 0, TAU); g.fillStyle = INK; g.fill();
   };
 
   /* ---------- то, что двигается каждый кадр (рисуем в системе своей части) ---------- */
@@ -398,15 +397,14 @@
       sprKey = key; const k = S * DPR, kd = S * RS * DPR;
       SPR = {
         sl: sprite(k, -5.5, -62.5, 81.5, 4.5, (g) => paintSleigh(g, S)),
-        deer: sprite(kd, -21, -34.4, 37.6, 9, (g) => paintDeer(g, S * RS, false)),
-        lead: sprite(kd, -21, -34.4, 37.6, 9, (g) => paintDeer(g, S * RS, true)),
+        deer: sprite(kd, -21, -34.4, 37.6, 9, (g) => paintDeer(g, S * RS)),
         ko: sprite(kd, -22, -35.6, 38.8, 10, (g) => paintDeerKO(g, S * RS)),
       };
       makeSparks(DPR);
     }
     parts.length = 0;
     parts.push({ k: 'sl', dx: 0, x: 0, y: 0, th: 0, ph: 0, bob: 0 });
-    for (let i = 0; i < N; i++) parts.push({ k: i === N - 1 ? 'lead' : 'deer', dx: 106 + i * 50, x: 0, y: 0, th: 0, ph: rnd(0, TAU), bob: 0 });
+    for (let i = 0; i < N; i++) parts.push({ k: 'deer', dx: 106 + i * 50, x: 0, y: 0, th: 0, ph: rnd(0, TAU), bob: 0 });
   };
 
   /* дуга полёта: y(x) для полоза саней, в пикселях окна */
@@ -415,24 +413,73 @@
     return F.ya + (F.yb - F.ya) * u - F.arc * Math.sin(Math.PI * clamp(u, -0.35, 1.35));
   };
 
+  /* ---------- где лететь: перед пролётом смотрим, что лежит в верхней части окна ----------
+     Строки текста (заголовок H1 «дороже» всего), кнопки и фото. Упряжка выбирает полосу, где закроет меньше всего:
+     на главной — между заголовком и значками разделов, на странице модели на телефоне — по краю фото, не по тексту.
+     Обход один раз за пролёт, внутрь блоков вне полосы не заходит (~1 мс). Холсты (снег, гирлянда, шары) не считаются. */
+  const OB = [];   // [верх, низ, вес] подряд
+  let rng = null;
+  const scan = (el, w, y0, y1) => {
+    for (let c = el.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType === 3) {
+        if (!/\S/.test(c.data)) continue;
+        rng.selectNodeContents(c);
+        const b = rng.getBoundingClientRect();
+        if (b.height > 2 && b.width > 2 && b.bottom > y0 && b.top < y1 && b.right > 0 && b.left < W) OB.push(b.top, b.bottom, w);
+      } else if (c.nodeType === 1) {
+        const tg = c.tagName.toUpperCase();
+        if (tg === 'SCRIPT' || tg === 'STYLE' || tg === 'NOSCRIPT' || tg === 'TEMPLATE' || tg === 'CANVAS') continue;
+        const b = c.getBoundingClientRect();
+        if (!b.width && !b.height) { if (getComputedStyle(c).display === 'contents') scan(c, w, y0, y1); continue; }
+        if (b.bottom <= y0 || b.top >= y1 || b.right <= 0 || b.left >= W) continue;   // целиком вне полосы — внутрь не идём
+        if (tg === 'IMG' || tg === 'VIDEO' || tg === 'SVG' || tg === 'IFRAME') { OB.push(b.top, b.bottom, 0.3); continue; }   // фото и значки — можно задеть
+        if (b.width <= 2 || b.height <= 2) continue;   // текст «только для чтения с экрана»
+        if (tg === 'BUTTON' || tg === 'INPUT' || tg === 'SELECT' || tg === 'TEXTAREA' || (typeof c.className === 'string' && /btn/.test(c.className))) OB.push(b.top, b.bottom, 1.5);
+        scan(c, tg === 'H1' ? 4 : tg === 'H2' || tg === 'H3' ? 2.5 : w, y0, y1);
+      }
+    }
+  };
+  /* a — верх упряжки (не выше yMin), упряжка с размахом по высоте D — не ниже yMax. Цена — сколько пикселей
+     строк, кнопок и фото она закрывает; размах по высоте ужимается, если места мало. Возвращает c — самую высокую
+     точку полоза и D */
+  const pickBand = (yMin, yMax, hiTop, lo, Dw) => {
+    OB.length = 0;
+    try { rng = rng || document.createRange(); scan(document.body, 1.5, yMin, yMax); } catch (e) { OB.length = 0; }
+    let best = null;
+    for (const D of [Dw, Dw * 0.6, Dw * 0.3, 0]) {
+      for (let a = yMin; a + hiTop + D + lo <= yMax; a += 3) {
+        const b = a + hiTop + D + lo;
+        let ov = 0;
+        for (let i = 0; i < OB.length; i += 3) { const o = Math.min(b, OB[i + 1]) - Math.max(a, OB[i]); if (o > 0) ov += o * OB[i + 2]; }
+        const cost = ov + (Dw - D) * 0.1 + (a - yMin) * 0.004 + Math.random() * 0.5;   // чуть выше и с размахом — лучше; немного случая
+        if (!best || cost < best.cost) best = { cost, ov, c: a + hiTop, D };
+      }
+    }
+    return best;
+  };
+
   const start = (dir) => {
     ensureCanvas(); layout();
-    const hdr = getHdr(), tm = TEAM(N), len = (tm.x1 - tm.x0) * S, top = (hdr ? Math.max(hdr.offsetHeight, hdr.getBoundingClientRect().bottom) : 0) + (phone ? 44 : 50);
-    /* полоз саней ниже верхнего края упряжки на ~58 единиц; вся упряжка — в верхней трети окна */
-    const hi = 64 * S, bandTop = top + hi, bandBot = Math.max(bandTop + 8, H * (phone ? 0.31 : 0.33) - 4 * S);
-    /* вход ниже, выход выше: упряжка набирает высоту по ходу полёта */
-    const yIn = rnd(lerp(bandTop, bandBot, 0.55), bandBot), yOut = Math.max(bandTop, yIn - rnd(0.04, 0.1) * W * (phone ? 1 : 0.6));
+    const hdr = getHdr(), tm = TEAM(N), len = (tm.x1 - tm.x0) * S;
+    /* сверху — ниже шапки и гирлянды; снизу — не ниже ~56 % окна на телефоне и ~62 % на компьютере (до кнопок под пальцем не доходит) */
+    const yMin = (hdr ? Math.max(hdr.offsetHeight, hdr.getBoundingClientRect().bottom) : 0) + (phone ? 44 : 50);
+    const yMax = Math.max(yMin + 80 * S, H * (phone ? 0.56 : 0.62));
+    /* желаемый размах: набор высоты (вход ниже, выход выше) и дуга; упряжка над полозом — 66 единиц, под ним с покачиванием — 8 */
+    const climbW = rnd(0.04, 0.1) * W * (phone ? 1 : 0.6), arcW = Math.min(W * (phone ? 0.035 : 0.04), H * 0.06) * rnd(0.5, 0.9);
+    const hiTop = 66 * S + KO, lo = 8 * S + KO + arcW * 0.1;
+    const band = pickBand(yMin, yMax, hiTop, lo, climbW + arcW) || { c: yMin + hiTop, D: 0, ov: -1 };
+    const kD = band.D / (climbW + arcW || 1), arc = arcW * kD;
+    const yIn = band.c + band.D, yOut = band.c + arc;   // низ полосы и верх (дуга поднимает середину ещё на arc — до c)
     const ya = dir > 0 ? yIn : yOut, yb = dir > 0 ? yOut : yIn;
-    const room = Math.max(0, Math.min(ya, yb) - bandTop);
-    /* холст — во всю ширину и от верха окна до низа полосы полёта с запасом на искры (ниже Санта не бывает):
-       в 2,5 раза меньше пикселей, чем весь экран, — телефону легче */
-    const ch = Math.min(H, Math.ceil(bandBot + 80));
+    /* холст — во всю ширину и от верха окна до низа полосы полёта с запасом на искры (ниже Санта не бывает) */
+    const ch = Math.min(H, Math.ceil(band.c + band.D + lo + 80));
     cv.width = Math.max(1, Math.round(W * DPR)); cv.height = Math.max(1, Math.round(ch * DPR));
     cv.style.width = W + 'px'; cv.style.height = ch + 'px'; cv.style.opacity = '1'; cv.hidden = false;
     const dur = phone ? rnd(5, 6) : W < 900 ? rnd(6.5, 8) : rnd(8, 10);
     const m = 30 + 30 * S;
     F = {
-      dir, xa: 0, xb: W, ya, yb, arc: Math.min(room * rnd(0.5, 0.9), W * (phone ? 0.035 : 0.04), H * 0.06),
+      band: [Math.round(band.c - hiTop), Math.round(band.c + band.D + lo), Math.round(band.ov)],   // для отладки: верх, низ, «сколько закрыто»
+      dir, xa: 0, xb: W, ya, yb, arc,
       x: dir > 0 ? -len - m : W + len + m, end: dir > 0 ? W + 6 * S + m : -6 * S - m,
       v: (W + 2 * len + 2 * m) / dur, boost: 0, wave: -1, waveEnd: -1, fade: -1, emit: 0, bbox: [0, 0, 0, 0], prev: null,
     };
@@ -479,7 +526,9 @@
   const frame = (ms) => {
     raf = 0;
     if (!flying || !F) return;
-    const dt = t0 ? Math.min(1 / 15, (ms - t0) / 1000) : 1 / 60; t0 = ms; T += dt;
+    /* шаг — по часам, а не по числу кадров: на экране 120 Гц и на медленном телефоне пролёт длится одинаково.
+       Сброс t0 — только в run() (начало пролёта, возврат во вкладку); больше 0,1 с за кадр не считаем */
+    const dt = t0 ? Math.min(0.1, Math.max(0, (ms - t0) / 1000)) : 1 / 60; t0 = ms; T += dt;
     const f0 = performance.now();
     F.boost *= Math.exp(-dt / 1.3);
     F.x += F.dir * F.v * (1 + F.boost) * dt;
@@ -553,7 +602,7 @@
     g.globalAlpha = 1;
     if (!off || F.fade >= 0) drawTeam(g);
     if (QS) { DBG.ms.push(performance.now() - f0); if (DBG.ms.length > 1200) DBG.ms.splice(0, 600); }
-    run();
+    if (flying && !document.hidden) raf = requestAnimationFrame(frame);   // следующий кадр — без сброса часов
   };
 
   /* части упряжки: постромки, олени (дальние ноги → тело → ближние ноги), сани, колпак, рука, вожжи */
@@ -613,6 +662,7 @@
     g.strokeStyle = INK; g.lineWidth = 0.85; g.stroke();
   };
 
+  /* запуск цикла снаружи (начало пролёта, касание, возврат во вкладку): часы сбрасываются, только если цикл стоял */
   const run = () => { if (!raf && flying && !document.hidden) { t0 = 0; raf = requestAnimationFrame(frame); } };
   const stop = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } };
 
@@ -658,7 +708,8 @@
     else if (root.dataset.snow !== 'off' && !snowOn) { let on = true; try { on = localStorage.getItem(KEY) !== 'off'; } catch (e) { /* */ } snowOn = on; }
     if (flying && locked()) fadeOut();   // открыли меню или окно — Санта тихо уходит
   }).observe(root, { attributes: true, attributeFilter: ['data-snow', 'class'] });
-  const onStill = () => { if (mqStill.matches) { clearTimeout(timer); fadeOut(); } else if (!flying && !timer) schedule(rnd(45, 75), true); };
+  /* «меньше движения» включили — Санта уходит и не вылетает; выключили — прилетит в обычное время */
+  const onStill = () => { if (mqStill.matches) { clearTimeout(timer); timer = 0; fadeOut(); } else if (!flying && !timer) schedule(rnd(45, 75), true); };
   if (mqStill.addEventListener) mqStill.addEventListener('change', onStill); else if (mqStill.addListener) mqStill.addListener(onStill);
 
   document.addEventListener('visibilitychange', () => {
@@ -694,16 +745,16 @@
   if (QS) {
     window.RICCA_SANTA = {
       fly: (dir) => { if (flying) return false; clearTimeout(timer); timer = 0; start(dir || dirNext); dirNext = -(dir || dirNext); return true; },
-      info: () => ({ flying, x: F && F.x, dir: F && F.dir, bbox: F && F.bbox.slice(), sparks: sparks.length, S, N, DPR, W, H, z: cv && cv.style.zIndex, raf: !!raf, snowOn, frameMs: DBG.ms.slice(-240) }),
+      info: () => ({ flying, x: F && F.x, dir: F && F.dir, bbox: F && F.bbox.slice(), band: F && F.band, T, sparks: sparks.length, S, N, DPR, W, H, z: cv && cv.style.zIndex, raf: !!raf, snowOn, frameMs: DBG.ms.slice(-240) }),
       poster: (c, opt) => {   // рисунок на чужом холсте — для проверки рисунка крупно
         opt = opt || {};
         const s0 = opt.s || 4, d0 = opt.dpr || 1, n = opt.n || 3, sv = { S, DPR, SPR, SPARK, sprKey, F, parts: parts.slice(), N, T, phone };
         S = s0; DPR = d0; N = n; sprKey = ''; phone = false;
         const k = S * DPR, kd = S * RS * DPR;
-        SPR = { sl: sprite(k, -5.5, -62.5, 81.5, 4.5, (g) => paintSleigh(g, S)), deer: sprite(kd, -21, -34.4, 37.6, 9, (g) => paintDeer(g, S * RS, false)), lead: sprite(kd, -21, -34.4, 37.6, 9, (g) => paintDeer(g, S * RS, true)), ko: sprite(kd, -22, -35.6, 38.8, 10, (g) => paintDeerKO(g, S * RS)) };
+        SPR = { sl: sprite(k, -5.5, -62.5, 81.5, 4.5, (g) => paintSleigh(g, S)), deer: sprite(kd, -21, -34.4, 37.6, 9, (g) => paintDeer(g, S * RS)), ko: sprite(kd, -22, -35.6, 38.8, 10, (g) => paintDeerKO(g, S * RS)) };
         makeSparks(DPR);
         parts.length = 0; parts.push({ k: 'sl', dx: 0, x: 0, y: 0, th: 0, ph: 0, bob: 0 });
-        for (let i = 0; i < n; i++) parts.push({ k: i === n - 1 ? 'lead' : 'deer', dx: 106 + i * 50, x: 0, y: 0, th: 0, ph: (opt.ph || 0) + i * 1.1, bob: 0 });
+        for (let i = 0; i < n; i++) parts.push({ k: 'deer', dx: 106 + i * 50, x: 0, y: 0, th: 0, ph: (opt.ph || 0) + i * 1.1, bob: 0 });
         F = { dir: opt.dir || 1, x: opt.x || 20 * S, v: 0, boost: 0, wave: opt.wave ? 0 : -1, waveEnd: 9, fade: -1, bbox: [0, 0, 0, 0] };
         T = opt.wave ? 0.5 : 0.3;
         const y = opt.y || 70 * S;
