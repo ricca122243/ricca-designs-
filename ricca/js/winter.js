@@ -455,7 +455,7 @@
     btn.addEventListener('click', () => setSnow(!snowOn));
     document.body.appendChild(btn);
   }
-  /* кнопка не закрывает действий — правило как у WhatsApp (js/site.js, fabOverlaps): уступает место кнопкам (.btn, button),
+  /* кнопка не закрывает действий — правило как у WhatsApp (js/site.js, fabOverlaps): уступает место кнопкам (.btn, .mp-btn, button),
      полям и вопросам (summary, .qa__q); на остановленной странице — ещё мелким ссылкам (ниже 72 px) и строкам заголовков h1/h2.
      Угол большой плитки или карточки (категории первого экрана, карточки изделий) закрывать можно — как и квадрат WhatsApp справа.
      1 декабря (вечер), после проверки: кнопка пряталась на первом экране главной и мигала при прокрутке. Теперь смотрим 9 точек
@@ -465,7 +465,7 @@
      и им. Появившись, держится не меньше 1,2 с и уходит, только если место занято две проверки подряд. Точки считаем только
      после прокрутки или смены размера окна, не чаще раза в 0,2 с (и раз в 1,5 с — вдруг страница перестроилась); на неподвижной
      странице это 9 вызовов elementsFromPoint раз в 1,5 с вместо 25 раз в 0,12 с. Проверка — внутри общего цикла */
-  const HARD = '.btn, button, input, select, textarea, summary, .qa__q, [role="button"], label';
+  const HARD = '.btn, .mp-btn, .vbtn, .icon-btn, button, input, select, textarea, summary, .qa__q, [role="button"], label';   // .mp-btn — кнопки страниц моделей и категорий
   const ACT = 'a[href], [tabindex]:not([tabindex="-1"]), ' + HARD;
   const inLine = (h, x, y) => {   // точка попала в строку текста заголовка, а не в пустое поле рядом
     const rg = document.createRange(); rg.selectNodeContents(h);

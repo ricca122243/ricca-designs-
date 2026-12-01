@@ -18,6 +18,10 @@ const LIGHT = { env: 0.42, hemi: 0.26, key: 1.5, fill: 0.28, rim: 0.42, exposure
 /* ключевой с высоты ~45°: фронты и бока получают 60–75 % света верха (на фото ателье фронт лишь чуть темнее верха,
    а не «чёрный»), заполнение со стороны камеры 0,34 — тень в складках остаётся за AO и контактной тенью */
 const FOV = 30;
+/* поворот пальцем (1 декабря): ширина окна = 200°; докатывание после отпускания — затухание по времени τ 0,25 с, не быстрее
+   2,6 рад/с (≈ 150°/с: докатывается не дальше ~37°, модель не «улетает»), остановка ниже 0,08 рад/с (≈ 5°/с); скорость берём
+   по последним 100 мс движения, палец стоял дольше 80 мс перед отпусканием — модель не докатывается */
+const ROT_PER_W = 200, SPIN_TAU = 0.25, SPIN_MAX = 2.6, SPIN_MIN = 0.08, SPIN_WIN = 100, SPIN_STALE = 80;
 const AZ = THREE.MathUtils.degToRad(35), EL = THREE.MathUtils.degToRad(18), EL_PLAN = THREE.MathUtils.degToRad(25);
 /* шов 1,6 мм рисуем только когда он не тоньше 1,2 px (иначе — «пунктир» из-за алиасинга) */
 const SEAM_D = 0.0032, SEAM_MIN_PX = 1.2;
@@ -94,7 +98,10 @@ export function createStage(container, { quality = 'auto', ao, antialias = true 
   /* телефон: в покое — до 3x (окно 3D маленькое, ~1,1 Мп: на экранах 3x кадр 2x выглядел мыльным — жалоба 12 ноября), в движении 1,5x */
   /* 15 ноября (владелец: «лаг до нуля»): на телефоне чёткость постоянная — 2,5x. Смена 3x ↔ 1,5x при каждом касании и отпускании
      пересоздавала буфер кадра — это и был рывок в начале и в конце движения. 2,5x почти не отличить от 3x на маленьком окне 3D */
-  const dprFull = phone ? Math.min(window.devicePixelRatio || 1, 2.5) : 2, dprMove = phone ? dprFull : Math.min(dprFull, 1.25);
+  /* 1 декабря (владелец: «лаг убери, его двигать не удобно»): на компьютере было то же — холст переключался 2x → 1,25x в начале
+     каждого поворота и обратно в конце (буфер кадра пересоздавался дважды за касание). Теперь холст всегда 2x, а лёгкий кадр в движении
+     рисуется в заранее созданный буфер 1,25x — как на телефоне (ниже, ensureMoveComposer) */
+  const dprFull = phone ? Math.min(window.devicePixelRatio || 1, 2.5) : 2;
   renderer.setPixelRatio(dprFull);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -102,7 +109,6 @@ export function createStage(container, { quality = 'auto', ao, antialias = true 
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.VSMShadowMap;
   renderer.shadowMap.autoUpdate = false;   // тени пересчитываем только в покое: при облёте камерой они не меняются (renderFrame)
-  renderer.shadowMap.autoUpdate = false;
   const canvas = renderer.domElement;
   canvas.style.display = 'block'; canvas.style.width = '100%'; canvas.style.height = '100%'; canvas.style.touchAction = 'none';
   container.appendChild(canvas);
@@ -171,10 +177,14 @@ export function createStage(container, { quality = 'auto', ao, antialias = true 
   let camera = persp;
   persp.position.set(3, 1.5, 4);
   const controls = new OrbitControls(persp, canvas);
-  controls.enableDamping = true; controls.dampingFactor = 0.08;
+  /* 1 декабря (владелец: «лаг убери, его двигать не удобно»): затухание OrbitControls выключено. Оно сдвигало камеру лишь на 8 %
+     оставшегося поворота за вызов update() — модель тащилась за пальцем (до 90 % пути ~27 вызовов: ≈0,45 с при 60 к/с, ≈0,9 с
+     на слабом телефоне) и потом долго скользила. Теперь модель идёт за пальцем в том же кадре, а после отпускания коротко
+     докатывается сама (блок «Докатывание» ниже). rotateSpeed — в resize(): палец на всю ширину окна = поворот на 200° */
+  controls.enableDamping = false;
   controls.minPolarAngle = THREE.MathUtils.degToRad(10); controls.maxPolarAngle = THREE.MathUtils.degToRad(88);
   controls.enablePan = !phone; controls.screenSpacePanning = true;
-  controls.zoomSpeed = 0.8; controls.rotateSpeed = 0.7;
+  controls.zoomSpeed = 0.8; controls.rotateSpeed = 0.5;
 
   /* пост: RenderPass → GTAO → Output */
   /* AO (GTAO + шумоподавление) на телефоне — самое тяжёлое: один кадр после каждого поворота «подвисал»; там его нет —
@@ -210,14 +220,21 @@ export function createStage(container, { quality = 'auto', ao, antialias = true 
      буфер 1,5x и растягивается на экран (OutputPass: тот же тон-маппинг и sRGB, что у прямого кадра). Пикселей на треть от 2,5x —
      ткань (physical + sheen + рельеф) считается втрое быстрее. Буфер холста не меняется (рывка, как от setPixelRatio, нет);
      в покое — прежний чёткий кадр 2,5x */
-  const MOVE_SHADOW_K = 2.2, DPR_MOVE_LOW = 1.5, lowMove = phone && dprFull > DPR_MOVE_LOW + 0.2;
+  /* 1 декабря: компьютер — тот же приём с буфером 1,25x (раньше холст сам уменьшался до 1,25x на время поворота). Тени в этом буфере —
+     как в кадре с AO в покое (тоже линейный буфер, LIN_SHADOW_K = 0): на компьютере тень на полу больше не «мигает» в начале и конце */
+  /* 1 декабря (проверка: «на слабых ноутбуках поворот может стать медленнее»): кадр в движении на компьютере не дороже прежнего
+     прямого кадра 1,25x. Обычный экран (1x) — буфер 1x: картинка на нём та же (экран сам 1x), а ткань считается на 36 % пикселей
+     меньше — это с запасом окупает растяжку на холст 2x. Экран Retina — 1,25x, как было, но сглаживание ×2 вместо ×4: буфер
+     HalfFloat ×2 весит столько же, сколько прежний прямой кадр ×4. Телефон — без изменений (1,5x, ×4) */
+  const MOVE_SHADOW_K = 2.2, DPR_MOVE_LOW = phone ? 1.5 : (window.devicePixelRatio || 1) > 1 ? 1.25 : 1, lowMove = dprFull > DPR_MOVE_LOW + 0.2;
+  const MOVE_MSAA = phone || DPR_MOVE_LOW <= 1 ? 4 : 2;
   let moveComposer = null, moveRP = null, moveWarm = false;
-  if (lowMove) LIN_SHADOW_K = MOVE_SHADOW_K;
+  if (lowMove && phone) LIN_SHADOW_K = MOVE_SHADOW_K;
   function ensureMoveComposer() {
     if (moveComposer || !lowMove) return moveComposer;
     try {
       const sz = renderer.getSize(new THREE.Vector2());
-      const rt = new THREE.WebGLRenderTarget(Math.round(sz.x * DPR_MOVE_LOW), Math.round(sz.y * DPR_MOVE_LOW), { type: THREE.HalfFloatType, samples: 4 });
+      const rt = new THREE.WebGLRenderTarget(Math.round(sz.x * DPR_MOVE_LOW), Math.round(sz.y * DPR_MOVE_LOW), { type: THREE.HalfFloatType, samples: MOVE_MSAA });
       moveComposer = new EffectComposer(renderer, rt);
       moveComposer.setPixelRatio(DPR_MOVE_LOW); moveComposer.setSize(sz.x, sz.y);
       moveRP = new RenderPass(scene, camera);
@@ -270,6 +287,10 @@ export function createStage(container, { quality = 'auto', ao, antialias = true 
     padTop = Math.min(parseFloat(getComputedStyle(container).getPropertyValue('--stage-pad-top')) || 0, H * 0.4);
     renderer.setSize(W, H, false);
     persp.aspect = W / H; persp.updateProjectionMatrix();
+    /* OrbitControls поворачивает на 2π · rotateSpeed · смещение / высоту холста: подбираем скорость так, чтобы палец, прошедший
+       всю ширину окна, поворачивал модель на ROT_PER_W градусов — одинаково на узком телефоне и широком компьютере
+       (раньше 0,7 для всех: на телефоне ширина окна = 320°, на компьютере ≈ 290°, модель «улетала» из-под пальца) */
+    controls.rotateSpeed = Math.min(1, Math.max(0.25, (ROT_PER_W / 360) * (H / W)));
     fitOrtho();
     if (composer) { composer.setSize(W, H); composer.setPixelRatio(dprFull); }
     if (moveComposer) moveComposer.setSize(W, H);
@@ -356,10 +377,139 @@ export function createStage(container, { quality = 'auto', ao, antialias = true 
   function tick(now) {
     raf = 0;
     let more = false;
-    if (anim) { more = stepAnim(now) || more; }
+    if (anim) { spin = null; more = stepAnim(now) || more; }
+    else if (spin) more = stepSpin(now) || more;
     if (controls.enabled && !anim) { if (controls.update()) more = true; }
+    if (spin) { spin.pos.copy(persp.position); spin.tgt.copy(controls.target); }
     renderFrame(more);
     if (more) requestRender();
+  }
+
+  /* ---------- докатывание после отпускания (1 декабря) ---------- */
+  /* скорость — по движению указателя за последние 100 мс (время событий, а не кадров: на слабом телефоне кадры редкие, а скорость
+     пальца та же). Докатывание гасит: новое касание, колесо, щипок, кнопки видов, «Сбросить вид», любая анимация камеры и любой
+     внешний сдвиг камеры (комната, «Фото комнаты»). При «меньше движения» — не докатывается */
+  let spin = null;
+  const ptr = { list: [], up: 0, cancel: false };
+  const evT = (e) => { const n = performance.now(), t = e && e.timeStamp; return t > n - 5000 && t <= n + 50 ? t : n; };
+  const stopSpin = () => { spin = null; };
+  const rotating = () => controls.enabled && controls.enableRotate && (controls.state === 0 || controls.state === 3);   // ROTATE, TOUCH_ROTATE
+  const doc = canvas.ownerDocument;
+  const onPtrMove = (e) => { if (!rotating()) return; ptr.list.push({ x: e.clientX, y: e.clientY, t: evT(e) }); if (ptr.list.length > 16) ptr.list.shift(); };
+  const onPtrUp = (e) => { ptr.up = evT(e); };
+  const onPtrCancel = () => { ptr.cancel = true; };
+  canvas.addEventListener('pointerdown', stopSpin, true);
+  canvas.addEventListener('wheel', stopSpin, { passive: true, capture: true });
+  doc.addEventListener('pointermove', onPtrMove, { passive: true });
+  doc.addEventListener('pointerup', onPtrUp, true);
+  doc.addEventListener('pointercancel', onPtrCancel, true);
+  function startSpin() {
+    const s = ptr.list, up = ptr.up, cancelled = ptr.cancel;
+    ptr.list = []; ptr.up = 0; ptr.cancel = false;
+    if (!up || cancelled || reduced() || anim || camera !== persp || !controls.enabled || !controls.enableRotate || s.length < 2) return;
+    const last = s[s.length - 1];
+    if (up - last.t > SPIN_STALE) return;                       // палец остановился, потом отпустил — модель стоит
+    let first = s[s.length - 2];
+    for (let i = s.length - 2; i >= 0 && last.t - s[i].t <= SPIN_WIN; i--) first = s[i];
+    const dt = (last.t - first.t) / 1000;
+    if (dt < 0.008 || dt > 0.25) return;
+    const k = (2 * Math.PI * controls.rotateSpeed) / Math.max(1, canvas.clientHeight);   // как OrbitControls: пиксели → радианы
+    let wl = ((last.x - first.x) / dt) * k, wu = ((last.y - first.y) / dt) * k;
+    const w = Math.hypot(wl, wu);
+    if (w < SPIN_MIN * 2) return;
+    if (w > SPIN_MAX) { wl *= SPIN_MAX / w; wu *= SPIN_MAX / w; }
+    spin = { wl, wu, t: performance.now(), pos: persp.position.clone(), tgt: controls.target.clone() };
+    requestRender();
+  }
+  function stepSpin(now) {
+    const s = spin;
+    if (!controls.enabled || !controls.enableRotate || camera !== persp || interactingPtr()
+      || s.pos.distanceToSquared(persp.position) > 1e-10 || s.tgt.distanceToSquared(controls.target) > 1e-10) { spin = null; return false; }
+    /* точное затухание за dt: путь ω·τ·(1 − e^(−dt/τ)) — одинаковый при 120, 60 и 20 кадрах в секунду */
+    const dt = Math.min(0.1, Math.max(0, (now - s.t) / 1000)); s.t = Math.max(s.t, now);
+    const f = Math.exp(-dt / SPIN_TAU), d = SPIN_TAU * (1 - f);
+    if (d > 0) { controls.rotateLeft(s.wl * d); controls.rotateUp(s.wu * d); }
+    s.wl *= f; s.wu *= f;
+    if (Math.hypot(s.wl, s.wu) < SPIN_MIN) { spin = null; return false; }
+    return true;
+  }
+  const interactingPtr = () => controls.state !== -1;   // палец или мышь снова на холсте
+  /* углы камеры — для слоя снега (js/cfg/snow3d.js): азимут вокруг точки взгляда (−π…π; переход через ±π учитывает тот, кто
+     считает разницу), высота над горизонтом, угол обзора и высота холста в пикселях (для параллакса) */
+  function orbit() {
+    const c = camera.position, t = controls.target;
+    const dx = c.x - t.x, dy = c.y - t.y, dz = c.z - t.z;
+    return { az: Math.atan2(dx, dz), el: Math.atan2(dy, Math.hypot(dx, dz)), fov: camera.isPerspectiveCamera ? camera.fov : 0, view, h: H, w: W, moving: interacting || !!anim || !!spin };
+  }
+  /* силуэт изделия на экране — для снега (1 декабря, проверка: «дальние снежинки лежат на подушках»): снежинки за изделием
+     не рисуются поверх мебели. Изделие в плане делится на клетки ~1/8 длины; у каждой клетки — рамка вершин, попавших в неё
+     (у углового дивана тело — одна сетка, рамка целиком закрыла бы пустой угол; по клеткам — только там, где мебель есть,
+     и спинка выше сиденья). 8 углов рамки проецируются камерой последнего кадра, берётся выпуклая оболочка; ответ —
+     многоугольники в пикселях холста: рамка x0…x1, y0…y1 и рёбра e = [nx, ny, c, …] (nx·x + ny·y − c > 0 — снаружи ребра).
+     Клетки считаются один раз на модель, проекция — не чаще раза за кадр WebGL: в покое снег берёт готовый список */
+  let frameNo = 0, outFrame = -1, outObj = null, outM = null, outPts = [], outList = [];
+  const _op = new THREE.Vector3();
+  function outlineBoxes() {
+    if (object === outObj && object && outM && outM.equals(object.matrixWorld)) return outPts;
+    outObj = object; outPts = []; outM = null;
+    if (!object) return outPts;
+    object.updateMatrixWorld(true); outM = object.matrixWorld.clone();
+    const cs = Math.max(0.12, Math.max(size.x, size.z) / 8);
+    const nx = Math.min(16, Math.max(1, Math.ceil(size.x / cs))), nz = Math.min(16, Math.max(1, Math.ceil(size.z / cs)));
+    const lo = new Float32Array(nx * nz * 3).fill(Infinity), hi = new Float32Array(nx * nz * 3).fill(-Infinity);
+    object.traverse((o) => {
+      if (!o.isMesh || !o.visible || !o.geometry || (o.userData && o.userData.detail === 'seam')) return;
+      const pos = o.geometry.attributes && o.geometry.attributes.position; if (!pos) return;
+      const m = o.matrixWorld.elements, step = Math.max(1, Math.ceil(pos.count / 60000));   // очень плотная сетка — каждая n-я вершина
+      for (let i = 0; i < pos.count; i += step) {
+        const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+        const wx = m[0] * x + m[4] * y + m[8] * z + m[12], wy = m[1] * x + m[5] * y + m[9] * z + m[13], wz = m[2] * x + m[6] * y + m[10] * z + m[14];
+        const ci = Math.min(nx - 1, Math.max(0, Math.floor((wx - box.min.x) / cs))), cj = Math.min(nz - 1, Math.max(0, Math.floor((wz - box.min.z) / cs)));
+        const k = (cj * nx + ci) * 3;
+        if (wx < lo[k]) lo[k] = wx; if (wy < lo[k + 1]) lo[k + 1] = wy; if (wz < lo[k + 2]) lo[k + 2] = wz;
+        if (wx > hi[k]) hi[k] = wx; if (wy > hi[k + 1]) hi[k + 1] = wy; if (wz > hi[k + 2]) hi[k + 2] = wz;
+      }
+    });
+    for (let k = 0; k < lo.length; k += 3) {
+      if (!(hi[k] >= lo[k])) continue;   // пустая клетка
+      const a = new Float32Array(24);
+      for (let i = 0; i < 8; i++) { a[i * 3] = i & 1 ? hi[k] : lo[k]; a[i * 3 + 1] = i & 2 ? hi[k + 1] : lo[k + 1]; a[i * 3 + 2] = i & 4 ? hi[k + 2] : lo[k + 2]; }
+      outPts.push(a);
+    }
+    return outPts;
+  }
+  const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  function outline() {
+    if (outFrame === frameNo) return outList;
+    outFrame = frameNo; outList = [];
+    for (const a of outlineBoxes()) {
+      const p = []; let ok = true;
+      for (let i = 0; i < 8 && ok; i++) {
+        _op.set(a[i * 3], a[i * 3 + 1], a[i * 3 + 2]).project(camera);
+        if (!(_op.z > -1 && _op.z < 1)) ok = false;   // угол за камерой или за дальней плоскостью — клетку пропускаем
+        else p.push([(_op.x + 1) * W / 2, (1 - _op.y) * H / 2]);
+      }
+      if (!ok) continue;
+      /* выпуклая оболочка (монотонная цепь) */
+      p.sort((u, v) => u[0] - v[0] || u[1] - v[1]);
+      const lo = [], up = [];
+      for (const q of p) { while (lo.length > 1 && cross(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+      for (let i = p.length - 1; i >= 0; i--) { const q = p[i]; while (up.length > 1 && cross(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+      lo.pop(); up.pop();
+      const h = lo.concat(up);
+      if (h.length < 3) continue;
+      let cx = 0, cy = 0, x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const q of h) { cx += q[0] / h.length; cy += q[1] / h.length; x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); }
+      const e = new Float32Array(h.length * 3);
+      for (let i = 0; i < h.length; i++) {
+        const A = h[i], B = h[(i + 1) % h.length], L = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1;
+        let nx = (B[1] - A[1]) / L, ny = -(B[0] - A[0]) / L, c = nx * A[0] + ny * A[1];
+        if (nx * cx + ny * cy - c > 0) { nx = -nx; ny = -ny; c = -c; }   // нормаль — наружу (центр оболочки внутри)
+        e[i * 3] = nx; e[i * 3 + 1] = ny; e[i * 3 + 2] = c;
+      }
+      outList.push({ x0, y0, x1, y1, e });
+    }
+    return outList;
   }
   /* швы — по уровню детализации: видны, только когда их толщина на экране ≥ 1,2 px */
   function seamPx(cam, hpx, target) {
@@ -382,8 +532,7 @@ export function createStage(container, { quality = 'auto', ao, antialias = true 
     else if (!aoReady && !aoT) aoT = setTimeout(() => { aoT = 0; if (!interacting && !anim) { aoReady = true; requestRender(); } }, AO_LATE_MS);
     const useAO = aoMode === 'always' || (aoMode === 'idle' && still) || (aoMode === 'late' && still && aoReady);
     if (still && shadowDirty) { renderer.shadowMap.needsUpdate = true; shadowDirty = false; }
-    const pr = still || useAO ? dprFull : dprMove;
-    if (renderer.getPixelRatio() !== pr) renderer.setPixelRatio(pr);
+    if (renderer.getPixelRatio() !== dprFull) renderer.setPixelRatio(dprFull);   // холст — всегда в полной чёткости (буфер не пересоздаётся)
     if (useAO && ensureComposer()) {
       if (renderPass.camera !== camera) setPassCamera(camera);
       if (studioOn) scene.background = bgComposite;
@@ -398,11 +547,12 @@ export function createStage(container, { quality = 'auto', ao, antialias = true 
     if (still && lowMove && !moveWarm) warmMove();
     if (!still) { clearTimeout(idleT); idleT = setTimeout(() => { interacting = false; requestRender(); }, 160); }
     if (dimList) drawDims();
+    frameNo++;   // силуэт для снега (outline) — по этому кадру
     emit('render');
   }
   controls.addEventListener('change', () => requestRender());
-  controls.addEventListener('start', () => { interacting = true; if (anim && anim.cancelable) anim = null; emit('interact'); });
-  controls.addEventListener('end', () => { requestRender(); });
+  controls.addEventListener('start', () => { interacting = true; spin = null; ptr.list = []; ptr.up = 0; ptr.cancel = false; if (anim && anim.cancelable) anim = null; emit('interact'); });
+  controls.addEventListener('end', () => { startSpin(); requestRender(); });
 
   /* ---------- объект ---------- */
   /* 15 ноября (владелец: «лаг до нуля»): у новой модели или ткани шейдеры собираются заранее и параллельно (compileAsync,
@@ -467,6 +617,7 @@ export function createStage(container, { quality = 'auto', ao, antialias = true 
 
   /* ---------- виды ---------- */
   function frame({ animate = true, reset = false } = {}) {
+    spin = null;
     if (view === '3d') {
       const dir = camera === persp && !reset ? persp.position.clone().sub(controls.target).normalize() : dir3q();
       if (!isFinite(dir.x) || dir.lengthSq() < 0.5) dir.copy(dir3q());
@@ -490,6 +641,7 @@ export function createStage(container, { quality = 'auto', ao, antialias = true 
   }
 
   function setView(v, { animate = true } = {}) {
+    spin = null;
     if (!['3d', 'front', 'side', 'top'].includes(v) || v === view) { if (v === view) frame({ animate }); return; }
     const from = view; view = v;
     const instant = !animate || reduced();
@@ -568,6 +720,7 @@ export function createStage(container, { quality = 'auto', ao, antialias = true 
     return true;
   }
   function startAnim(p0, t0, f0, p1, t1, f1, dur, done) {
+    spin = null;
     anim = { kind: 'move', start: performance.now(), dur, p0, t0, f0, p1, t1, f1, done, cancelable: true };
     requestRender();
   }
@@ -775,11 +928,12 @@ export function createStage(container, { quality = 'auto', ao, antialias = true 
     setObject, setView, frame, setDir3, setLight, setFabricTone, setDims, setStudio, snapshot, resize,
     /* снаружи (комната двигает мебель): сцена могла измениться — тени пересчитать; markShadows=false — только перерисовать */
     requestRender: (markShadows = true) => { if (markShadows) shadowDirty = true; requestRender(); },
-    cancelAnim() { anim = null; },
+    cancelAnim() { anim = null; spin = null; },
     /* перестройка во время перетаскивания ползунка: кадр «в движении» — без пересчёта теней и с меньшим разрешением; через 220 мс тишины — полный кадр */
     hold() { interacting = true; clearTimeout(idleT); idleT = setTimeout(() => { interacting = false; requestRender(); }, 220); },
     /* крупный план точки (например, подушки сиденья — видна фактура ткани) с того же направления */
     closeUp(target, dist = 0.9, { animate = true } = {}) {
+      spin = null;
       if (view !== '3d') setView('3d', { animate: false });
       const t = new THREE.Vector3(...target);
       let dir = persp.position.clone().sub(controls.target).normalize();
@@ -791,6 +945,8 @@ export function createStage(container, { quality = 'auto', ao, antialias = true 
       requestRender();
     },
     get animating() { return !!anim; },
+    /* углы камеры и силуэт изделия для слоя снега (snow3d.js); докатывание после отпускания идёт — spinning */
+    orbit, outline, get spinning() { return !!spin; },
     /* после комнаты: запомнить текущий габарит как «последний», чтобы модель не перекадрировалась сама */
     resetFraming() { lastRadius = 0; },
     photoreal() { return null; },
@@ -798,7 +954,9 @@ export function createStage(container, { quality = 'auto', ao, antialias = true 
     off(e, fn) { listeners[e] = (listeners[e] || []).filter((f) => f !== fn); return stage; },
     renderNow() { renderFrame(false); },
     dispose() {
-      disposed = true; cancelAnimationFrame(raf); clearTimeout(idleT); clearTimeout(aoT); offMat();
+      disposed = true; spin = null; cancelAnimationFrame(raf); clearTimeout(idleT); clearTimeout(aoT); offMat();
+      canvas.removeEventListener('pointerdown', stopSpin, true); canvas.removeEventListener('wheel', stopSpin, { capture: true });
+      doc.removeEventListener('pointermove', onPtrMove); doc.removeEventListener('pointerup', onPtrUp, true); doc.removeEventListener('pointercancel', onPtrCancel, true);
       if (ro) ro.disconnect(); else window.removeEventListener('resize', resize);
       controls.dispose(); contact.dispose(); envRT.dispose();
       if (composer) composer.dispose();

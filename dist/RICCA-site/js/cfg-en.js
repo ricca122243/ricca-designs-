@@ -28,6 +28,7 @@
     'Удобнее с телефона: откройте этот вариант по коду,': 'Easier on a phone: open this piece with a code,', 'показать код': 'show the code',
     'Вид': 'View', 'Спереди': 'Front', 'Сбоку': 'Side', 'Сверху': 'Top', 'Размеры': 'Dimensions', 'Сохранить фото': 'Save photo',
     'Фотореалистичный кадр': 'Photorealistic shot', 'Сбросить вид': 'Reset view', 'Отменить': 'Cancel', 'Сохранить': 'Save',
+    'Убрать снег': 'Hide snow', 'Вернуть снег': 'Show snow',   // кнопка «Снег» в окне 3D (js/cfg/snow3d.js, 1 декабря)
     'Тип мебели': 'Furniture type', 'Тип': 'Type', 'Смотреть модели в каталоге': 'See models in the catalogue', 'Форма': 'Shape', 'Размер': 'Size',
     'Нужен другой размер?': 'Need a different size?', 'Напишите — сошьём': 'Message us — we’ll make it',
     'Ткань': 'Fabric', 'Тип ткани': 'Fabric type', 'Коллекция': 'Collection', 'Цвет': 'Colour',

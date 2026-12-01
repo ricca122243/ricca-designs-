@@ -271,8 +271,30 @@ p { margin: 0; }
 }
 
 /* ---------- Новый год по всему сайту (1 декабря, владелец: «снег повсюду, гирлянды, шарики для ёлок»; js/winter.js) ----------
-   Гирлянда — под шапкой, шары — по краям первого экрана главной, снег — слой поверх страницы; ничего не ловит нажатия */
-.ny-garland { position: absolute; left: 0; top: 100%; width: 100%; height: 34px; pointer-events: none; }
+   Гирлянда — под шапкой, шары — по краям первого экрана главной, снег — слой поверх страницы; ничего не ловит нажатия.
+   1 декабря (вечер): холст гирлянды выше (64 px) — ореолы лампочек и качание провода не обрезаются */
+.ny-garland { position: absolute; left: 0; top: 100%; width: 100%; height: 64px; pointer-events: none; }
 .ny-balls { position: absolute; left: 0; top: 0; width: 100%; z-index: 2; pointer-events: none; }
-.ny-snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
-@media print { .ny-garland, .ny-balls, .ny-snow { display: none; } }
+.ny-snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; transition: opacity 500ms var(--ease); }
+html[data-snow="off"] .ny-snow { opacity: 0; }   /* посетитель убрал снег — слой плавно гаснет, скрипт перестаёт его считать */
+/* кнопка «Убрать снег» (1 декабря, владелец: «кнопку типо убрать снег»; ставит js/winter.js, без JS её нет) —
+   слева внизу, зеркально кнопке WhatsApp; второстепенная: белая с лёгкой прозрачностью, тонкая рамка, снежинка линией.
+   Слой 54 — тот же, что у WhatsApp. Прячется под открытым окном и меню и там, где под ней ссылка, кнопка или поле */
+.ny-toggle { position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 54; display: grid; place-items: center;
+  width: var(--fab, 52px); height: var(--fab, 52px); padding: 0; border: 1px solid var(--ink, #0A0A0A); border-radius: var(--r-ctl, 6px); background: rgba(255, 255, 255, .92); color: var(--ink, #0A0A0A);
+  cursor: pointer; -webkit-tap-highlight-color: transparent; opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity 250ms var(--ease), transform 250ms var(--ease), visibility 0s 250ms, background-color 200ms; }
+.ny-toggle.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity 250ms var(--ease), transform 250ms var(--ease), visibility 0s, background-color 200ms; }
+html.is-locked .ny-toggle { opacity: 0; visibility: hidden; transition: opacity 150ms var(--ease), visibility 0s 150ms; }
+.ny-toggle svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; pointer-events: none; }
+.ny-toggle__f { transition: opacity 250ms var(--ease); }
+.ny-toggle__x { opacity: 0; transform: scale(.4); transform-box: fill-box; transform-origin: center; transition: opacity 200ms var(--ease), transform 300ms var(--ease); }
+.ny-toggle__gap { stroke: #FFFFFF; stroke-width: 4; }   /* просвет вокруг черты — снежинка читается «зачёркнутой» */
+.ny-toggle[aria-pressed="true"] .ny-toggle__f { opacity: .5; }
+.ny-toggle[aria-pressed="true"] .ny-toggle__x { opacity: 1; transform: none; }
+.ny-toggle:active { background: var(--paper-2, #F4F5F7); }
+.ny-toggle:focus-visible { outline: 2px solid var(--ink, #0A0A0A); outline-offset: 3px; }
+@media (hover: hover) { .ny-toggle:hover { background: var(--paper-2, #F4F5F7); } }
+@media (prefers-reduced-motion: no-preference) { .ny-toggle.is-on:active { transform: scale(.96); } }
+@media (prefers-reduced-motion: reduce) { .ny-toggle { display: none; } }
+@media print { .ny-garland, .ny-balls, .ny-snow, .ny-toggle { display: none; } }

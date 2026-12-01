@@ -8,7 +8,11 @@
       Холст 2D (не WebGL). Если на первом экране фото (?hero=1|2), снег — мягкие белые точки над фото, под текстом.
    Бесконечное движение — то же исключение, что смена кадров первого экрана (DESIGN.md, 3.2, п. 10): снег стоит, когда блок
    прокручен, вкладка в фоне или нажата пауза кадров; при «меньше движения» снега нет. Стартует после того, как рисунки
-   категорий нарисовались, — один заметный эффект за раз. Без JS ничего не меняется. */
+   категорий нарисовались, — один заметный эффект за раз. Без JS ничего не меняется.
+   1 декабря (вечер), владелец: «кнопку типо убрать снег», «чтобы при касании двигались прям плавно». Кнопку ставит js/winter.js:
+   localStorage 'ricca:snow' = 'off' и событие 'ricca:snow' { on }. Снег убран — новые снежинки не появляются, летящие плавно
+   гаснут (0,5 с), сугроб и ратрак остаются; вернули — снег плавно проявляется по всему блоку. Палец или мышь рядом —
+   снежинки мягко расступаются (где палец, берём у js/winter.js — window.RICCA_NY_PTR). */
 (() => {
   'use strict';
   const root = document.documentElement, ny = root.dataset.ny;
@@ -72,7 +76,7 @@
   const S = () => (W < 600 ? 0.72 : W < 1000 ? 0.86 : 1);   // масштаб ратрака: 72 px на телефоне, 100 px на компьютере
   function gUpdate(dt) {
     if (!dt) return;
-    if (Math.random() < dt * 1.6) gAdd(rnd(0, W), 0.5, rnd(6, 16));   // мелкий снег, которого не видно глазом, — сугроб растёт сам
+    if (snowOn && Math.random() < dt * 1.6) gAdd(rnd(0, W), 0.5, rnd(6, 16));   // мелкий снег, которого не видно глазом, — сугроб растёт сам (пока снег идёт)
     for (let c = 0; c < G.groom.length; c++) if (G.groom[c] > 0) G.groom[c] = Math.max(0, G.groom[c] - dt * 0.012);
     const s = S(), half = 50 * s;
     if (!G.car) {
@@ -166,14 +170,23 @@
 
   let W = 0, H = 0, dpr = 1, flakes = [];
   const rnd = (a, b) => a + Math.random() * (b - a);
+  /* снег вкл/выкл: ключа нет — идёт; fade — общая прозрачность снежинок (сугроб и ратрак от неё не зависят) */
+  let snowOn = true;
+  try { snowOn = localStorage.getItem('ricca:snow') !== 'off'; } catch (e) { /* приватный режим — снег идёт */ }
+  let fade = snowOn ? 1 : 0;
+  window.addEventListener('ricca:snow', (e) => {
+    const on = !(e.detail && e.detail.on === false);
+    if (on && !snowOn && fade <= 0) flakes.forEach((f) => Object.assign(f, make()));   // вернули — по всему блоку, проявляются за 0,5 с
+    snowOn = on;
+  });
   const make = (y) => {
     if (photo) {
       const r = 0.7 + Math.pow(Math.random(), 2.2) * 2.1;   // больше мелких, редкие крупные: 0,7–2,8 px; крупные быстрее и ярче
-      return { x: rnd(0, W), y: y == null ? rnd(-H, H) : y, r, vy: 14 + r * 13 + rnd(-3, 3), vx: rnd(-3, 5), amp: rnd(4, 16), fr: rnd(0.15, 0.45), ph: rnd(0, Math.PI * 2), a: Math.min(0.92, 0.3 + r * 0.22), rot: 0, vr: 0 };
+      return { x: rnd(0, W), y: y == null ? rnd(-H, H) : y, r, vy: 14 + r * 13 + rnd(-3, 3), vx: rnd(-3, 5), amp: rnd(4, 16), fr: rnd(0.15, 0.45), ph: rnd(0, Math.PI * 2), a: Math.min(0.92, 0.3 + r * 0.22), rot: 0, vr: 0, ex: 0, ey: 0 };
     }
     const r = rnd(5, 11);   // радиус снежинки 5–11 px
     return { x: rnd(0, W), y: y == null ? rnd(-H * 0.2, H) : y, r, vy: 7 + r * 1.2 + rnd(-2, 2), vx: rnd(-2, 3), amp: rnd(5, 14), fr: rnd(0.08, 0.2), ph: rnd(0, Math.PI * 2),
-      a: rnd(0.12, 0.3), rot: rnd(0, Math.PI), vr: rnd(-0.25, 0.25) };
+      a: rnd(0.12, 0.3), rot: rnd(0, Math.PI), vr: rnd(-0.25, 0.25), ex: 0, ey: 0 };
   };
   /* снежинка линией: шесть лучей, на каждом — «галочка» ближе к концу */
   function flake(f, x) {
@@ -201,14 +214,27 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     if (!photo) { ctx.strokeStyle = ink; ctx.lineWidth = 1.1; ctx.lineCap = 'round'; }
+    fade = Math.max(0, Math.min(1, fade + (snowOn ? dt : -dt) / 0.5));
+    /* палец рядом — отталкивание даёт снежинке скорость, а она сама затухает: без рывков */
+    let px = 0, py = 0, ps = 0;
+    const ptr = dt && fade > 0 && window.RICCA_NY_PTR && window.RICCA_NY_PTR.get();
+    if (ptr) { const rc = cv.getBoundingClientRect(); px = ptr.x - rc.left; py = ptr.y - rc.top; ps = ptr.s; }
+    const RR = W < 600 ? 70 : 90, damp = Math.exp(-3 * dt);
     for (const f of flakes) {
+      if (fade <= 0) break;   // снег убран и погас — снежинки не считаем, сугроб и ратрак ниже идут как раньше
       f.ph += f.fr * Math.PI * 2 * dt; f.rot += f.vr * dt;
-      f.y += f.vy * dt; f.x += f.vx * dt;
+      if (ps) {
+        const dx = f.x + Math.sin(f.ph) * f.amp - px, dy = f.y - py, d2 = dx * dx + dy * dy;
+        if (d2 < RR * RR && d2 > 0.01) { const d = Math.sqrt(d2), k = 1 - d / RR, a = 1400 * k * k * ps * dt; f.ex += (dx / d) * a; f.ey += (dy / d) * a; }
+      }
+      f.ex *= damp; f.ey *= damp;
+      f.y += (f.vy + f.ey) * dt; f.x += (f.vx + f.ex) * dt;
+      if (f.y < -H) f.y = -H;   // отталкивание вверх не уносит снежинку далеко за край
       if (G) { if (f.y > H - gH(f.x + Math.sin(f.ph) * f.amp) - 1) { gAdd(f.x + Math.sin(f.ph) * f.amp, f.r * 0.1, f.r * 1.5); Object.assign(f, make(-f.r * 3 - rnd(0, 40))); } }
       else if (f.y - f.r * 3 > H) Object.assign(f, make(-f.r * 3 - rnd(0, 40)));
       if (f.x < -30) f.x += W + 60; else if (f.x > W + 30) f.x -= W + 60;
       const x = f.x + Math.sin(f.ph) * f.amp;
-      ctx.globalAlpha = f.a;
+      ctx.globalAlpha = f.a * fade;
       if (photo) { const d = f.r * 3.2; ctx.drawImage(dot, x - d / 2, f.y - d / 2, d, d); } else flake(f, x);
     }
     ctx.globalAlpha = 1;

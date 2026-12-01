@@ -1057,6 +1057,7 @@ function toggleDims() {
   updateDims();
   if (mqPhone.matches && state.mode === 'model' && stage.frame) stage.frame({ animate: false });   // окно и рамка холста изменились — кадр заново
 }
+let snowApi = null;   // снег в окне 3D (js/cfg/snow3d.js)
 async function initStage() {
   const host = $('#stage');
   try {
@@ -1076,6 +1077,9 @@ async function initStage() {
   stage.on('view', (v) => { if (typeof v === 'string' && v !== state.view) { state.view = v; syncVp(); } updateDims(); });
   const real = $('#t-real');
   real.hidden = !(typeof stage.photoreal === 'function' && (stage.supportsPhotoreal === true || stage.photorealSupported === true));
+  /* 1 декабря (владелец: «И в 3 д снег добавь… и кнопку типо убрать снег»): снег поверх 3D и кнопка «Снег» — только в новогодний
+     сезон и без «меньше движения»; модуль маленький и грузится после сцены, первый кадр модели его не ждёт */
+  import('./snow3d.js').then((m) => { snowApi = m.mountSnow({ stage, vp: $('#vp'), main: $('#main'), button: $('#t-snow') }); }).catch((e) => console.warn('snow', e));
   rebuild(quality());
   if (stage.frame && state.mode === 'model') stage.frame({ animate: false });
   renderFabChip();
@@ -1857,6 +1861,6 @@ function init() {
   writeHash(); save();
   document.documentElement.classList.add('cfg-ready');
   /* для автоматических проверок (только с ?cfgtest в адресе) */
-  if (/[?&]cfgtest\b/.test(location.search)) window.__cfg = { state, get F() { return F; }, get M() { return M; }, P, get stage() { return stage; }, get piece() { return piece; }, get room() { return roomApi; }, get photo() { return photoApi; }, get ar() { return arSession; }, setOption, setSize, setType, setFabric, setView, rebuild };
+  if (/[?&]cfgtest\b/.test(location.search)) window.__cfg = { state, get F() { return F; }, get M() { return M; }, P, get stage() { return stage; }, get piece() { return piece; }, get room() { return roomApi; }, get photo() { return photoApi; }, get ar() { return arSession; }, get snow() { return snowApi; }, setOption, setSize, setType, setFabric, setView, rebuild };
 }
 init();
