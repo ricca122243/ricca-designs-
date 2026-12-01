@@ -2,9 +2,9 @@
    Работает с 1 декабря по 14 января по времени Алматы (как js/season.js); заранее — ?ny=1, выключить показ — ?ny=0.
    1) Гирлянда — под шапкой каждой страницы: тонкий витой тёмно-зелёный провод провисает дугами, на нём стеклянные
       лампочки «C9» — бордо и изумруд через одну (?nylamps=red — только красные); медленно «дышат» по очереди (см. раздел 1).
-   2) Ёлочные шары — на первом экране главной, по краям (на телефоне — по одному с каждой стороны, на компьютере — по два):
-      висят на нитках и чуть качаются; стекло — светлый перелив с бликом, рисунок тонкой линией (полоски, точки,
-      снежинка); колпачок и петелька — тем же чернилом, что рисунки категорий.
+   2) Ёлочные шары — на первом экране главной, по краям (на телефоне — два, на компьютере — до шести, сколько поместится
+      рядом с заголовком, не задевая его): висят на нитках и чуть качаются. Цветное стекло в гамме гирлянды — бордо,
+      изумруд, серебро; тонкий узор (пояс с точками, снежинка, горошек, полосы), колпачок — серебристая сталь (см. раздел 2).
    3) Снег повсюду — редкие снежинки тонкой линией поверх страницы (не мешают читать: прозрачность 0,1–0,2, 10–28 штук
       на экран, не ловят нажатия). На первом экране главной у снега свой холст (js/snow.js) — там этот слой не рисует.
    1 декабря (вечер), владелец: «Чтобы при касании двигались прям плавно», «Гирлянды чтобы засвечивались», «кнопку типо убрать снег».
@@ -50,7 +50,14 @@
   if (!ny) return;
 
   const STILL = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const EN = root.lang === 'en' || /^\/en(\/|\.html|$)/.test(location.pathname);
+  /* Санта (js/santa.js) — подключаем отсюда, чтобы не править 130 страниц; тот же ?v=, что у этого файла */
+  if (!STILL && document.currentScript && document.currentScript.src) {
+    try {
+      const me = new URL(document.currentScript.src), u = new URL('santa.js', me); u.search = me.search;
+      const s = document.createElement('script'); s.src = u.href; s.defer = true; document.head.appendChild(s);
+    } catch (e) { /* без Санты */ }
+  }
+  const EN =root.lang === 'en' || /^\/en(\/|\.html|$)/.test(location.pathname);
   const DEBUG = /[?&]nydebug=1\b/.test(location.search);
   const INK = '#0A0A0A';
   const TAU = Math.PI * 2;
@@ -353,7 +360,9 @@
      Каждый шар — четыре заготовки в маленьких холстах (стекло со свечением, узор, свет, колпачок): в кадре только drawImage
      и поворот, ни одного градиента. Узор и колпачок поворачиваются вместе с шаром, свет и блик — всегда сверху слева.
      Места шаров не заданы числами намертво: при каждой смене размера ищем, где им свободно — по строкам заголовка
-     и поздравления (а не по рамке блока) и выше рисунков категорий; шар, которому места нет, не рисуем. */
+     и поздравления (а не по рамке блока) и выше рисунков категорий; шар, которому места нет, не рисуем.
+     Место выбираем так, чтобы и от касания шар мог качнуться в обе стороны, не задев строки и не уйдя за край экрана;
+     предел размаха каждого шара считаем по тем же строкам (reach). Шары — парами слева и справа. */
   const intro = document.querySelector('#catalog .intro');
   const BC_ = 0.9;                                      // затухание шара: размах убывает как e^(−0,45 t) — до тихого покачивания за 4–5 с
   const KPHI = (TAU / 0.55) ** 2, CPHI = 5, GPHI = 1.2;   // поворот шара на петельке
@@ -403,11 +412,10 @@
         for (const [la, lo] of [[0.66, -0.5], [0.62, 0.62], [-0.52, -0.78], [-0.58, 0.66], [0.06, -1.12], [0.02, 1.1]]) dot(g, R, la, lo, R * 0.045);
       },
       /* две полосы и ряд точек по экватору */
-      bands: (g, R, ink, lw) => {
+      bands: (g, R, ink) => {
         g.fillStyle = ink; g.globalAlpha = 0.9;
         band(g, R, 0.34, 0.05); band(g, R, -0.3, 0.05);
         for (let lo = -Math.PI; lo < Math.PI; lo += 0.42) dot(g, R, 0.02, lo, R * 0.042);
-        void lw;
       },
       /* горошек по всей сфере, ряды со сдвигом */
       dots: (g, R, ink) => {
@@ -507,37 +515,100 @@
       return out;
     };
     const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+    /* касание качает шар сильнее тихого покачивания. Шар должен отойти вбок в обе стороны хотя бы на 16 px (телефон) или 20 px
+       (компьютер) и не меньше чем на 0,16 рад — длинной нитке нужно больше, — не задев строки и не уйдя за край экрана */
+    const swing = (len, phone, f) => f * Math.max(phone ? 16 : 20, len * 0.16);
+    /* reach: насколько (рад) шар можно качнуть в сторону s (+1 — вправо, −1 — влево). Шар — рамкой с запасом ms,
+       колпачок с петелькой — узкой рамкой, нитка — отрезком (запас 3 px), поворот шара на петельке — небольшой запас наружу;
+       край экрана — 2 px */
+    const reach = (x0, len, R, hang, s, text, W, ms) => {
+      const Lt = Math.max(2, len - hang), cw = Math.max(3, R * 0.22) + 4; let ok = 0;
+      for (let i = 1; i <= 120; i++) {
+        const t = i * 0.005, th = s * t, a = th + s * 0.08, lx = x0 + Math.sin(th) * Lt, ly = Math.cos(th) * Lt;
+        const cx = lx + Math.sin(a) * hang, cy = ly + Math.cos(a) * hang;
+        if (cx - R < 2 || cx + R > W - 2) break;
+        const bb = [cx - R - ms, cy - R - ms, cx + R + ms, cy + R + ms], cb = [Math.min(cx, lx) - cw, ly - 3, Math.max(cx, lx) + cw, cy - R];
+        let bad = false;
+        for (const q of text) {
+          if (hit(bb, q) || hit(cb, q)) { bad = true; break; }
+          const ya = Math.max(0, q[1] - 3), yb = Math.min(ly, q[3] + 3);   // нитка на высоте строки
+          if (ya < yb) { const xa = x0 + ((lx - x0) * ya) / ly, xb = x0 + ((lx - x0) * yb) / ly; if (Math.max(xa, xb) > q[0] - 3 && Math.min(xa, xb) < q[2] + 3) { bad = true; break; } }
+        }
+        if (bad) break;
+        ok = t;
+      }
+      return ok;
+    };
     /* place: ищем для каждого шара (по очереди важности) точку подвеса и длину нитки ближе всего к задуманным,
-       чтобы шар с колпачком, его тихий размах и нитка не задевали текст, другие шары и их нитки */
+       чтобы шар с колпачком, его тихий размах и нитка не задевали текст, другие шары и их нитки,
+       а при касании шар мог отойти вбок (swing) и всё равно не задеть строки и край экрана */
     const place = (spec, W, floor, text, phone) => {
       /* запас до текста: вбок на телефоне 10 px, на компьютере 2,5 % ширины (18–36 px); по высоте — 6 px и 60 % от бокового.
-         Шары рядом с заголовком, но не жмутся к нему */
-      const mx = phone ? 10 : clamp(W * 0.025, 18, 36), my = phone ? 6 : mx * 0.6, mt = phone ? 6 : 10, edge = phone ? 5 : 12, gap = phone ? 6 : 14, out = [];
-      for (const s of spec) {
-        for (const shrink of [1, 0.88]) {
-          const R = s.R * shrink, hang = R + Math.max(4.5, R * 0.27) + Math.max(1.9, R * 0.1) * 1.8 - 1;
-          const xp = s.fx * W, span = (phone ? 0.25 : 0.09) * W;
-          let x0a = Math.max(R + edge, xp - span), x0b = Math.min(W - R - edge, xp + span);
-          if (s.side === 'L') x0b = Math.min(x0b, W / 2 - R - 20); else x0a = Math.max(x0a, W / 2 + R + 20);
-          let best = null, bc = Infinity;
-          for (let x0 = x0a; x0 <= x0b; x0 += 2) {
-            for (let len = hang + 2; len + R + 2 <= floor; len += 1) {
-              const A = clamp(5 / len + 0.02, 0.04, 0.08), sw = len * A + 1, st = (len - hang) * A + 1;
-              const ball = [x0 - R - sw, len - hang, x0 + R + sw, len + R];
-              const thr = [x0 - st, 0, x0 + st, len - hang];
-              const bm = [ball[0] - mx, ball[1] - my, ball[2] + mx, ball[3] + my], tm = [thr[0] - mt, thr[1], thr[2] + mt, thr[3]];
-              let ok = true;
-              for (const q of text) if (hit(bm, q) || hit(tm, q)) { ok = false; break; }
-              if (ok) for (const o of out) {
+         Шары рядом с заголовком, но не жмутся к нему. При качании от касания запас меньше: ms */
+      const mx = phone ? 10 : clamp(W * 0.025, 18, 36), my = phone ? 6 : mx * 0.6, mt = phone ? 6 : 10, edge = phone ? 8 : 12, gap = phone ? 6 : 14, ms = phone ? 3 : 6, out = [];
+      /* шары ставим парами — слева и справа: пара, у которой встала только одна сторона, не нужна (иначе композиция перекошена).
+         Исключение — первая пара (лучше один шар, чем ни одного); третий шар телефона — одиночный, и только при целой первой паре */
+      const groups = phone ? [[0, 1], [2]] : [[0, 1], [2, 3], [4, 5]];
+      for (const grp of groups) {
+        const snap = out.length;
+        if (snap === 1 || (snap === 0 && grp[0] > 0)) break;   // главная пара не встала целиком — остальных шаров не нужно
+        for (const gi of grp) {
+          const s = spec[gi]; if (!s) continue;
+          let placed = false;
+          /* не помещается — пробуем шар поменьше (два главных — до двух третей, остальные — до 0,88), и только потом пропускаем:
+             мелкие «крошки» на компьютере не нужны. Главной паре на каждом размере сначала полный размах от касания, затем 0,6 от него,
+             в крайнем случае 0,35 (узкий телефон 320, en.html: у краёв заголовка мало места); остальным — только полный */
+          const levels = snap < 2 ? [1, 0.88, 0.76, 0.66].flatMap((v) => [[v, 1], [v, 0.6]]).concat([1, 0.88, 0.76, 0.66].map((v) => [v, 0.35])) : [[1, 1], [0.88, 1]];
+          for (const [shrink, sf] of levels) {
+            const R = s.R * shrink, hang = R + Math.max(4.5, R * 0.27) + Math.max(1.9, R * 0.1) * 1.8 - 1, cw2 = Math.max(3, R * 0.22) + 1;
+            const xp = s.fx * W, span = (phone ? 0.25 : 0.09) * W;
+            let x0a = Math.max(R + edge, xp - span), x0b = Math.min(W - R - edge, xp + span);
+            if (s.side === 'L') x0b = Math.min(x0b, W / 2 - R - 20); else x0a = Math.max(x0a, W / 2 + R + 20);
+            if (x0a > x0b) continue;
+            const Lw = s.len * (phone ? 1 : clamp(W / 1440, 0.75, 1));
+            let best = null, bc = Infinity;
+            /* одна длина нитки: все проверки «рамка против рамки» дают запретные отрезки для точки подвеса x0 —
+               склеиваем их и берём свободную точку, ближайшую к задуманной */
+            const bad = [];
+            const tryLen = (len) => {
+              const cl = ((len - Lw) / 36) ** 2; if (cl >= bc) return;
+              /* шар — стекло с размахом; колпачок с петелькой — узкая полоса над ним, нитка — ещё уже */
+              const A = clamp(5 / len + 0.02, 0.04, 0.08), sw = len * A + 1, st = (len - hang) * A + 1, sc = (len - R) * A + cw2;
+              /* размах от касания: шар с колпачком отходит на D, нитка — пропорционально высоте (три куска клина) */
+              const D = swing(len, phone, sf), Lt = len - hang;
+              const lo = Math.max(x0a, R + D + 2), hi = Math.min(x0b, W - R - D - 2); if (lo > hi) return;
+              /* [полуширина, верх, низ] — рамки вокруг x0: покой (шар, нитка, колпачок с запасом) и качание от касания */
+              const rs = [R + sw + mx, len - R - 1 - my, len + R + my, st + mt, 0, len - hang, sc + mt, len - hang - my, len - R,
+                R + D + ms + 3, len - R - ms, len + R + ms, cw2 + 3 + (D * (len - R)) / len, Lt - 3, len - R];
+              for (let k = 1; k <= 3; k++) rs.push((D * Lt * k) / (3 * len) + 3, (Lt * (k - 1)) / 3, (Lt * k) / 3);
+              bad.length = 0;
+              for (const q of text) for (let i = 0; i < rs.length; i += 3) if (rs[i + 1] < q[3] && rs[i + 2] > q[1]) bad.push([q[0] - rs[i], q[2] + rs[i]]);
+              /* другие шары и их нитки — с зазором gap */
+              for (const o of out) {
                 const og = [o.ball[0] - gap, o.ball[1] - gap, o.ball[2] + gap, o.ball[3] + gap];
-                if (hit(ball, og) || hit(thr, og) || hit(o.thr, [ball[0] - gap, ball[1] - gap, ball[2] + gap, ball[3] + gap])) { ok = false; break; }
+                if (len - R - 1 < og[3] && len + R > og[1]) bad.push([og[0] - R - sw, og[2] + R + sw]);
+                if (len - R - 1 > og[1] && og[3] > 0) bad.push([og[0] - sc, og[2] + sc]);
+                if (len - R - 1 - gap < o.thr[3]) bad.push([o.thr[0] - R - sw - gap, o.thr[2] + R + sw + gap]);
               }
-              if (!ok) continue;
-              const c = ((x0 - xp) / (0.04 * W)) ** 2 + ((len - s.len * (phone ? 1 : clamp(W / 1440, 0.75, 1))) / 36) ** 2;
-              if (c < bc) { bc = c; best = { s, R, x0, len, A, ball, thr }; }
-            }
+              /* идём по запретным отрезкам слева направо, в каждом просвете — точка, ближайшая к задуманной */
+              if (bad.length > 1) bad.sort((u, v) => u[0] - v[0]);
+              let x0 = NaN, dx = Infinity, cur = lo;
+              const near = (a, b) => { if (a > b) return; const x = clamp(xp, a, b), d = Math.abs(x - xp); if (d < dx) { dx = d; x0 = x; } };
+              for (const [u, v] of bad) { if (v <= cur) continue; if (u >= cur) near(cur, Math.min(u, hi)); cur = v; if (cur > hi) break; }
+              near(cur, hi);
+              if (x0 !== x0) return;
+              const c = (dx / (0.04 * W)) ** 2 + cl;
+              if (c < bc) { bc = c; best = { s, R, x0, len, A, ball: [x0 - R - sw, len - R - 1, x0 + R + sw, len + R], thr: [x0 - sc, 0, x0 + sc, len - R - 1] }; }
+            };
+            /* длины — шагом 3 px от задуманной наружу (как только отступ по длине сам дороже найденного места — стоп),
+               потом уточняем ±1–2 px вокруг лучшей */
+            const lens = []; for (let len = hang + 2; len + R + 2 <= floor; len += 3) lens.push(len);
+            lens.sort((u, v) => Math.abs(u - Lw) - Math.abs(v - Lw));
+            for (const len of lens) { if (((len - Lw) / 36) ** 2 >= bc) break; tryLen(len); }
+            if (best) { const L0 = best.len; for (const dl of [-2, -1, 1, 2]) if (L0 + dl >= hang + 2 && L0 + dl + R + 2 <= floor) tryLen(L0 + dl); }
+            if (best) { out.push(best); placed = true; break; }
           }
-          if (best) { out.push(best); break; }
+          if (!placed && snap > 0 && grp.length > 1) { out.length = snap; break; }   // пара встала не целиком — убираем её
         }
       }
       return out;
@@ -550,6 +621,8 @@
       cv.style.left = -off + 'px'; cv.style.width = w + 'px'; cv.style.height = B.h + 'px';
       const ox = r.left - off, oy = r.top, phone = r.width < 600;
       const text = lines(intro.querySelector('.intro__ny'), ox, oy).concat(lines(intro.querySelector('.intro__title'), ox, oy));
+      /* другие украшения первого экрана могут попросить шары их не загораживать: атрибут data-ny-avoid */
+      intro.querySelectorAll('[data-ny-avoid]').forEach((e) => { const q = e.getBoundingClientRect(); if (q.width > 1 && q.height > 1) text.push([q.left - ox, q.top - oy, q.right - ox, q.bottom - oy]); });
       const ic = intro.querySelector('.cats__i') || intro.querySelector('.cats');
       const floor = Math.min(B.h, ic ? ic.getBoundingClientRect().top - oy - (phone ? 10 : 18) : B.h);
       const key = [w, off, DPR(), Math.round(floor)].concat(text.map((q) => q.map(Math.round).join(','))).join('|');
@@ -565,13 +638,17 @@
           ['R', 0.86, 25, 182, 'bordo', 'dots'], ['L', 0.215, 26, 120, 'emerald', 'dots'], ['R', 0.785, 23, 70, 'silver', 'flake', INK_EMERALD]]
       ).map(([side, fx, R, len, gl, pat, ink]) => ({ side, fx: (off + fx * r.width) / w, R: R * k, len, gl, pat, ink }));
       const spots = place(spec, w, floor, text, phone);
+      const ms = phone ? 3 : 6;
       B.balls = spots.map(({ s, R, x0, len, A }, i) => {
         const gl = GLASS[s.gl], sp = ballSprites(R, gl, s.pat, s.ink || gl.ink);
         const w0 = TAU / clamp(1.6 + (len - 22) / 116, 1.6, 2.6), ph = i * 1.7;
-        const lim = (room) => (room >= len ? 0.6 : Math.min(0.6, Math.asin(clamp(room / len, 0.05, 1))));
+        /* пределы размаха в каждую сторону — по строкам текста и краю экрана; весь размах — не больше меньшего из них
+           (и не дальше ~56 px вбок у длинной нитки): шар, толкнутый к тексту, не долетит до строки, а качнувшись обратно — до края */
+        const limL = reach(x0, len, R, sp.hang, -1, text, w, ms), limR = reach(x0, len, R, sp.hang, 1, text, w, ms);
+        const am = Math.max(A * 1.2, Math.min(limL, limR, 0.6, 56 / len));
         /* идём сразу с тихого покачивания: привод на собственной частоте даёт ровно размах A */
         return { x0, len, R, sp, hang: sp.hang, gl: s.gl, pat: s.pat, w0, k: w0 * w0, F: A * BC_ * w0, A, ph, th: STILL ? 0 : -A * Math.cos(ph), om: STILL ? 0 : A * w0 * Math.sin(ph), pom: 0, phi: 0, phv: 0,
-          am2: Math.min(0.6, 56 / len) ** 2, limL: lim(x0 - R - 3), limR: lim(w - x0 - R - 3), lx: x0, ly: 0, cx: x0, cy: len };
+          am2: am * am, limL, limR, lx: x0, ly: 0, cx: x0, cy: len };
       });
     };
     /* петелька и центр шара: нитка — от верха до петельки, шар висит на петельке с небольшим своим поворотом phi */
@@ -586,16 +663,16 @@
       for (const b of B.balls) {
         const d = b.pom * rel; b.pom -= d;
         let acc = -b.k * Math.sin(b.th) - BC_ * b.om + b.F * Math.sin(b.w0 * T + b.ph) + d / h;
-        /* мягкая стенка у края экрана: шар не уходит за край, а плавно тормозит */
-        const L = b.th > 0 ? b.limR : b.limL, ex = Math.abs(b.th) - 0.8 * L;
+        /* мягкая стенка у края экрана и у строк текста: шар не доходит до предела, а плавно тормозит */
+        const L = Math.max(b.th > 0 ? b.limR : b.limL, b.A * 1.2), ex = Math.abs(b.th) - 0.8 * L;
         if (ex > 0) { acc -= Math.sign(b.th) * 260 * ex; if (b.om * b.th > 0) acc -= 6 * b.om; }
         b.phv += (-KPHI * b.phi - CPHI * b.phv - GPHI * acc) * h;
         b.phi += b.phv * h; if (Math.abs(b.phi) > 0.35) { b.phi = Math.sign(b.phi) * 0.35; b.phv = 0; }
         b.om += acc * h;
-        /* предел размаха ~0,6 рад — гасим скорость, не положение; у шара на длинной нитке — не дальше ~56 px вбок
-           (иначе после сильного взмаха он пролетал бы над заголовком) */
+        /* предел размаха (am2: не больше 0,6 рад, ~56 px вбок и меньшего из пределов по тексту и краю) — гасим скорость,
+           не положение. Если шар уже у предела и идёт назад, его не держим: иначе он застрял бы в крайней точке */
         const amp = b.th * b.th + (b.om * b.om) / b.k;
-        if (amp > b.am2) { b.om = Math.sign(b.om) * Math.sqrt(Math.max(0, b.am2 - b.th * b.th) * b.k); b.pom *= 0.5; }
+        if (amp > b.am2 && (b.om * b.th > 0 || b.th * b.th < b.am2)) { b.om = Math.sign(b.om) * Math.sqrt(Math.max(0, b.am2 - b.th * b.th) * b.k); b.pom *= 0.5; }
         b.th += b.om * h;
       }
     };
@@ -617,14 +694,18 @@
         if (!wMax) continue;
         const tx = Math.cos(b.th), ty = -Math.sin(b.th);   // куда шар движется при росте угла
         const rc = clamp((qx - b.x0) * ax + qy * ay, 8, b.len);
+        /* толчок не больше, чем шар может принять до своего предела размаха: тогда он сам замедляется к краю дуги,
+           а не упирается в предел (скорость, а не положение) */
+        const vMax = Math.sqrt(Math.max(0, b.am2 * 0.94 - b.th * b.th) * b.k), v0 = b.om + b.pom;
+        const fit = (v) => (Math.abs(v) <= Math.max(vMax, Math.abs(v0)) ? v : Math.sign(v) * Math.max(vMax, Math.abs(v0)));
         if (sg.tap) {   // нажатие без движения — толчок от точки касания
           const dx = b.cx - qx, dy = b.cy - qy, dl = Math.hypot(dx, dy) || 1;
           let dir = (dx * tx + dy * ty) / dl; if (Math.abs(dir) < 0.35) dir = (Math.sign(dx) || 1) * 0.35;
-          b.pom += 0.95 * wMax * dir;
+          b.pom = fit(v0 + 0.95 * wMax * dir) - b.om;
         } else {
           const vt = (((x1 - x0) * tx + (y1 - y0) * ty) / sg.dt) * 0.9;
           const target = clamp(vt / rc, -0.6 * b.w0, 0.6 * b.w0), share = Math.min(1, inLen / 20) * 0.85 * wMax;
-          b.pom += shove(target, b.om + b.pom, share);
+          b.pom = fit(v0 + shove(target, v0, share)) - b.om;
         }
       }
     };
