@@ -118,16 +118,17 @@
      не запоминается. Лампочка — стеклянная «C9» (конус с плечиками): тёмный край, насыщенное тело, светлая горячая
      сердцевина, тонкий блик сверху слева; цоколь — воронёный графит с тонким светлым бликом. Всё нарисовано заранее
      в маленькие холсты: «стекло не горит», «стекло горит», «жар сердцевины» и ореол — в кадре только drawImage.
-     rim — край, deep/body/bright — тело от края к середине, core — сердцевина, hot — жар при вспышке, off — стекло без света */
+     rim — край, deep/body/bright — тело от края к середине, core — сердцевина, hot — жар при вспышке, off — стекло без света
+     (off — тёмное, но цветное стекло: на спаде «дыхания» лампочка остаётся бордовой или изумрудной, а не чёрной каплей) */
   const LAMP_SETS = {
     duo: [
-      { rim: '#260410', deep: '#4E081B', body: '#80102B', bright: '#B21B3A', core: '#FF8294', hot: '#FFEAED', off: ['#460915', '#2C050F', '#180307'], halo: [160, 16, 44] },   // бордо
-      { rim: '#03241A', deep: '#06503A', body: '#0B7A50', bright: '#16A86C', core: '#8CEBC0', hot: '#EAFFF5', off: ['#0A4230', '#062A1E', '#031911'], halo: [6, 146, 96] },     // изумруд, бутылочное стекло
+      { rim: '#260410', deep: '#4E081B', body: '#80102B', bright: '#B21B3A', core: '#FF8294', hot: '#FFEAED', off: ['#5A0C1C', '#3A0714', '#22040B'], halo: [160, 16, 44] },   // бордо
+      { rim: '#03241A', deep: '#06503A', body: '#0B7A50', bright: '#16A86C', core: '#8CEBC0', hot: '#EAFFF5', off: ['#0E5A40', '#083A2A', '#04231A'], halo: [6, 146, 96] },     // изумруд, бутылочное стекло
     ],
     red: [
-      { rim: '#33040C', deep: '#780A1C', body: '#BC132D', bright: '#EA2B43', core: '#FF9CA6', hot: '#FFEBED', off: ['#5C0A16', '#3A050E', '#200307'], halo: [200, 22, 48] },    // рубин
-      { rim: '#26030A', deep: '#5E0816', body: '#991027', bright: '#C91F3A', core: '#FF8494', hot: '#FFE8EB', off: ['#4A0812', '#30050C', '#1B0206'], halo: [168, 18, 44] },    // гранат
-      { rim: '#1E0208', deep: '#480614', body: '#7A0E26', bright: '#A5193B', core: '#F27C92', hot: '#FFE6EB', off: ['#3E0711', '#28040B', '#160205'], halo: [138, 16, 44] },    // бордо
+      { rim: '#33040C', deep: '#780A1C', body: '#BC132D', bright: '#EA2B43', core: '#FF9CA6', hot: '#FFEBED', off: ['#741020', '#4C0814', '#2A040B'], halo: [200, 22, 48] },    // рубин
+      { rim: '#26030A', deep: '#5E0816', body: '#991027', bright: '#C91F3A', core: '#FF8494', hot: '#FFE8EB', off: ['#62101E', '#3E0711', '#230309'], halo: [168, 18, 44] },    // гранат
+      { rim: '#1E0208', deep: '#480614', body: '#7A0E26', bright: '#A5193B', core: '#F27C92', hot: '#FFE6EB', off: ['#560C1C', '#360613', '#1E030A'], halo: [138, 16, 44] },    // бордо
     ],
   };
   const LAMPS = LAMP_SETS[/[?&]nylamps=red\b/.test(location.search) ? 'red' : 'duo'];
@@ -195,7 +196,7 @@
       if (w === G.w && d === G.d && G.spans.length) return;   // ширина та же (на телефоне прячется панель адреса) — провод не сбрасываем
       G.w = w; G.d = d;
       const phone = w < 600, S = phone ? 118 : 168, n = Math.max(2, Math.round(w / S)), step = w / n, sag = phone ? 11 : 15, per = phone ? 4 : 5;
-      G.R = phone ? 15 : 17;                                   // радиус ореола: небольшой и мягкий — красный не расплывается розовым пятном
+      G.R = phone ? 17 : 20;                                   // радиус ореола: небольшой и мягкий — красный не расплывается розовым пятном
       G.AX = phone ? 10 : 14; G.AY = phone ? 6 : 8;           // наибольший размах точки провиса вбок и вверх-вниз, px
       G.hp = phone ? 3.4 : 3.8;                                // шаг перекрута провода, px
       G.halo = LAMPS.map((l) => sprite(G.R * 2, G.R * 2, (g) => {
@@ -203,8 +204,10 @@
         rg.addColorStop(0, c(0.66)); rg.addColorStop(0.16, c(0.45)); rg.addColorStop(0.38, c(0.17)); rg.addColorStop(0.68, c(0.04)); rg.addColorStop(1, c(0));
         g.fillStyle = rg; g.fillRect(0, 0, G.R * 2, G.R * 2);
       }));
-      /* стекло 5 × 7,8 px на телефоне и 5,6 × 9 px на компьютере, цоколь 3,2 × 3,5 и 3,6 × 3,9 px */
-      G.lamp = LAMPS.map((l) => (phone ? lampSprites(l, 3.2, 3.5, 5, 7.8) : lampSprites(l, 3.6, 3.9, 5.6, 9)));
+      /* стекло 7 × 11 px на телефоне и 7,6 × 12 px на компьютере, цоколь 3,8 × 4 и 4,2 × 4,4 px —
+         крупнее прежних холодных лампочек (эллипс 6,4 × 9,6 px). В холсте 64 px с запасом: при самом сильном размахе
+         кончик лампочки не ниже ~41 px, край ореола не ниже ~58 px */
+      G.lamp = LAMPS.map((l) => (phone ? lampSprites(l, 3.8, 4, 7, 11) : lampSprites(l, 4.2, 4.4, 7.6, 12)));
       G.spans = []; G.bulbs = []; G.q = [];
       for (let i = 0; i < n; i++) {
         G.spans.push({ x0: i * step, x1: (i + 1) * step, sag, ox: 0, oy: 0, vx: 0, vy: 0, ax: 0, ay: 0, pvx: 0, pvy: 0, ph: rnd(0, TAU), m: Math.max(2, Math.round(step / G.hp)) });
@@ -277,11 +280,12 @@
       });
     };
     /* яркость лампочки: «дыхание» в два канала + бегущая волна + вспышка от касания; при открытии — засвечиваются слева направо.
-       Каналы в противофазе: пока бордовые разгораются, зелёные притихают, общий свет гирлянды ровный. Случайного мерцания нет */
+       Каналы в противофазе: пока бордовые разгораются, зелёные притихают, общий свет гирлянды ровный. Случайного мерцания нет.
+       На спаде яркость не ниже 0,55 — притихшая лампочка остаётся цветным стеклом */
     const lit = (b, T) => {
       if (STILL) return 0.85;   // «меньше движения» — горят ровно
       const on = smooth((T - G.on0 - (b.x / Math.max(1, G.w)) * 0.9) / 0.3);
-      let I = 0.4 + 0.6 * (0.5 - 0.5 * Math.cos((TAU * T) / BREATH + (b.ch ? Math.PI : 0)));
+      let I = 0.55 + 0.45 * (0.5 - 0.5 * Math.cos((TAU * T) / BREATH + (b.ch ? Math.PI : 0)));
       if (G.wave) { const d = (b.x - G.wave.x) / G.wave.wd; I += 0.7 * Math.exp(-d * d); }
       I += 0.85 * smooth(b.fl);
       return on * I;
@@ -308,11 +312,12 @@
         const R = G.R * (0.92 + 0.3 * clamp(b.I - 0.9, 0, 1)), cx = b.x - Math.sin(b.a) * mid, cy = b.y + Math.cos(b.a) * mid;
         g.globalAlpha = clamp(0.1 + 0.66 * b.I, 0, 1); g.drawImage(G.halo[b.c], cx - R, cy - R, R * 2, R * 2);
       }
-      /* провод — две тонкие нити: тёмная идёт по оси, светлая обвивает её дужками на шаг перекрута, то сверху, то снизу */
-      g.globalAlpha = 1; g.lineWidth = 0.95; g.strokeStyle = WIRE[0]; g.beginPath();
+      /* провод — две тонкие нити: тёмная идёт по оси, светлая обвивает её дужками на шаг перекрута, то сверху, то снизу.
+         Нити тоньше лампочек по весу (0,8 и 0,55 px): главные — лампочки, провод их только держит */
+      g.globalAlpha = 1; g.lineWidth = 0.8; g.strokeStyle = WIRE[0]; g.beginPath();
       for (const s of G.spans) { g.moveTo(s.x0, 1); g.quadraticCurveTo((s.x0 + s.x1) / 2 + 2 * s.ox, 1 + 2 * (s.sag + s.oy), s.x1, 1); }
       g.stroke();
-      g.lineWidth = 0.65; g.strokeStyle = WIRE[1]; g.beginPath();
+      g.lineWidth = 0.55; g.strokeStyle = WIRE[1]; g.beginPath();
       for (const s of G.spans) {
         const L = s.x1 - s.x0, Y = s.sag + s.oy, m = s.m, A = 2 * 0.55;   // контрольная точка вдвое дальше — нить отходит от оси на 0,55 px
         g.moveTo(s.x0, 1);
