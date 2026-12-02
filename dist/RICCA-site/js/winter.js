@@ -2,8 +2,8 @@
    Работает с 1 декабря по 14 января по времени Алматы (как js/season.js); заранее — ?ny=1, выключить показ — ?ny=0.
    1) Гирлянда — под шапкой каждой страницы: тонкий витой тёмно-зелёный провод провисает дугами, на нём стеклянные
       лампочки «C9» — бордо и изумруд через одну (?nylamps=red — только красные); медленно «дышат» по очереди (см. раздел 1).
-   2) Ёлочные шары — на первом экране главной, по краям (на телефоне — два, на компьютере — до шести, сколько поместится
-      рядом с заголовком, не задевая его): висят на нитках и чуть качаются. Цветное стекло в гамме гирлянды — бордо,
+   2) Ёлочные шары — на первом экране главной, по краям (на телефоне — до восьми каскадом, на компьютере — до шести, сколько
+      поместится рядом с заголовком, не задевая его): висят на нитках и чуть качаются. Цветное стекло в гамме гирлянды — бордо,
       изумруд, серебро; тонкий узор (пояс с точками, снежинка, горошек, полосы), колпачок — серебристая сталь (см. раздел 2).
    3) Снег повсюду — редкие снежинки тонкой линией поверх страницы (не мешают читать: прозрачность 0,1–0,2, 10–28 штук
       на экран, не ловят нажатия). На первом экране главной у снега свой холст (js/snow.js) — там этот слой не рисует.
@@ -22,7 +22,8 @@
    6) Кнопка «Убрать снег» — слева внизу, зеркально кнопке WhatsApp. Выбор запоминается: localStorage 'ricca:snow' = 'off',
       <html data-snow="off"> и событие 'ricca:snow' { on } — тот же договор, что в конструкторе; снег первого экрана
       (js/snow.js) слушает то же событие. Гирлянда и шары остаются всегда. Уступает место, как WhatsApp, только кнопкам, полям,
-      мелким ссылкам и заголовкам; угол большой плитки или карточки закрывать можно; появившись, держится не меньше 1,2 с.
+      мелким ссылкам, заголовкам и подписям категорий; угол большой плитки или карточки закрывать можно; появившись, держится
+      не меньше 1,2 с.
    Конфигуратор не трогаем (там 3D и своя кнопка). При «меньше движения» — гирлянда и шары стоят, касания их не двигают,
    снега и кнопки нет. В фоновой вкладке всё стоит; когда снег убран и всё успокоилось — 30 кадров в секунду вместо 60.
    Отладка: ?nydebug=1 — window.__ny (состояние, запись по кадрам); без параметра ничего не меняется. */
@@ -200,7 +201,9 @@
     G = { cv, g: null, w: 0, h: 64, spans: [], bulbs: [], halo: [], q: [], wave: null, nextWave: 2.6, on0: 0.25, rect: null, vis: true };
     G.size = () => {
       /* холст и заготовки — в 2x, как весь слой (проверено: 3x на телефоне роняет кадры при CPU ×6 на ~14 %) */
-      const w = hdr.getBoundingClientRect().width || window.innerWidth, d = DPR();
+      /* ширина — не больше ширины страницы (clientWidth): сразу после поворота телефона шапка и innerWidth ещё старые (822 вместо 390),
+         и гирлянда оставалась сжатой — лампочки узкие и гуще (проверка 1 декабря, ночь) */
+      const w = Math.min(hdr.getBoundingClientRect().width || window.innerWidth, document.documentElement.clientWidth || Infinity), d = DPR();
       G.g = fit(cv, w, G.h);
       if (w === G.w && d === G.d && G.spans.length) return;   // ширина та же (на телефоне прячется панель адреса) — провод не сбрасываем
       G.w = w; G.d = d;
@@ -364,7 +367,13 @@
      Места шаров не заданы числами намертво: при каждой смене размера ищем, где им свободно — по строкам заголовка
      и поздравления (а не по рамке блока) и выше рисунков категорий; шар, которому места нет, не рисуем.
      Место выбираем так, чтобы и от касания шар мог качнуться в обе стороны, не задев строки и не уйдя за край экрана;
-     предел размаха каждого шара считаем по тем же строкам (reach). Шары — парами слева и справа. */
+     предел размаха каждого шара считаем по тем же строкам (reach). Шары — парами слева и справа.
+     1 декабря (ночь), владелец: «Шариков мало в телефоне». Телефон — до восьми шаров каскадом, рамкой вокруг заголовка:
+     у краёв экрана шары крупнее и ниже (по одному на длинной нитке — сбоку от последней строки), к середине — мельче и выше,
+     четыре мелких висят в полосе 32 px над поздравлением (home.css). Вес слева и справа уравновешен по диагонали: слева
+     вверху крупное бордо, справа внизу крупный изумруд. Где крупному изумруду у второй строки заголовка места нет (320–360,
+     en.html), справа наоборот: крупный изумруд вверху на короткой нитке, на длинной — бордо поменьше. Мелкие шары —
+     не меньше 18 px. Соседние шары при качании не проходят друг сквозь друга. */
   const intro = document.querySelector('#catalog .intro');
   const BC_ = 0.9;                                      // затухание шара: размах убывает как e^(−0,45 t) — до тихого покачивания за 4–5 с
   const KPHI = (TAU / 0.55) ** 2, CPHI = 5, GPHI = 1.2;   // поворот шара на петельке
@@ -504,9 +513,22 @@
         g.lineWidth = Math.max(0.8, lr * 0.42); g.strokeStyle = '#7D8692'; g.beginPath(); g.arc(0, -capH - lr * 0.8, lr, 0, TAU); g.stroke();
         g.strokeStyle = '#F2F4F7'; g.globalAlpha = 0.85; g.lineWidth = Math.max(0.5, lr * 0.22); g.beginPath(); g.arc(0, -capH - lr * 0.8, lr, Math.PI * 1.05, Math.PI * 1.55); g.stroke();
       });
-      return { base, S, patc, light, P, cap, CW, CH, capY: -R + 1 - cy0, hang: R - 1 + capH + lr * 1.8 };
+      const out = { base, S, patc, light, P, cap, CW, CH, capY: -R + 1 - cy0, hang: R - 1 + capH + lr * 1.8, H: Math.max(S / 2, R - 1 + cy0) + 1 };
+      /* мелкий шар (до 15 px радиусом — на телефоне их шесть из восьми): все четыре слоя сводим в одну заготовку и в кадре
+         ставим одним drawImage с поворотом. Блик поворачивается вместе с шаром — на таком размере при качании этого не видно */
+      if (R < 15) {
+        const H = out.H, OS = Math.ceil(H * 2);
+        out.one = sprite(OS, OS, (g) => {
+          g.translate(OS / 2, OS / 2);
+          g.drawImage(base, -S / 2, -S / 2, S, S); g.drawImage(patc, -P / 2, -P / 2, P, P); g.drawImage(light, -P / 2, -P / 2, P, P);
+          g.drawImage(cap, -CW / 2, out.capY, CW, CH);
+        });
+        out.OS = OS;
+      }
+      return out;
     };
-    B = { cv, g: null, w: 0, h: 0, off: 0, key: '', balls: [], rect: null, vis: true };
+    B = { cv, g: null, w: 0, h: 0, off: 0, key: '', balls: [], pairs: [], rect: null, vis: true };
+    const SPR = new Map();
     /* свободное место: строки текста (поздравление, заголовок) с запасом и верх рисунков категорий */
     const lines = (el, ox, oy) => {
       const out = []; if (!el) return out;
@@ -544,82 +566,115 @@
     /* place: ищем для каждого шара (по очереди важности) точку подвеса и длину нитки ближе всего к задуманным,
        чтобы шар с колпачком, его тихий размах и нитка не задевали текст, другие шары и их нитки,
        а при касании шар мог отойти вбок (swing) и всё равно не задеть строки и край экрана */
-    const place = (spec, W, floor, text, phone) => {
+    const place = (spec, W, floor, text, phone, strip, alt) => {
       /* запас до текста: вбок на телефоне 10 px, на компьютере 2,5 % ширины (18–36 px); по высоте — 6 px и 60 % от бокового.
          Шары рядом с заголовком, но не жмутся к нему. При качании от касания запас меньше: ms */
-      const mx = phone ? 10 : clamp(W * 0.025, 18, 36), my = phone ? 6 : mx * 0.6, mt = phone ? 6 : 10, edge = phone ? 8 : 12, gap = phone ? 6 : 14, ms = phone ? 3 : 6, out = [];
+      const mx = phone ? 10 : clamp(W * 0.025, 18, 36), my = phone ? 4 : mx * 0.6, mt = phone ? 6 : 10, edge = phone ? 8 : 12, gap = phone ? 6 : 14, gt = 3, ms = phone ? 3 : 6, out = [];
+      /* «меньше движения» на телефоне: шары стоят — места на качание не оставляем, поместится больше */
+      const still = STILL && phone;
       /* шары ставим парами — слева и справа: пара, у которой встала только одна сторона, не нужна (иначе композиция перекошена).
-         Исключение — первая пара (лучше один шар, чем ни одного); третий шар телефона — одиночный, и только при целой первой паре */
-      const groups = phone ? [[0, 1], [2]] : [[0, 1], [2, 3], [4, 5]];
+         Исключение — первая пара (лучше один шар, чем ни одного); остальные пары — только при целой первой.
+         Ряд мелких шаров над поздравлением (пары 4–5 и 6–7) — только когда над ним есть полоса (strip, home.css): без неё
+         (окно 600–640 px, где блок уже телефонный, а полосы ещё нет; «меньше движения») они втиснулись бы сбоку от строки */
+      const groups = phone ? (strip ? [[0, 1], [2, 3], [4, 5], [6, 7]] : [[0, 1], [2, 3]]) : [[0, 1], [2, 3], [4, 5]];
+      let sp = spec;
       for (const grp of groups) {
         const snap = out.length;
         if (snap === 1 || (snap === 0 && grp[0] > 0)) break;   // главная пара не встала целиком — остальных шаров не нужно
         for (const gi of grp) {
-          const s = spec[gi]; if (!s) continue;
-          let placed = false;
+          let s = sp[gi]; if (!s) continue;
           /* не помещается — пробуем шар поменьше (два главных — до двух третей, остальные — до 0,88), и только потом пропускаем:
              мелкие «крошки» на компьютере не нужны. Главной паре на каждом размере сначала полный размах от касания, затем 0,6 от него,
-             в крайнем случае 0,35 (узкий телефон 320, en.html: у краёв заголовка мало места); остальным — только полный */
-          const levels = snap < 2 ? [1, 0.88, 0.76, 0.66].flatMap((v) => [[v, 1], [v, 0.6]]).concat([1, 0.88, 0.76, 0.66].map((v) => [v, 0.35])) : [[1, 1], [0.88, 1]];
-          for (const [shrink, sf] of levels) {
-            const R = s.R * shrink, hang = R + Math.max(4.5, R * 0.27) + Math.max(1.9, R * 0.1) * 1.8 - 1, cw2 = Math.max(3, R * 0.22) + 1;
-            const xp = s.fx * W, span = (phone ? 0.25 : 0.09) * W;
-            let x0a = Math.max(R + edge, xp - span), x0b = Math.min(W - R - edge, xp + span);
-            if (s.side === 'L') x0b = Math.min(x0b, W / 2 - R - 20); else x0a = Math.max(x0a, W / 2 + R + 20);
-            if (x0a > x0b) continue;
-            const Lw = s.len * (phone ? 1 : clamp(W / 1440, 0.75, 1));
-            let best = null, bc = Infinity;
-            /* одна длина нитки: все проверки «рамка против рамки» дают запретные отрезки для точки подвеса x0 —
-               склеиваем их и берём свободную точку, ближайшую к задуманной */
-            const bad = [];
-            const tryLen = (len) => {
-              const cl = ((len - Lw) / 36) ** 2; if (cl >= bc) return;
-              /* шар — стекло с размахом; колпачок с петелькой — узкая полоса над ним, нитка — ещё уже */
-              const A = clamp(5 / len + 0.02, 0.04, 0.08), sw = len * A + 1, st = (len - hang) * A + 1, sc = (len - R) * A + cw2;
-              /* размах от касания: шар с колпачком отходит на D, нитка — пропорционально высоте (три куска клина) */
-              const D = swing(len, phone, sf), Lt = len - hang;
-              const lo = Math.max(x0a, R + D + 2), hi = Math.min(x0b, W - R - D - 2); if (lo > hi) return;
-              /* [полуширина, верх, низ] — рамки вокруг x0: покой (шар, нитка, колпачок с запасом) и качание от касания */
-              const rs = [R + sw + mx, len - R - 1 - my, len + R + my, st + mt, 0, len - hang, sc + mt, len - hang - my, len - R,
-                R + D + ms + 3, len - R - ms, len + R + ms, cw2 + 3 + (D * (len - R)) / len, Lt - 3, len - R];
-              for (let k = 1; k <= 3; k++) rs.push((D * Lt * k) / (3 * len) + 3, (Lt * (k - 1)) / 3, (Lt * k) / 3);
-              bad.length = 0;
-              for (const q of text) for (let i = 0; i < rs.length; i += 3) if (rs[i + 1] < q[3] && rs[i + 2] > q[1]) bad.push([q[0] - rs[i], q[2] + rs[i]]);
-              /* другие шары и их нитки — с зазором gap */
-              for (const o of out) {
-                const og = [o.ball[0] - gap, o.ball[1] - gap, o.ball[2] + gap, o.ball[3] + gap];
-                if (len - R - 1 < og[3] && len + R > og[1]) bad.push([og[0] - R - sw, og[2] + R + sw]);
-                if (len - R - 1 > og[1] && og[3] > 0) bad.push([og[0] - sc, og[2] + sc]);
-                if (len - R - 1 - gap < o.thr[3]) bad.push([o.thr[0] - R - sw - gap, o.thr[2] + R + sw + gap]);
-              }
-              /* идём по запретным отрезкам слева направо, в каждом просвете — точка, ближайшая к задуманной */
-              if (bad.length > 1) bad.sort((u, v) => u[0] - v[0]);
-              let x0 = NaN, dx = Infinity, cur = lo;
-              const near = (a, b) => { if (a > b) return; const x = clamp(xp, a, b), d = Math.abs(x - xp); if (d < dx) { dx = d; x0 = x; } };
-              for (const [u, v] of bad) { if (v <= cur) continue; if (u >= cur) near(cur, Math.min(u, hi)); cur = v; if (cur > hi) break; }
-              near(cur, hi);
-              if (x0 !== x0) return;
-              const c = (dx / (0.04 * W)) ** 2 + cl;
-              if (c < bc) { bc = c; best = { s, R, x0, len, A, ball: [x0 - R - sw, len - R - 1, x0 + R + sw, len + R], thr: [x0 - sc, 0, x0 + sc, len - R - 1] }; }
-            };
-            /* длины — шагом 3 px от задуманной наружу (как только отступ по длине сам дороже найденного места — стоп),
-               потом уточняем ±1–2 px вокруг лучшей */
-            const lens = []; for (let len = hang + 2; len + R + 2 <= floor; len += 3) lens.push(len);
-            lens.sort((u, v) => Math.abs(u - Lw) - Math.abs(v - Lw));
-            for (const len of lens) { if (((len - Lw) / 36) ** 2 >= bc) break; tryLen(len); }
-            if (best) { const L0 = best.len; for (const dl of [-2, -1, 1, 2]) if (L0 + dl >= hang + 2 && L0 + dl + R + 2 <= floor) tryLen(L0 + dl); }
-            if (best) { out.push(best); placed = true; break; }
-          }
+             в крайнем случае 0,35 (узкий телефон 320, en.html: у краёв заголовка мало места); остальным на компьютере — только полный,
+             на телефоне — до 0,2 (каскад у края экрана: качание всё равно ограничит reach по строкам и краю) */
+          const levelsOf = (s) => {
+            let levels = snap < 2 ? [1, 0.88, 0.76, 0.66].flatMap((v) => [[v, 1], [v, 0.6]]).concat([1, 0.88, 0.76, 0.66].map((v) => [v, 0.35]))
+              : phone ? [1, 0.88, 0.76].flatMap((v) => [[v, 1], [v, 0.6], [v, 0.35], [v, 0.2]]) : [[1, 1], [0.88, 1]];
+            /* lt — допуск по длине нитки (телефон, длинные нитки каскада): ищем место с ниткой не дальше lt от задуманной
+               на любом размере и размахе; не нашлось — главной паре любую длину, остальным шарам каскада такой шар не нужен */
+            if (s.lt) levels = levels.map((l) => l.concat(s.lt)).concat(snap < 2 ? levels : []);
+            return levels;
+          };
+          /* телефон: крупный изумруд справа на длинной нитке — только если встаёт крупным (от 0,88 размера, с размахом от касания
+             не меньше 0,6). Иначе (320–360, en.html: справа от второй строки заголовка мало места) правая сторона
+             меняется местами (alt): крупный изумруд — на короткую нитку справа вверху, где поля шире, на длинную — шар поменьше */
+          let placed = false;
+          if (s.strict && alt) { placed = put(s, [[1, 1, s.lt], [1, 0.6, s.lt], [0.88, 1, s.lt], [0.88, 0.6, s.lt]]); if (!placed) { sp = alt; s = sp[gi]; } }
+          if (!placed) placed = put(s, levelsOf(s));
           if (!placed && snap > 0 && grp.length > 1) { out.length = snap; break; }   // пара встала не целиком — убираем её
         }
       }
       return out;
+      function put(s, levels) {
+        for (const [shrink, sf, lt = Infinity] of levels) {
+          const R = s.R * shrink, hang = R + Math.max(4.5, R * 0.27) + Math.max(1.9, R * 0.1) * 1.8 - 1, cw2 = Math.max(3, R * 0.22) + 1;
+          if (R < s.min - 1e-6) continue;   // мелкий шар телефона не меньше 18 px: узор на нём ещё виден; не встал — пара не нужна
+          const xp = s.fx * W, span = (s.sp || (phone ? 0.25 : 0.09)) * W;
+          let x0a = Math.max(R + edge, xp - span), x0b = Math.min(W - R - edge, xp + span);
+          /* левые шары — левее середины, правые — правее, с просветом посередине: 20 px от шара до середины (мелким шарам телефона —
+             12 px: на 320 ряд из четырёх мелких над поздравлением иначе не помещается) */
+          const cm = phone && s.min ? 12 : 20;
+          if (s.side === 'L') x0b = Math.min(x0b, W / 2 - R - cm); else if (s.side === 'R') x0a = Math.max(x0a, W / 2 + R + cm);
+          if (x0a > x0b) continue;
+          const Lw = s.len * (phone ? 1 : clamp(W / 1440, 0.75, 1));
+          let best = null, bc = Infinity;
+          /* одна длина нитки: все проверки «рамка против рамки» дают запретные отрезки для точки подвеса x0 —
+             склеиваем их и берём свободную точку, ближайшую к задуманной */
+          const bad = [];
+          const tryLen = (len) => {
+            const cl = ((len - Lw) / 36) ** 2; if (cl >= bc) return;
+            /* шар — стекло с размахом; колпачок с петелькой — узкая полоса над ним, нитка — ещё уже */
+            /* тихое покачивание, рад; на телефоне длинная нитка у края экрана качается чуть меньше */
+            const A = still ? 0.002 : phone ? clamp(4 / len + 0.012, 0.035, 0.08) : clamp(5 / len + 0.02, 0.04, 0.08), sw = len * A + 1, st = (len - hang) * A + 1, sc = (len - R) * A + cw2;
+            /* размах от касания: шар с колпачком отходит на D, нитка — пропорционально высоте (три куска клина) */
+            const D = still ? 0 : swing(len, phone, sf), Lt = len - hang;
+            const ew = R + len * A * 1.25 + 2;   // тихое покачивание (с запасом) не доводит шар до края экрана ближе 2 px
+            const lo = Math.max(x0a, R + D + 2, ew), hi = Math.min(x0b, W - R - D - 2, W - ew); if (lo > hi) return;
+            /* [полуширина, верх, низ] — рамки вокруг x0: покой (шар, нитка, колпачок с запасом) и качание от касания */
+            const rs = [R + sw + mx, len - R - 1 - my, len + R + my, st + mt, 0, len - hang, sc + mt, len - hang - my, len - R,
+              R + D + ms + 3, len - R - ms, len + R + ms, cw2 + 3 + (D * (len - R)) / len, Lt - 3, len - R];
+            for (let k = 1; k <= 3; k++) rs.push((D * Lt * k) / (3 * len) + 3, (Lt * (k - 1)) / 3, (Lt * k) / 3);
+            bad.length = 0;
+            for (const q of text) for (let i = 0; i < rs.length; i += 3) if (rs[i + 1] < q[3] && rs[i + 2] > q[1]) bad.push([q[0] - rs[i], q[2] + rs[i]]);
+            /* другие шары — с зазором gap; нитка мимо шара — с зазором gt и с отклонением нитки (тихое покачивание) на той высоте,
+               где она проходит мимо шара: у верха нитка почти не двигается — каскад у края экрана (телефон) так и помещается */
+            for (const o of out) {
+              const og = [o.ball[0] - gap, o.ball[1] - gap, o.ball[2] + gap, o.ball[3] + gap];
+              if (len - R - 1 < og[3] && len + R > og[1]) bad.push([og[0] - R - sw, og[2] + R + sw]);
+              if (!phone) {   // компьютер и планшет — как было: нитка рамкой во всю длину с размахом у шара
+                if (len - R - 1 > og[1] && og[3] > 0) bad.push([og[0] - sc, og[2] + sc]);
+                if (len - R - 1 - gap < o.thr[3]) bad.push([o.thr[0] - R - sw - gap, o.thr[2] + R + sw + gap]);
+                continue;
+              }
+              if (len - R - 1 > o.ball[1] - gt && o.ball[3] > 0) { const y = Math.min(o.ball[3] + gt, len - R - 1), hw = y * A + (y > len - hang - 1 ? cw2 : 1.5); bad.push([o.ball[0] - gt - hw, o.ball[2] + gt + hw]); }
+              if (len - R - 1 - gt < o.thr[3]) { const y = Math.min(len + R + gt, o.thr[3]), hw = y * o.A + (y > o.len - o.hang - 1 ? o.cw2 : 1.5); bad.push([o.x0 - hw - R - sw - gt, o.x0 + hw + R + sw + gt]); }
+            }
+            /* идём по запретным отрезкам слева направо, в каждом просвете — точка, ближайшая к задуманной */
+            if (bad.length > 1) bad.sort((u, v) => u[0] - v[0]);
+            let x0 = NaN, dx = Infinity, cur = lo;
+            const near = (a, b) => { if (a > b) return; const x = clamp(xp, a, b), d = Math.abs(x - xp); if (d < dx) { dx = d; x0 = x; } };
+            for (const [u, v] of bad) { if (v <= cur) continue; if (u >= cur) near(cur, Math.min(u, hi)); cur = v; if (cur > hi) break; }
+            near(cur, hi);
+            if (x0 !== x0) return;
+            const c = (dx / (0.04 * W)) ** 2 + cl;
+            if (c < bc) { bc = c; best = { s, R, x0, len, A, hang, cw2, ball: [x0 - R - sw, len - R - 1, x0 + R + sw, len + R], thr: [x0 - sc, 0, x0 + sc, len - R - 1] }; }
+          };
+          /* длины — шагом 3 px от задуманной наружу (как только отступ по длине сам дороже найденного места — стоп),
+             потом уточняем ±1–2 px вокруг лучшей */
+          const lens = []; for (let len = hang + 2; len + R + 2 <= floor; len += 3) lens.push(len);
+          lens.sort((u, v) => Math.abs(u - Lw) - Math.abs(v - Lw));
+          for (const len of lens) { if (((len - Lw) / 36) ** 2 >= bc || Math.abs(len - Lw) > lt) break; tryLen(len); }
+          if (best) { const L0 = best.len; for (const dl of [-2, -1, 1, 2]) if (L0 + dl >= hang + 2 && L0 + dl + R + 2 <= floor && Math.abs(L0 + dl - Lw) <= lt) tryLen(L0 + dl); }
+          if (best) { out.push(best); return true; }
+        }
+        return false;
+      }
     };
     B.size = () => {
       const r = intro.getBoundingClientRect(), vw = document.documentElement.clientWidth || window.innerWidth;
       /* холст — во всю ширину экрана (шар может качнуться за поле блока) */
       const off = Math.max(0, Math.round(r.left)), w = Math.max(r.width, Math.min(vw, r.width + 2 * off));
-      B.h = Math.min(r.height, 260); B.g = fit(cv, w, B.h); B.d = DPR();
+      B.h = Math.min(r.height, 260); B.g = fit(cv, w, B.h); B.d = DPR(); B.full = true;
       cv.style.left = -off + 'px'; cv.style.width = w + 'px'; cv.style.height = B.h + 'px';
       const ox = r.left - off, oy = r.top, phone = r.width < 600;
       const text = lines(intro.querySelector('.intro__ny'), ox, oy).concat(lines(intro.querySelector('.intro__title'), ox, oy));
@@ -630,28 +685,50 @@
       const key = [w, off, DPR(), Math.round(floor)].concat(text.map((q) => q.map(Math.round).join(','))).join('|');
       if (key === B.key && B.balls.length) return;
       B.key = key; B.w = w; B.off = off;
-      /* [сторона, место (доля ширины), радиус, глубина центра, стекло, узор, чернила узора]; порядок — по важности:
-         телефон — бордо слева и изумруд справа, третий (серебряный, на длинной нитке) — только если есть место;
-         компьютер — по три с каждой стороны, разной величины и высоты */
+      /* [сторона, место (доля ширины), радиус, глубина центра, стекло, узор, чернила узора, разброс места (доля ширины),
+         допуск по длине нитки]; порядок — по важности. Телефон — четыре пары: крупное бордо слева вверху и крупный изумруд
+         справа внизу на длинной нитке; серебро слева внизу на длинной нитке и бордо справа вверху; две пары мелких над
+         поздравлением. Компьютер — по три с каждой стороны, разной величины и высоты */
       const k = phone ? clamp(w / 390, 0.86, 1.1) : clamp(w / 1440, 0.78, 1);
-      const spec = (phone
-        ? [['L', 0.06, 21, 34, 'bordo', 'belt'], ['R', 0.9, 19, 128, 'emerald', 'flake'], ['L', 0.055, 14, 150, 'silver', 'bands', INK_BORDO]]
+      /* полоса над поздравлением (home.css): есть только на телефоне при Новом годе и без «меньше движения» */
+      const strip = phone && parseFloat(getComputedStyle(intro).paddingTop) >= 24;
+      /* min — нижний предел радиуса (мелкие шары телефона — от 18 px), strict — см. place (alt) */
+      const mkSpec = (list) => list.map(([side, fx, R, len, gl, pat, ink, sp, lt, min, strict]) => ({ side, fx: (off + fx * r.width) / w, R: Math.max(min || 0, R * k), len, gl, pat, ink, sp, lt, min, strict }));
+      const PH = [['L', 0.14, 20, 36, 'bordo', 'belt'], ['R', 0.91, 18, 165, 'emerald', 'flake', 0, 0.12, 40, 0, true],
+        ['L', 0.05, 13, 150, 'silver', 'bands', INK_BORDO, 0.12, 40], ['R', 0.81, 14, 40, 'bordo', 'dots'],
+        ['L', 0.26, 10, 19, 'emerald', 'flake', 0, 0.06, 0, 9], ['R', 0.7, 10, 19, 'silver', 'belt', INK_EMERALD, 0.06, 0, 9],
+        ['L', 0.36, 8.5, 20, 'bordo', 'bands', 0, 0.05, 0, 9], ['R', 0.6, 8.5, 20, 'emerald', 'dots', 0, 0.05, 0, 9]];
+      const spec = mkSpec(phone ? PH
         : [['L', 0.06, 31, 86, 'bordo', 'belt'], ['R', 0.94, 29, 104, 'emerald', 'flake'], ['L', 0.14, 24, 176, 'silver', 'bands', INK_BORDO],
-          ['R', 0.86, 25, 182, 'bordo', 'dots'], ['L', 0.215, 26, 120, 'emerald', 'dots'], ['R', 0.785, 23, 70, 'silver', 'flake', INK_EMERALD]]
-      ).map(([side, fx, R, len, gl, pat, ink]) => ({ side, fx: (off + fx * r.width) / w, R: R * k, len, gl, pat, ink }));
-      const spots = place(spec, w, floor, text, phone);
+          ['R', 0.86, 25, 182, 'bordo', 'dots'], ['L', 0.215, 26, 120, 'emerald', 'dots'], ['R', 0.785, 23, 70, 'silver', 'flake', INK_EMERALD]]);
+      /* телефон, узкий экран: справа крупный изумруд вверху на короткой нитке, на длинной — бордо с горошком поменьше */
+      const alt = phone ? mkSpec(PH.map((q, i) => (i === 1 ? ['R', 0.84, 18, 44, 'emerald', 'flake'] : i === 3 ? ['R', 0.92, 13, 165, 'bordo', 'dots', 0, 0.12, 40] : q))) : null;
+      const spots = place(spec, w, floor, text, phone, strip, alt);
       const ms = phone ? 3 : 6;
       B.balls = spots.map(({ s, R, x0, len, A }, i) => {
-        const gl = GLASS[s.gl], sp = ballSprites(R, gl, s.pat, s.ink || gl.ink);
+        /* заготовки шара рисуются не здесь, а в первых кадрах (B.draw, по три за кадр): расчёт мест остаётся быстрым.
+           Того же размера и вида уже есть (поворот экрана, догрузка шрифта) — берём их. Петелька — та же, что в ballSprites */
+        const ink = s.ink || GLASS[s.gl].ink, sk = [R.toFixed(2), s.gl, s.pat, ink, DPR()].join('|'), sp = SPR.get(sk) || null;
+        const hang = R - 1 + Math.max(4.5, R * 0.27) + Math.max(1.9, R * 0.1) * 1.8;
         const w0 = TAU / clamp(1.6 + (len - 22) / 116, 1.6, 2.6), ph = i * 1.7;
         /* пределы размаха в каждую сторону — по строкам текста и краю экрана; весь размах — не больше меньшего из них
            (и не дальше ~56 px вбок у длинной нитки): шар, толкнутый к тексту, не долетит до строки, а качнувшись обратно — до края */
-        const limL = reach(x0, len, R, sp.hang, -1, text, w, ms), limR = reach(x0, len, R, sp.hang, 1, text, w, ms);
+        const limL = reach(x0, len, R, hang, -1, text, w, ms), limR = reach(x0, len, R, hang, 1, text, w, ms);
         const am = Math.max(A * 1.2, Math.min(limL, limR, 0.6, 56 / len));
         /* идём сразу с тихого покачивания: привод на собственной частоте даёт ровно размах A */
-        return { x0, len, R, sp, hang: sp.hang, gl: s.gl, pat: s.pat, w0, k: w0 * w0, F: A * BC_ * w0, A, ph, th: STILL ? 0 : -A * Math.cos(ph), om: STILL ? 0 : A * w0 * Math.sin(ph), pom: 0, phi: 0, phv: 0,
+        return { x0, len, R, sp, sk, ink, hang, gl: s.gl, pat: s.pat, w0, k: w0 * w0, F: A * BC_ * w0, A, ph, th: STILL ? 0 : -A * Math.cos(ph), om: STILL ? 0 : A * w0 * Math.sin(ph), pom: 0, phi: 0, phv: 0,
           am2: am * am, limL, limR, lx: x0, ly: 0, cx: x0, cy: len };
       });
+      B.pairs = pairs();
+    };
+    /* пары шаров, которые при качании могут коснуться друг друга (для B.step) */
+    const pairs = () => {
+      const out = [], L = B.balls;
+      for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
+        const a = L[i], c = L[j], ra = Math.sqrt(a.am2) * a.len + 2, rc = Math.sqrt(c.am2) * c.len + 2;
+        if (Math.hypot(a.x0 - c.x0, a.len - c.len) < a.R + c.R + ra + rc) out.push([i, j]);
+      }
+      return out;
     };
     /* петелька и центр шара: нитка — от верха до петельки, шар висит на петельке с небольшим своим поворотом phi */
     B.pos = (b) => {
@@ -676,6 +753,18 @@
         const amp = b.th * b.th + (b.om * b.om) / b.k;
         if (amp > b.am2 && (b.om * b.th > 0 || b.th * b.th < b.am2)) { b.om = Math.sign(b.om) * Math.sqrt(Math.max(0, b.am2 - b.th * b.th) * b.k); b.pom *= 0.5; }
         b.th += b.om * h;
+      }
+      /* соседние шары не проходят друг сквозь друга: коснулись и сходятся — мягко отталкиваются (стекло «звякает»), скорости
+         меняются только вдоль линии центров; положение не сдвигаем — пределы по тексту и краю (am2) остаются в силе */
+      for (const [i, j] of B.pairs) {
+        const a = B.balls[i], c = B.balls[j]; B.pos(a); B.pos(c);
+        const dx = a.cx - c.cx, dy = a.cy - c.cy, dd = dx * dx + dy * dy, rr = a.R + c.R + 2.5;
+        if (dd >= rr * rr || dd < 1e-6) continue;
+        const dl = Math.sqrt(dd), nx = dx / dl, ny = dy / dl;
+        const ta = nx * Math.cos(a.th) - ny * Math.sin(a.th), tc = nx * Math.cos(c.th) - ny * Math.sin(c.th);
+        const vn = a.om * a.len * ta - c.om * c.len * tc; if (vn >= 0) continue;
+        const ma = a.R * a.R, mc = c.R * c.R, J = (-1.35 * vn) / ((ta * ta) / ma + (tc * tc) / mc + 1e-9);
+        a.om += (J * ta) / (ma * a.len); c.om -= (J * tc) / (mc * c.len); a.pom *= 0.5; c.pom *= 0.5;
       }
     };
     /* касание у шара или нитки (запас 14 px) */
@@ -714,14 +803,23 @@
     B.draw = () => {
       const g = B.g; if (!g) return;
       const d = B.d;
-      g.setTransform(d, 0, 0, d, 0, 0); g.globalAlpha = 1; g.clearRect(0, 0, B.w, B.h);
+      /* недостающие заготовки — по три за кадр, крупные шары первыми (при «меньше движения» кадр один — все сразу) */
+      let todo = STILL ? 99 : 3;
+      for (const b of B.balls) if (!b.sp && todo-- > 0) { if (!(b.sp = SPR.get(b.sk))) { if (SPR.size > 40) SPR.clear(); b.sp = ballSprites(b.R, GLASS[b.gl], b.pat, b.ink); SPR.set(b.sk, b.sp); } }
+      g.setTransform(d, 0, 0, d, 0, 0); g.globalAlpha = 1;
+      /* стираем не весь холст, а только где шары с нитками были в прошлом кадре (после нового расчёта мест — весь) */
+      if (B.full) { g.clearRect(0, 0, B.w, B.h); B.full = false; }
+      else for (const b of B.balls) if (b.bb) g.clearRect(b.bb[0], b.bb[1], b.bb[2] - b.bb[0], b.bb[3] - b.bb[1]);
       /* нитки — тонкой графитовой линией, одним путём */
       g.lineWidth = 0.8; g.strokeStyle = THREAD; g.globalAlpha = 0.55; g.beginPath();
-      for (const b of B.balls) { B.pos(b); g.moveTo(b.x0, 0); g.lineTo(b.lx, b.ly); }
+      for (const b of B.balls) { if (!b.sp) continue; B.pos(b); g.moveTo(b.x0, 0); g.lineTo(b.lx, b.ly); }
       g.stroke(); g.globalAlpha = 1;
       for (const b of B.balls) {
         /* стекло со свечением и свет — не вращаются (свет всегда сверху слева); узор и колпачок — вместе с шаром */
-        const s = b.sp, a = b.th + b.phi, co = Math.cos(a), si = Math.sin(a);
+        const s = b.sp; if (!s) continue;
+        const a = b.th + b.phi, co = Math.cos(a), si = Math.sin(a), H = s.H * 1.42 + 2;   // рамка с запасом на поворот
+        b.bb = [Math.min(b.x0, b.cx - H) - 2, 0, Math.max(b.x0, b.cx + H) + 2, b.cy + H];
+        if (s.one) { g.setTransform(d * co, -d * si, d * si, d * co, d * b.cx, d * b.cy); g.drawImage(s.one, -s.OS / 2, -s.OS / 2, s.OS, s.OS); continue; }
         g.setTransform(d, 0, 0, d, 0, 0);
         g.drawImage(s.base, b.cx - s.S / 2, b.cy - s.S / 2, s.S, s.S);
         g.setTransform(d * co, -d * si, d * si, d * co, d * b.cx, d * b.cy);
@@ -848,6 +946,21 @@
     }
     return 0;
   };
+  /* 1 декабря (ночь), после проверки: подпись категории (КРЕСЛА) лежит внутри ссылки-плитки, угол которой закрывать можно, —
+     сетка точек её не видела, и кнопка вставала на буквы (375 × 667) или вплотную к ним (390 × 700). Подписи проверяем отдельно,
+     по строкам текста: кнопка заходит на буквы или ближе 3 px к ним — место занято, как строкой заголовка */
+  let LABELS = null;
+  const onLabel = (r) => {
+    if (!LABELS) LABELS = document.querySelectorAll('.cats__t');
+    for (let i = 0; i < LABELS.length; i++) {
+      const t = LABELS[i], b = t.getBoundingClientRect();
+      if (b.right < r.left - 12 || b.left > r.right + 12 || b.bottom < r.top - 12 || b.top > r.bottom + 12) continue;   // строка текста бывает чуть выше рамки
+      const rg = document.createRange(); rg.selectNodeContents(t);
+      const rs = rg.getClientRects();
+      for (let k = 0; k < rs.length; k++) { const q = rs[k]; if (q.width > 1 && q.right > r.left - 3 && q.left < r.right + 3 && q.bottom > r.top - 3 && q.top < r.bottom + 3) return true; }
+    }
+    return false;
+  };
   const COV = { hard: false, soft: false };
   const covers = () => {
     const r = btn.getBoundingClientRect(), dy = btn.classList.contains('is-on') ? 0 : -8;   // спрятанная кнопка сдвинута на 8 px вниз
@@ -858,7 +971,7 @@
       if (w === 2) return;   // кнопка или поле — дальше не смотрим
       ss += i === 1 && j === 1 ? 2 * w : w;
     }
-    COV.hard = false; COV.soft = ss >= 2;
+    COV.hard = false; COV.soft = ss >= 2 || onLabel({ left: r.left, right: r.right, top: r.top + dy, bottom: r.bottom + dy });
   };
   /* фокус с клавиатуры держит кнопку на месте; после нажатия пальцем или мышью фокус не в счёт (Chrome на Android оставляет его на кнопке) */
   const kbdFocus = () => { try { return btn.matches(':focus-visible'); } catch (e) { return document.activeElement === btn; } };
@@ -924,7 +1037,14 @@
   const stop = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } };
   wake = () => { hotUntil = Math.max(hotUntil, T + 0.6); };
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : run()));
-  let rz = 0; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { sizeAll(); if (STILL) run(); }, 150); });
+  /* после смены размера — расчёт через 0,15 с и ещё раз через 0,6 с: при повороте телефона ширина шапки устанавливается не сразу,
+     а второго события resize может не быть (повторный расчёт с той же шириной ничего не сбрасывает) */
+  let rz = 0, rz2 = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(rz); clearTimeout(rz2);
+    rz = setTimeout(() => { sizeAll(); if (STILL) run(); }, 150);
+    rz2 = setTimeout(() => { sizeAll(); if (STILL) run(); }, 600);
+  });
   const start = () => {
     /* первый заход на главную — занавес входа (html.intro) до ~1,6 с: лампочки засвечиваются, когда он ушёл, а не под ним */
     if (G && !STILL && root.classList.contains('intro')) {
