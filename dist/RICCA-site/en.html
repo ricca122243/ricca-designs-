@@ -39,12 +39,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat/montserrat-latin-var-normal.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat/montserrat-cyrillic-var-normal.woff2" crossorigin>
-<link rel="stylesheet" href="css/fonts-v3.css?v=79fcbab605">
-<link rel="stylesheet" href="css/site.css?v=79fcbab605">
-<link rel="stylesheet" href="css/hero.css?v=79fcbab605">
-<link rel="stylesheet" href="css/home.css?v=79fcbab605">
-<link rel="stylesheet" href="css/lead.css?v=79fcbab605">
-<script src="js/season.js?v=79fcbab605"></script>
+<link rel="stylesheet" href="css/fonts-v3.css?v=a9a6cf0697">
+<link rel="stylesheet" href="css/site.css?v=a9a6cf0697">
+<link rel="stylesheet" href="css/hero.css?v=a9a6cf0697">
+<link rel="stylesheet" href="css/home.css?v=a9a6cf0697">
+<link rel="stylesheet" href="css/lead.css?v=a9a6cf0697">
+<script src="js/season.js?v=a9a6cf0697"></script>
 <script>
 /* До первой отрисовки: no-js → js; решение о входе-«занавесе» (≤ 1,6 с). Не играем: повторный визит в этой сессии,
    prefers-reduced-motion, вход по ссылке с #якорем (Instagram → #catalog/sofas), недоступный sessionStorage.
@@ -112,7 +112,7 @@
       <a href="#works" data-works-link hidden>Works</a>
       <a href="#atelier">Atelier</a>
       <a href="#business">For business</a>
-      <a href="#showroom">Showroom</a>
+      <a href="#showroom" data-to-showroom>Showroom</a>
       <a href="https://wa.me/77079550808" data-wa="general">WhatsApp</a>
       <a class="hdr__lang" href="/" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a>
     </nav>
@@ -158,9 +158,9 @@
       <a class="btn btn--line" href="/en/configurator">Build in&nbsp;3D</a>
     </div>
   </div></div>
-  <script src="js/hero.js?v=79fcbab605" defer></script>
-  <script src="js/snow.js?v=79fcbab605" defer></script>
-  <script src="js/winter.js?v=79fcbab605" defer></script>
+  <script src="js/hero.js?v=a9a6cf0697" defer></script>
+  <script src="js/snow.js?v=a9a6cf0697" defer></script>
+  <script src="js/winter.js?v=a9a6cf0697" defer></script>
 </section>
 
 <section class="sec cat" id="catalog" aria-labelledby="cat-title">
@@ -276,7 +276,7 @@
       <nav class="chips" data-works-chips aria-label="Works by type" hidden></nav>
     </header>
     <ul class="works__strip rv" data-works-row role="list" aria-label="Atelier works"></ul>
-    <p class="works__foot rv"><a class="more" href="#catalog/works">All works</a></p>
+    <p class="works__foot rv"><a class="more" href="#catalog/works" data-cat-view="works">All works</a></p>
   </div>
 </section>
 
@@ -422,7 +422,7 @@
         <details class="qa"><summary class="qa__q">Can you make it from&nbsp;my sketch or photo?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="qa__a">Yes. We bring a&nbsp;piece to&nbsp;life from a&nbsp;photo, sketch or&nbsp;design project&nbsp;— with care for every detail.</p></details>
         <details class="qa"><summary class="qa__q">How much does it cost, and&nbsp;how long?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="qa__a">The cost depends on&nbsp;the model, size and&nbsp;fabric&nbsp;— we’ll quote on&nbsp;WhatsApp. Making takes up&nbsp;to&nbsp;30&nbsp;days.</p></details>
         <details class="qa"><summary class="qa__q">Delivery and&nbsp;warranty?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="qa__a">We deliver across Kazakhstan and&nbsp;abroad. 5-year warranty: if&nbsp;a&nbsp;defect appears, we&nbsp;replace it. Service life&nbsp;— 15&nbsp;years and&nbsp;more.</p></details>
-        <details class="qa"><summary class="qa__q">Where can I&nbsp;see the fabrics and&nbsp;furniture?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="qa__a">In&nbsp;our showroom in&nbsp;Almaty, 208/2 Alisher Navoi St.: fabric samples and&nbsp;finished pieces in&nbsp;person.</p></details>
+        <details class="qa"><summary class="qa__q">Where can I&nbsp;see the fabrics and&nbsp;furniture?<svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="qa__a"><a href="#showroom">In&nbsp;our showroom in&nbsp;Almaty</a>, 208/2 Alisher Navoi St.: fabric samples and&nbsp;finished pieces in&nbsp;person.</p></details>
         <details class="qa" id="about"><summary class="qa__q"><h2 class="qa__h" id="about-title">Custom upholstered furniture in&nbsp;Almaty</h2><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></summary><p class="qa__a about-seo__p">RICCA DESIGNS is&nbsp;an&nbsp;upholstered furniture atelier in&nbsp;Almaty, working since&nbsp;2015. We create <a href="#catalog/sofas">custom sofas</a>&nbsp;— straight, corner and&nbsp;modular, <a href="#catalog/beds">beds with upholstered headboards</a>, <a href="#catalog/armchairs">armchairs</a>, <a href="#catalog/poufs">poufs and&nbsp;benches</a> to&nbsp;your measurements, photo or&nbsp;design project. Our own production, made in&nbsp;up&nbsp;to&nbsp;30&nbsp;days, 5-year warranty and&nbsp;delivery across Kazakhstan. We furnish homes, hotels and&nbsp;restaurants.</p></details>
       </div>
     </div>
@@ -615,10 +615,10 @@
       <a class="menu__row" style="--i:5" href="/en/configurator"><span>3D&nbsp;builder</span></a>
     </nav>
     <nav class="menu__more" aria-label="Sections">
-      <a href="#catalog/works" data-works-link hidden>Our works</a>
+      <a href="#catalog/works" data-cat-view="works" data-works-link hidden>Our works</a>
       <a href="#atelier">Atelier</a>
       <a href="#business">For business</a>
-      <a href="#showroom">Showroom &amp; contacts</a>
+      <a href="#showroom" data-to-showroom>Showroom &amp; contacts</a>
     </nav>
     <div class="menu__util">
       <a class="menu__lang" href="/" hreflang="ru" lang="ru">Русский</a>
@@ -799,19 +799,19 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden><span id="toast-text"></span><button type="button" class="toast__open" id="toast-open">Open</button></div>
 
-<script src="js/lang.js?v=79fcbab605" defer></script>
-<script src="js/catalog-data.js?v=79fcbab605" defer></script>
-<script src="js/works-data.js?v=79fcbab605" defer></script>
-<script src="js/models-data.js?v=79fcbab605" defer></script>
-<script src="js/fabrics-data.js?v=79fcbab605" defer></script>
-<script src="js/lang-en.js?v=79fcbab605" defer></script>
-<script src="js/cart.js?v=79fcbab605" defer></script>
-<script src="js/site.js?v=79fcbab605" defer></script>
-<script src="js/analytics.js?v=79fcbab605" defer></script>
-<script src="js/lead.js?v=79fcbab605" defer></script>
-<script src="js/content-data.js?v=79fcbab605" defer></script>
-<script src="js/composition-data.js?v=79fcbab605" defer></script>
-<script src="js/blocks.js?v=79fcbab605" defer></script>
+<script src="js/lang.js?v=a9a6cf0697" defer></script>
+<script src="js/catalog-data.js?v=a9a6cf0697" defer></script>
+<script src="js/works-data.js?v=a9a6cf0697" defer></script>
+<script src="js/models-data.js?v=a9a6cf0697" defer></script>
+<script src="js/fabrics-data.js?v=a9a6cf0697" defer></script>
+<script src="js/lang-en.js?v=a9a6cf0697" defer></script>
+<script src="js/cart.js?v=a9a6cf0697" defer></script>
+<script src="js/site.js?v=a9a6cf0697" defer></script>
+<script src="js/analytics.js?v=a9a6cf0697" defer></script>
+<script src="js/lead.js?v=a9a6cf0697" defer></script>
+<script src="js/content-data.js?v=a9a6cf0697" defer></script>
+<script src="js/composition-data.js?v=a9a6cf0697" defer></script>
+<script src="js/blocks.js?v=a9a6cf0697" defer></script>
 <form name="lead" method="post" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input name="bot-field"><input name="name"><input name="phone"><input name="interest"><textarea name="comment"></textarea>
   <input name="page"><input name="title"><textarea name="config"></textarea><input name="utm"><input name="lang">

@@ -27,7 +27,9 @@ TEXT = {
     'Стоимость зависит от&nbsp;модели, размера и&nbsp;ткани&nbsp;— рассчитаем в&nbsp;WhatsApp. Изготовление&nbsp;— до&nbsp;30&nbsp;дней.': 'The cost depends on&nbsp;the model, size and&nbsp;fabric&nbsp;— we’ll quote on&nbsp;WhatsApp. Making takes up&nbsp;to&nbsp;30&nbsp;days.',
     'Доставляем по&nbsp;Казахстану и&nbsp;за&nbsp;его пределы. Гарантия&nbsp;— 5&nbsp;лет: если обнаружится брак, заменим. Срок службы&nbsp;— от&nbsp;15&nbsp;лет.': 'We deliver across Kazakhstan and&nbsp;abroad. 5-year warranty: if&nbsp;a&nbsp;defect appears, we&nbsp;replace it. Service life&nbsp;— 15&nbsp;years and&nbsp;more.',
     'Где посмотреть ткани и&nbsp;мебель?': 'Where can I&nbsp;see the fabrics and&nbsp;furniture?',
-    'В&nbsp;шоуруме в&nbsp;Алматы, ул.&nbsp;Алишера Навои,&nbsp;208/2: образцы тканей и&nbsp;готовые модели вживую.': 'In&nbsp;our showroom in&nbsp;Almaty, 208/2 Alisher Navoi St.: fabric samples and&nbsp;finished pieces in&nbsp;person.',
+    # 2 декабря: «В шоуруме в Алматы» — ссылка на /shourum, текст ответа разбит на два узла
+    'В&nbsp;шоуруме в&nbsp;Алматы': 'In&nbsp;our showroom in&nbsp;Almaty',
+    ', ул.&nbsp;Алишера Навои,&nbsp;208/2: образцы тканей и&nbsp;готовые модели вживую.': ', 208/2 Alisher Navoi St.: fabric samples and&nbsp;finished pieces in&nbsp;person.',
     'Мягкая мебель на&nbsp;заказ в&nbsp;Алматы': 'Custom upholstered furniture in&nbsp;Almaty',
     'RICCA DESIGNS&nbsp;— ателье мягкой мебели в&nbsp;Алматы с&nbsp;2015&nbsp;года. Создаём': 'RICCA DESIGNS is&nbsp;an&nbsp;upholstered furniture atelier in&nbsp;Almaty, working since&nbsp;2015. We create',
     'диваны на&nbsp;заказ': 'custom sofas',
@@ -331,8 +333,10 @@ for a, b in reps:
     page = page.replace(a, b)
 # ссылки на конструктор — в английский конструктор (/en/configurator — тот же файл, язык по адресу)
 page = page.replace('href="configurator.html"', 'href="/en/configurator"')
-# страницы категорий (/divany, /krovati …) есть только по-русски — в /en ссылки блока «о нас» открывают окно каталога, как раньше (29 ноября)
-for ru, en in (('/divany', '#catalog/sofas'), ('/krovati', '#catalog/beds'), ('/kresla', '#catalog/armchairs'), ('/pufy', '#catalog/poufs'), ('/tkani', '#catalog/fabrics')):
+# страницы категорий (/divany, /krovati …) есть только по-русски — в /en ссылки блока «о нас» открывают окно каталога, как раньше (29 ноября);
+# 2 декабря: «Наши работы» (/raboty) и «Шоурум» (/shourum) — тоже только по-русски: в /en окно работ и раздел «Шоурум» главной
+for ru, en in (('/divany', '#catalog/sofas'), ('/krovati', '#catalog/beds'), ('/kresla', '#catalog/armchairs'), ('/pufy', '#catalog/poufs'), ('/tkani', '#catalog/fabrics'),
+               ('/raboty', '#catalog/works'), ('/shourum', '#showroom')):
     page = page.replace(f'href="{ru}"', f'href="{en}"')
 # JSON-LD — по-английски
 m = re.search(r'(<script type="application/ld\+json">\n)(.*?)(\n</script>)', page, re.S)

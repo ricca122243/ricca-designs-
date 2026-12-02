@@ -128,9 +128,9 @@ ${has3d ? sec('three', '3D-модель', `<p>Рассмотрите модел�
 ${sec('design', 'Дизайн', `<p>${nb(m.description)}</p><p>Форму и&nbsp;пропорции выстраиваем под ваше пространство, ткань подбираем вместе&nbsp;— в&nbsp;шоуруме или по&nbsp;фото.</p>`,
   det.length ? `<div class="mp-stack">${det.map((p) => fig(p)).join('')}</div>` : '')}
 
-${sec('comfort', 'Комфорт', `<p>Мягкость посадки подбираем индивидуально&nbsp;— от&nbsp;обволакивающей до&nbsp;упругой.${seat(m) ? ` ${seat(m)}` : ''}</p><p>Оценить посадку можно в&nbsp;шоуруме&nbsp;— вживую и&nbsp;не&nbsp;торопясь.</p>`)}
+${sec('comfort', 'Комфорт', `<p>Мягкость посадки подбираем индивидуально&nbsp;— от&nbsp;обволакивающей до&nbsp;упругой.${seat(m) ? ` ${seat(m)}` : ''}</p><p>Оценить посадку можно в&nbsp;<a href="/shourum">шоуруме</a>&nbsp;— вживую и&nbsp;не&nbsp;торопясь.</p>`)}
 
-${sec('fabric', 'Ткань', `<p>Велюр, букле, шенилл и&nbsp;экокожа. В&nbsp;шоуруме образцы можно потрогать и&nbsp;сравнить при дневном свете.</p><p class="mp-link"><a href="/tkani">Вся палитра тканей</a></p>${artLink('tkani')}`,
+${sec('fabric', 'Ткань', `<p>Велюр, букле, шенилл и&nbsp;экокожа. В&nbsp;шоуруме образцы можно потрогать и&nbsp;сравнить при дневном свете.</p><p class="mp-link"><a href="/tkani">Вся палитра тканей</a></p><p class="mp-link"><a href="/shourum">Шоурум в&nbsp;Алматы</a></p>${artLink('tkani')}`,
   `<ul class="mp-fab" role="list">${FAB.map((f) => `<li><a href="/#fabric-${f.id}-${f.n}"><img src="/${esc(f.src450 || f.src900)}" width="600" height="600" alt="Ткань: ${esc(f.kind)}, ${esc(f.name.toLowerCase())}" loading="lazy" decoding="async"><span>${esc(f.name)}<small>${esc(f.kind)}</small></span></a></li>`).join('')}</ul>`)}
 
 ${sec('atelier', 'Сделано в&nbsp;Алматы', `<p>Каждую модель шьём в&nbsp;своём ателье&nbsp;— от&nbsp;первого эскиза до&nbsp;последнего стежка.</p><p class="mp-link"><a href="/#atelier">Подробнее об&nbsp;ателье</a></p>`,
@@ -182,7 +182,7 @@ const cAcc = (t, body) => `<details class="mp-acc"><summary>${t}<span class="mp-
 const cSec = (id, h, text, inner = '') => `<section class="mp-sec" id="${id}" aria-labelledby="${id}-t"><div class="mp-sec__in"><h2 class="mp-sec__t" id="${id}-t">${h}</h2>${text ? `<div class="mp-sec__p">${text}</div>` : ''}</div>${inner}</section>`;
 const studio = (x) => x.photos.find((q) => q.studio && !q.scene) || x.photos[0];
 const FOOT = `<footer class="mp-foot"><p><a href="/">RICCA DESIGNS</a> · Ателье мягкой мебели</p><p>Алматы, ул.&nbsp;Алишера Навои,&nbsp;208/2 · <a href="tel:+77079550808">+7&nbsp;(707)&nbsp;955-08-08</a></p><p class="mp-copy">© 2026 RICCA DESIGNS. Фотографии, тексты, 3D-модели и&nbsp;чертежи принадлежат RICCA DESIGNS. Копирование и&nbsp;использование без письменного разрешения строго запрещены.</p></footer>`;
-const FABSEC = cSec('fabric', 'Ткань', `<p>Велюр, букле, шенилл и&nbsp;экокожа. В&nbsp;шоуруме образцы можно потрогать и&nbsp;сравнить при дневном свете.</p><p class="mp-link"><a href="/tkani">Вся палитра тканей</a></p>${artLink('tkani')}`,
+const FABSEC = cSec('fabric', 'Ткань', `<p>Велюр, букле, шенилл и&nbsp;экокожа. В&nbsp;шоуруме образцы можно потрогать и&nbsp;сравнить при дневном свете.</p><p class="mp-link"><a href="/tkani">Вся палитра тканей</a></p><p class="mp-link"><a href="/shourum">Шоурум в&nbsp;Алматы</a></p>${artLink('tkani')}`,
   `<ul class="mp-fab" role="list">${FAB.map((f) => `<li><a href="/#fabric-${f.id}-${f.n}"><img src="/${esc(f.src450 || f.src900)}" width="600" height="600" alt="Ткань: ${esc(f.kind)}, ${esc(f.name.toLowerCase())}" loading="lazy" decoding="async"><span>${esc(f.name)}<small>${esc(f.kind)}</small></span></a></li>`).join('')}</ul>`);
 const ATLSEC = cSec('atelier', 'Сделано в&nbsp;Алматы', `<p>Каждую модель шьём в&nbsp;своём ателье&nbsp;— от&nbsp;первого эскиза до&nbsp;последнего стежка.</p><p class="mp-link"><a href="/#atelier">Подробнее об&nbsp;ателье</a></p>`,
   `<ol class="mp-atl" role="list">${ATL.map(([n, h, t, s]) => `<li><figure class="mp-ph"><img src="/${s}" width="1000" height="1250" alt="" loading="lazy" decoding="async"></figure><p class="mp-atl__n">${n}</p><h3>${h}</h3><p>${t}</p></li>`).join('')}</ol>`);
@@ -213,7 +213,8 @@ function catPage(c) {
   const about = cSec('about', esc(c.about_h), c.intro.map((p) => `<p>${nb(p)}</p>`).join('')
     + (kids.length ? kids.map((x) => `<p class="mp-link"><a href="/${x.slug}">${esc(x.h1)}</a></p>`).join('') : '')
     + artLink(c.slug)
-    + (c.cfg ? `<p class="mp-link"><a href="/configurator.html#cfg=v1~t.${c.cfg}">Собрать в&nbsp;3D-конструкторе</a></p>` : `<p class="mp-link"><a href="/configurator.html">Примерить ткань в&nbsp;3D</a></p>`));
+    + (c.cfg ? `<p class="mp-link"><a href="/configurator.html#cfg=v1~t.${c.cfg}">Собрать в&nbsp;3D-конструкторе</a></p>` : `<p class="mp-link"><a href="/configurator.html">Примерить ткань в&nbsp;3D</a></p>`)
+    + (c.cat === 'fabrics' ? '<p class="mp-link"><a href="/shourum">Шоурум в&nbsp;Алматы</a></p>' : ''));   // 2 декабря: страница шоурума (tools/extra-pages.mjs)
   const interest = c.cat === 'sofas' ? 'sofa' : c.cat === 'beds' ? 'bed' : 'other';
   return `<!doctype html>
 <html lang="ru" translate="no">

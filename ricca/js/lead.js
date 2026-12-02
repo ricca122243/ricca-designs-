@@ -164,12 +164,15 @@
     fab.setAttribute('aria-label', tr('Написать в WhatsApp')); fab.innerHTML = WA_ICO;
     if (document.querySelector('#bar-wa')) fab.classList.add('lead-fab--cfg');   // конструктор: на телефоне внизу своя панель с «В WhatsApp»
     document.body.appendChild(fab);
-    /* не закрываем собой форму: пока она на экране или открыта клавиатура — кнопка уходит */
+    /* не закрываем собой форму: пока она на экране или открыта клавиатура — кнопка уходит.
+       [data-fab-off] — свои кнопки WhatsApp страницы (на /shourum — первый экран): пока они на экране, кнопка тоже уходит —
+       один WhatsApp на экран (DESIGN.md 4.8), и на 390 × 700 она не встаёт на «Записаться на визит». Нет атрибута — всё как прежде */
     const hide = new Set();
     const sync = () => fab.classList.toggle('is-off', hide.size > 0);
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((es) => { es.forEach((x) => (x.isIntersecting ? hide.add(x.target) : hide.delete(x.target))); sync(); }, { threshold: 0.15 });
-      document.querySelectorAll('.lead').forEach((el) => io.observe(el));
+      document.querySelectorAll('.lead, [data-fab-off]').forEach((el) => io.observe(el));
+      if (document.querySelector('[data-fab-off]')) fab.classList.add('is-off');   // до первого ответа наблюдателя — не мигнуть поверх этих кнопок
     }
     document.addEventListener('focusin', (e) => { if (e.target.matches('input, textarea, select')) { hide.add('kbd'); sync(); } });
     document.addEventListener('focusout', () => { hide.delete('kbd'); sync(); });

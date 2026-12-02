@@ -874,7 +874,7 @@
         }).join('')
         + '</section>').join('')}</div>`
         + `<div class="fl__end"><p class="fl__end-line">${typo(tr('Больше 200 коллекций и 5000 цветов — вживую в шоуруме на Навои, 208/2.'))}</p>`
-        + `<div class="fl__end-btns"><a class="btn btn--fill" href="#showroom" data-to-showroom>${tr('Подобрать ткань в&nbsp;шоуруме')}</a>`
+        + `<div class="fl__end-btns"><a class="btn btn--fill" href="${window.RICCA_LANG === 'en' ? '#showroom' : '/shourum'}" data-to-showroom>${tr('Подобрать ткань в&nbsp;шоуруме')}</a>`
         + `<a class="btn btn--line" href="${esc(waUrl(CONFIG.msg.fabrics))}" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>${tr('Помогите подобрать ткань')}${tr('<span class="sr-only"> (откроется в&nbsp;WhatsApp)</span>')}</a></div></div>`;
       content.append(fcLive);
       if (foot) foot.hidden = true;
@@ -1832,12 +1832,20 @@
     const wk = e.target.closest('[data-work]');
     if (wk && wk.hasAttribute('data-page')) return;   // карточка модели — обычный переход на страницу модели
     if (wk && WORK.has(wk.dataset.work)) { e.preventDefault(); R.workN = +wk.dataset.workN || 0; R.go(`#work-${wk.dataset.work}`, wk); return; }
-    // «Подобрать ткань в шоуруме» (экран «Ткани»): окна закрыть, к разделу «Шоурум»
+    /* «Шоурум» в шапке и меню, «Подобрать ткань в шоуруме» (экран «Ткани»): 2 декабря («План SEO») у ссылок настоящий адрес /shourum —
+       по нему ходит поисковик, а новая вкладка (Ctrl/⌘) открывает страницу. Посетитель главной, как и раньше, попадает к разделу «Шоурум»:
+       меню закрывается; окон нет — обычный переход к #showroom (как прежняя ссылка, «назад» возвращает); из окна — окна закрыть, раздел в начало экрана */
     const ts = e.target.closest('[data-to-showroom]');
     if (ts) {
       e.preventDefault();
-      R.replace('#showroom'); PD.close(false); View.close(false);
+      if (menu.open) { clearTimeout(menu._hideT); menu.classList.remove('is-in'); menu.close(); lock(); }
       const el = document.getElementById('showroom');
+      if (!$('dialog[open]')) {
+        if (location.hash !== '#showroom') location.hash = 'showroom';
+        else if (el) el.scrollIntoView({ block: 'start' });
+        return;
+      }
+      R.replace('#showroom'); PD.close(false); LB.close(false); View.close(false);
       if (el) requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
       return;
     }
