@@ -293,6 +293,7 @@ window.RICCA_FABRIC_LIBRARY = {
           "kind": "микровелюр",
           "facts": [
             "190 000 циклов",
+            "650 г/м.п.",
             "ширина 140 см"
           ],
           "texture": "img/fabrics/official/torrens-plain/01-1200.webp",
@@ -403,6 +404,7 @@ window.RICCA_FABRIC_LIBRARY = {
           "kind": "микровелюр с муаром",
           "facts": [
             "190 000 циклов",
+            "650 г/м.п.",
             "ширина 140 см"
           ],
           "texture": "img/fabrics/official/torrens/01-1200.webp",
@@ -513,7 +515,7 @@ window.RICCA_FABRIC_LIBRARY = {
           "kind": "велюр",
           "facts": [
             "75 000 циклов",
-            "440 г/м²",
+            "427 г/м²",
             "ширина 142 см"
           ],
           "texture": "img/fabrics/official/eclipse/100-1200.webp",

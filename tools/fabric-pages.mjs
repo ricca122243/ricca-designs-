@@ -53,13 +53,14 @@ const STYLE = `/* Палитра ткани (tools/fabric-pages.mjs). Образ
 .fp-nav small { font-size: 11px; letter-spacing: 0; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .fp-nav a:active { background: var(--mist); }
 .fp-tblw { margin: 36px 0 0; padding: 0 var(--g); overflow-x: auto; -webkit-overflow-scrolling: touch; }
-.fp-tbl { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 13px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.fp-tbl { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.4; font-variant-numeric: tabular-nums; }
 .fp-tbl th, .fp-tbl td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .fp-tbl thead th { font: 500 11px/1.3 var(--sans); letter-spacing: .08em; color: var(--ink-2); }
 .fp-tbl tbody th { font-weight: 500; white-space: nowrap; }
 .fp-tbl tbody th small { display: block; margin-top: 2px; font-size: 11px; font-weight: 400; color: var(--ink-2); }
 .fp-tbl tbody th a { text-decoration: none; }
 .fp-tbl td { white-space: nowrap; }
+@media (max-width: 599px) { .fp-tbl tbody th { white-space: normal; } .fp-tbl th, .fp-tbl td { padding-right: 8px; } }
 .fp-note { margin-top: 16px; max-width: 60ch; font-size: 12px; line-height: 1.55; color: var(--ink-2); }
 .fp-kind { margin: -12px 0 18px; font-size: 13px; color: var(--ink-2); }
 .fp-facts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 20px; margin: 24px 0 0; }
@@ -93,7 +94,9 @@ const STYLE = `/* Палитра ткани (tools/fabric-pages.mjs). Образ
 .fp-box__ph img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .fp-box[open] .fp-box__ph img { animation: fp-in .3s var(--ease); }
 @keyframes fp-in { from { opacity: .4; } to { opacity: 1; } }
-@media (min-width: 600px) { .fp-sw { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fp-w { display: none; }
+.fp-tbl th:last-child, .fp-tbl td:last-child { padding-right: 0; text-align: right; }
+@media (min-width: 600px) { .fp-sw { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fp-w { display: table-cell; } }
 @media (min-width: 960px) {
   .fp-sw { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 12px; margin-top: 0; padding: 0 var(--g) 0 0; }
   .fp-tblw { padding: 0 var(--g) 0 0; margin-top: 0; }
@@ -216,7 +219,7 @@ function build(P) {
   const val = (id, re) => { const f = fact(id, re); return f ? nb(f.value) : '—'; };
   const num = (id, re) => { const f = fact(id, re); const m = f && f.value.match(/\d[\d\s\u00a0]*\d|\d/); return m ? m[0].replace(/[\s\u00a0]/g, '').replace(/\B(?=(\d{3})+$)/g, '&nbsp;') : '—'; };
   const compare = P.compare ? `<section class="mp-sec" id="compare" aria-labelledby="compare-t"><div class="mp-sec__in"><h2 class="mp-sec__t" id="compare-t">Сравнить коллекции</h2><div class="mp-sec__p"><p>${nb('Главные цифры рядом: чем больше циклов истирания, тем дольше ткань сохраняет вид.')}</p><p class="fp-note">${nb('Износостойкость — сколько циклов истирания по методу Мартиндейла ткань выдержала в испытании. Плотность — вес погонного метра (г/м.п.) или квадратного метра (г/м²), как указано в характеристиках коллекции.')}</p></div></div>
-<div class="fp-tblw"><table class="fp-tbl"><thead><tr><th scope="col">Коллекция</th><th scope="col">Циклов истирания</th><th scope="col">Плотность</th><th scope="col">Ширина</th><th scope="col">Цветов</th></tr></thead><tbody>${cols.map((c) => `<tr><th scope="row"><a href="#${esc(c.id)}">${esc(c.title)}</a><small>${nb(kindOf(c))}</small></th><td>${num(c.id, /износ|истира/i)}</td><td>${val(c.id, /плотн|вес/i)}</td><td>${val(c.id, /ширин/i)}</td><td>${c.colours.length}</td></tr>`).join('')}</tbody></table></div></section>` : '';
+<div class="fp-tblw"><table class="fp-tbl"><thead><tr><th scope="col">Коллекция</th><th scope="col">Циклов истирания</th><th scope="col">Плотность</th><th scope="col" class="fp-w">Ширина</th><th scope="col">Цветов</th></tr></thead><tbody>${cols.map((c) => `<tr><th scope="row"><a href="#${esc(c.id)}">${esc(c.title)}</a><small>${nb(kindOf(c))}</small></th><td>${num(c.id, /износ|истира/i)}</td><td>${val(c.id, /плотн|вес/i)}</td><td class="fp-w">${val(c.id, /ширин/i)}</td><td>${c.colours.length}</td></tr>`).join('')}</tbody></table></div></section>` : '';
   const lead = `<section class="mp-ask mp-ask--lead" id="write" aria-labelledby="ask-t" data-page-name="${esc(P.lead.page_name)}">
   <h2 class="mp-ask__t" id="ask-t">Подобрать ткань</h2>
   <p class="mp-ask__p">${nb(P.lead.cta)}</p>
