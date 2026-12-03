@@ -1,0 +1,357 @@
+{
+ "id": "crush",
+ "title": "CRUSH",
+ "supplier": "No Frames",
+ "kind": "микровелюр с мятым ворсом («мрамор»)",
+ "source_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/",
+ "specs": {
+  "composition": "100% Полиэстер",
+  "martindale": 90000,
+  "weight": "500 г/м.п.",
+  "width": "142 см",
+  "country": "Китай",
+  "care": "ручная стирка до 30 °C; не отбеливать; не сушить в барабане; гладить при средней температуре (до 110 °C); химчистка (P); пылесосом не чистить",
+  "other": [
+   "Антибактериальность: да",
+   "Устойчивость к износу (трению): 4,5",
+   "Устойчивость к свету: 5",
+   "Устойчивость к химчистке: 5",
+   "Ткани дружелюбные к питомцам, с лёгкой чисткой",
+   "Ворс замят в разных направлениях («мятый», «морозный» эффект) — рисунок на каждом отрезе свой"
+  ]
+ },
+ "colours": [
+  {
+   "code": "37",
+   "name": "Crush 37",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/crush-col-37/",
+   "image_url": "https://no-frames.ru/images/detailed/33/%D0%9A%D1%80%D0%B0%D1%88_37_%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82.jpg",
+   "file": "img/37.jpg",
+   "w": 1340,
+   "h": 893
+  },
+  {
+   "code": "36",
+   "name": "Crush 36",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/crush-col-36/",
+   "image_url": "https://no-frames.ru/images/detailed/33/%D0%9A%D1%80%D0%B0%D1%88_36_%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82.jpg",
+   "file": "img/36.jpg",
+   "w": 1340,
+   "h": 893
+  },
+  {
+   "code": "34",
+   "name": "Crush 34",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/crush-col-34/",
+   "image_url": "https://no-frames.ru/images/detailed/33/%D0%9A%D1%80%D0%B0%D1%88_34_%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82.jpg",
+   "file": "img/34.jpg",
+   "w": 1340,
+   "h": 893
+  },
+  {
+   "code": "33",
+   "name": "Crush 33",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/crush-col-33/",
+   "image_url": "https://no-frames.ru/images/detailed/33/%D0%9A%D1%80%D0%B0%D1%88_33_%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82.jpg",
+   "file": "img/33.jpg",
+   "w": 1340,
+   "h": 893
+  },
+  {
+   "code": "32",
+   "name": "Crush 32",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/crush-col-32/",
+   "image_url": "https://no-frames.ru/images/detailed/33/%D0%9A%D1%80%D0%B0%D1%88_32_%D1%81%D0%BA%D0%BB%D0%B0%D0%B4%D0%BA%D0%B0.jpg",
+   "file": "img/32.jpg",
+   "w": 1340,
+   "h": 893
+  },
+  {
+   "code": "31",
+   "name": "Crush 31",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/crush-col-31/",
+   "image_url": "https://no-frames.ru/images/detailed/25/31.jpg",
+   "file": "img/31.jpg",
+   "w": 1079,
+   "h": 771
+  },
+  {
+   "code": "30",
+   "name": "Crush 30",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/crush-col-30/",
+   "image_url": "https://no-frames.ru/images/detailed/33/%D0%9A%D1%80%D0%B0%D1%88_30_%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82.jpg",
+   "file": "img/30.jpg",
+   "w": 1340,
+   "h": 893
+  },
+  {
+   "code": "29",
+   "name": "Crush 29",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/crush-col-29/",
+   "image_url": "https://no-frames.ru/images/detailed/33/%D0%9A%D1%80%D0%B0%D1%88_29_%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82.jpg",
+   "file": "img/29.jpg",
+   "w": 1340,
+   "h": 893
+  },
+  {
+   "code": "28",
+   "name": "Crush 28",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/crush-col-28/",
+   "image_url": "https://no-frames.ru/images/detailed/33/%D0%9A%D1%80%D0%B0%D1%88_28_%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82.jpg",
+   "file": "img/28.jpg",
+   "w": 1340,
+   "h": 893
+  },
+  {
+   "code": "24",
+   "name": "Crush 24",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/crush-col-24/",
+   "image_url": "https://no-frames.ru/images/detailed/33/%D0%9A%D1%80%D0%B0%D1%88_24_%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82.jpg",
+   "file": "img/24.jpg",
+   "w": 1340,
+   "h": 893
+  },
+  {
+   "code": "22",
+   "name": "Crush 22",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/crush-col-22/",
+   "image_url": "https://no-frames.ru/images/detailed/33/%D0%9A%D1%80%D0%B0%D1%88_22_%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82.jpg",
+   "file": "img/22.jpg",
+   "w": 1340,
+   "h": 893
+  },
+  {
+   "code": "21",
+   "name": "Crush 21",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/crush-col-21/",
+   "image_url": "https://no-frames.ru/images/detailed/33/%D0%9A%D1%80%D0%B0%D1%88_21_%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82.jpg",
+   "file": "img/21.jpg",
+   "w": 1340,
+   "h": 893
+  },
+  {
+   "code": "20",
+   "name": "Crush 20",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/crush-col-20/",
+   "image_url": "https://no-frames.ru/images/detailed/33/%D0%9A%D1%80%D0%B0%D1%88_20_%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82.jpg",
+   "file": "img/20.jpg",
+   "w": 1340,
+   "h": 893
+  },
+  {
+   "code": "19",
+   "name": "Crush 19",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/crush-col-19/",
+   "image_url": "https://no-frames.ru/images/detailed/33/%D0%9A%D1%80%D0%B0%D1%88_19_%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82.jpg",
+   "file": "img/19.jpg",
+   "w": 1340,
+   "h": 893
+  },
+  {
+   "code": "18",
+   "name": "Crush 18",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/crush-col-18/",
+   "image_url": "https://no-frames.ru/images/detailed/23/18-1.jpg",
+   "file": "img/18.jpg",
+   "w": 1079,
+   "h": 771,
+   "folded": true
+  },
+  {
+   "code": "06",
+   "name": "Crush 06",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/mikrovelyur-bezhevyy-crush-col-06/",
+   "image_url": "https://no-frames.ru/images/detailed/24/Grush_col.06.jpg",
+   "file": "img/06.jpg",
+   "w": 1080,
+   "h": 720
+  },
+  {
+   "code": "01",
+   "name": "Crush 01",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/mikrovelyur-belyy-crush-col-01/",
+   "image_url": "https://no-frames.ru/images/detailed/24/Grush_col.01.jpg",
+   "file": "img/01.jpg",
+   "w": 1080,
+   "h": 720
+  },
+  {
+   "code": "02",
+   "name": "Crush 02",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/mikrovelyur-bezhevyy-crush-col-02/",
+   "image_url": "https://no-frames.ru/images/detailed/24/Grush_col.02.jpg",
+   "file": "img/02.jpg",
+   "w": 1080,
+   "h": 720
+  },
+  {
+   "code": "03",
+   "name": "Crush 03",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/mikrovelyur-rozovyy-crush-col-03/",
+   "image_url": "https://no-frames.ru/images/detailed/24/Grush_col.03.jpg",
+   "file": "img/03.jpg",
+   "w": 1080,
+   "h": 720
+  },
+  {
+   "code": "04",
+   "name": "Crush 04",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/mikrovelyur-fioletovyy-rozovyy-crush-col-04/",
+   "image_url": "https://no-frames.ru/images/detailed/24/Grush_col.04.jpg",
+   "file": "img/04.jpg",
+   "w": 1080,
+   "h": 720
+  },
+  {
+   "code": "05",
+   "name": "Crush 05",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/mikrovelyur-zheltyy-crush-col-05/",
+   "image_url": "https://no-frames.ru/images/detailed/24/Grush_col.05.jpg",
+   "file": "img/05.jpg",
+   "w": 1080,
+   "h": 720
+  },
+  {
+   "code": "07",
+   "name": "Crush 07",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/mikrovelyur-seryy-crush-col-07/",
+   "image_url": "https://no-frames.ru/images/detailed/24/Grush_col.07.jpg",
+   "file": "img/07.jpg",
+   "w": 1080,
+   "h": 720
+  },
+  {
+   "code": "08",
+   "name": "Crush 08",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/mikrovelyur-seryy-crush-col-08/",
+   "image_url": "https://no-frames.ru/images/detailed/24/Grush_col.08.jpg",
+   "file": "img/08.jpg",
+   "w": 1080,
+   "h": 720
+  },
+  {
+   "code": "09",
+   "name": "Crush 09",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/mikrovelyur-korichnevyy-crush-col-09/",
+   "image_url": "https://no-frames.ru/images/detailed/24/Grush_col.09.jpg",
+   "file": "img/09.jpg",
+   "w": 1080,
+   "h": 720
+  },
+  {
+   "code": "11",
+   "name": "Crush 11",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/mikrovelyur-izumrudnyy-zelenyy-crush-col-11/",
+   "image_url": "https://no-frames.ru/images/detailed/24/Grush_col.11.jpg",
+   "file": "img/11.jpg",
+   "w": 1080,
+   "h": 720
+  },
+  {
+   "code": "12",
+   "name": "Crush 12",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/mikrovelyur-izumrudnyy-crush-col-12/",
+   "image_url": "https://no-frames.ru/images/detailed/24/Grush_col.12.jpg",
+   "file": "img/12.jpg",
+   "w": 1080,
+   "h": 720
+  },
+  {
+   "code": "13",
+   "name": "Crush 13",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/mikrovelyur-goluboy-crush-col-13/",
+   "image_url": "https://no-frames.ru/images/detailed/24/Grush_col.13.jpg",
+   "file": "img/13.jpg",
+   "w": 1080,
+   "h": 720
+  },
+  {
+   "code": "14",
+   "name": "Crush 14",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/mikrovelyur-goluboy-crush-col-14/",
+   "image_url": "https://no-frames.ru/images/detailed/24/Grush_col.14.jpg",
+   "file": "img/14.jpg",
+   "w": 1080,
+   "h": 720
+  },
+  {
+   "code": "15",
+   "name": "Crush 15",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/mikrovelyur-siniy-crush-col-15/",
+   "image_url": "https://no-frames.ru/images/detailed/24/Grush_col.15.jpg",
+   "file": "img/15.jpg",
+   "w": 1080,
+   "h": 720
+  },
+  {
+   "code": "16",
+   "name": "Crush 16",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/mikrovelyur-rozovyy-crush-col-16/",
+   "image_url": "https://no-frames.ru/images/detailed/24/Grush_col.16.jpg",
+   "file": "img/16.jpg",
+   "w": 1080,
+   "h": 720
+  },
+  {
+   "code": "17",
+   "name": "Crush 17",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/mikrovelyur-chernyy-crush-col-17/",
+   "image_url": "https://no-frames.ru/images/detailed/24/Grush_col.17.jpg",
+   "file": "img/17.jpg",
+   "w": 1080,
+   "h": 720
+  },
+  {
+   "code": "23",
+   "name": "Crush 23",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/crush-col-23/",
+   "image_url": "https://no-frames.ru/images/detailed/25/23_qqi8-np.jpg",
+   "file": "img/23.jpg",
+   "w": 560,
+   "h": 400,
+   "listed": false
+  },
+  {
+   "code": "25",
+   "name": "Crush 25",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/crush-col-25/",
+   "image_url": "https://no-frames.ru/images/detailed/33/%D0%9A%D1%80%D0%B0%D1%88_25_%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82.jpg",
+   "file": "img/25.jpg",
+   "w": 1340,
+   "h": 893,
+   "listed": false
+  },
+  {
+   "code": "27",
+   "name": "Crush 27",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/crush-col-27/",
+   "image_url": "https://no-frames.ru/images/detailed/33/%D0%9A%D1%80%D0%B0%D1%88_27_%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82.jpg",
+   "file": "img/27.jpg",
+   "w": 1340,
+   "h": 893,
+   "listed": false
+  },
+  {
+   "code": "35",
+   "name": "Crush 35",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/crush-col-35/",
+   "image_url": "https://no-frames.ru/images/detailed/25/35_t18s-wx.jpg",
+   "file": "img/35.jpg",
+   "w": 560,
+   "h": 400,
+   "listed": false
+  },
+  {
+   "code": "38",
+   "name": "Crush 38",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/tkan-mikrovelyur/krash-crush/crush-col-38/",
+   "image_url": "https://no-frames.ru/images/detailed/25/38_rxbl-fz.jpg",
+   "file": "img/38.jpg",
+   "w": 560,
+   "h": 400,
+   "listed": false
+  }
+ ],
+ "notes": "Эта вешалка — тёмная половина каталога Crush (синие, бирюзовые, зелёные, оливковый, чёрный, баклажан, красный, розовые). Вторая вешалка — mramornyy-svetlyy. Коллекция «КРАШ / Crush» поставщика No Frames (no-frames.ru), раздел «Микровелюр». Вешалки без названия — только ярлык NOFRAMES (QR-код на светлой вешалке на фото не читается — смазан; QR, который читается на фото dve-veshalki-temnaya-i-svetlaya.jpg и dve-veshalki.jpg, принадлежит соседней вешалке Graff), бирки с характеристиками нет. Опознание: в разделе сайта «Каталоги» есть товар «Каталог из коллекции КРАШ (Crush)» (https://no-frames.ru/katalog/mebelnye-tkani/katalogi/katalog-iz-kollekcii-crush/) — это и есть образцы-вешалки; на его фото (Crush_2.jpg, Crush_3.jpg) ДВЕ вешалки NOFRAMES: светлая (кремовые, бежевые, серые, серо-голубые) и тёмная (синие, бирюзовые, зелёные, оливковый, чёрный, баклажан, красный, розовый). Обе совпадают с вешалками владельца по набору цветов и по фактуре: ворс замят пятнами («мрамор»). Других тканей с мятым ворсом у No Frames нет (проверены разделы «Микровелюр», «Велюр», «Замша»). Поэтому «мраморный без названия» (тёмная) и «мраморный светлый» — ОДНА коллекция Crush: в обоих meta.json один и тот же полный список цветов. На сайте нужна одна карточка коллекции, а не две. На сайте 36 цветов: номера 01–38, страниц 10 и 26 нет (404, ни в листинге, ни в поиске сайта) — видимо, сняты. В листинге коллекции 31 цвет (плитки 36, 34, 09, 11 показаны обесцвеченными, но они в листинге есть). Порядок — как в листинге коллекции (сортировка по умолчанию), а не по номерам. Цвета 23, 25, 27, 35, 38 в листинг коллекции не выведены, страницы открываются только по прямому адресу; добавлены в конец с пометкой \"listed\": false — решить, показывать ли их. Статус: 23, 25, 27, 35, 38 — «Предзаказ» (товар помечен как отсутствующий); остальные, включая 09, 11, 34, 36, — «В наличии». Фото: у каждого цвета два фото — складка и плоский образец; взят плоский образец. Исключения: цвет 18 — второе фото карточки (https://no-frames.ru/images/detailed/25/18.jpg) побайтно совпадает с фото замши Graff 18 (бордовая гладкая замша) — ошибка сайта, ткань не та; взята складка 18-1.jpg, \"folded\": true. Цвет 32 — на сайте перепутаны имена файлов: «Краш_32_квадрат.jpg» на деле складка, а «Краш_32_складка.jpg» — плоский образец; взят плоский (файл с именем «складка»). Размеры разные: 01–09, 11–17 — 1080×720; 19–22, 24, 25, 27–30, 32–34, 36, 37 — 1340×893; 18 и 31 — 1079×771; 23, 35, 38 — только 560×400 (мелкие). Водяных знаков и надписей нет. Цвет 09: в адресе страницы «korichnevyy» (коричневый), в поле «Цвет» — «Серый»; на фото серо-коричневый. Цвет 11: в адресе «izumrudnyy-zelenyy», поле «Цвет» — «Зеленый»; на фото шалфейно-зелёный. Характеристики — из карточек и тех. документа, приложенного к карточкам (crush_техн.док.doc): микровелюр, 100% PL, ширина 142 см, 500 г/м.п., Martindale 90 000, цветостойкость 4,5/5/5; совпадают. У старых карточек (04, 05, 07, 08, 09, 11, 12–17) нет строки «Тип технологичности» — у остальных «дружелюбные к питомцам, лёгкая чистка». Уход — по тех. документу: ручная стирка до 30 °C; химчистка обычными средствами (перхлорэтилен или углеводороды); отбеливатель запрещён; сушка в барабане запрещена; гладить при средней температуре (max 110 °C); «ВНИМАНИЕ!!! Чистка вакуумным пылесосом запрещена!». На сайте во вкладке «Уход» только пиктограммы. Цвета без названий, только номера; товар называется «Ткань мебельная \"КРАШ\" (Crush) 37» (name = латинское название + номер). Проверка (верификатор): первоначальный разбор листинга пропустил обесцвеченные плитки — не хватало цветов 09 и 11 (добавлены, фото скачаны), а 34 и 36 были ошибочно помечены listed:false; исправлено, было 34 цвета — стало 36.",
+ "hanger_id": "mramornyy-bez-nazvaniya"
+}

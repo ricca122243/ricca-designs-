@@ -2519,6 +2519,586 @@ window.RICCA_FABRIC_LIBRARY = {
               "hex": "#101018"
             }
           ]
+        },
+        {
+          "id": "teddy",
+          "title": "TEDDY",
+          "kind": "бархат",
+          "facts": [
+            "100 000 циклов",
+            "430 ± 20 г/м²",
+            "ширина 142 см"
+          ],
+          "texture": "img/fabrics/official/teddy/01-1200.webp",
+          "colours": [
+            {
+              "name": "№ 01",
+              "src900": "img/fabrics/official/teddy/01-1200.webp",
+              "src450": "img/fabrics/official/teddy/01-600.webp",
+              "src240": "img/fabrics/official/teddy/01-160.webp",
+              "hex": "#f2f3ec",
+              "plain3d": true
+            },
+            {
+              "name": "№ 03",
+              "src900": "img/fabrics/official/teddy/03-1200.webp",
+              "src450": "img/fabrics/official/teddy/03-600.webp",
+              "src240": "img/fabrics/official/teddy/03-160.webp",
+              "hex": "#e7e7d4",
+              "plain3d": true
+            },
+            {
+              "name": "№ 04",
+              "src900": "img/fabrics/official/teddy/04-1200.webp",
+              "src450": "img/fabrics/official/teddy/04-600.webp",
+              "src240": "img/fabrics/official/teddy/04-160.webp",
+              "hex": "#d8d3b8",
+              "plain3d": true
+            },
+            {
+              "name": "№ 05",
+              "src900": "img/fabrics/official/teddy/05-1200.webp",
+              "src450": "img/fabrics/official/teddy/05-600.webp",
+              "src240": "img/fabrics/official/teddy/05-160.webp",
+              "hex": "#dad8c9",
+              "plain3d": true
+            },
+            {
+              "name": "№ 07",
+              "src900": "img/fabrics/official/teddy/07-1200.webp",
+              "src450": "img/fabrics/official/teddy/07-600.webp",
+              "src240": "img/fabrics/official/teddy/07-160.webp",
+              "hex": "#a39379",
+              "plain3d": true
+            },
+            {
+              "name": "№ 08",
+              "src900": "img/fabrics/official/teddy/08-1200.webp",
+              "src450": "img/fabrics/official/teddy/08-600.webp",
+              "src240": "img/fabrics/official/teddy/08-160.webp",
+              "hex": "#e3cfb2",
+              "plain3d": true
+            },
+            {
+              "name": "№ 09",
+              "src900": "img/fabrics/official/teddy/09-1200.webp",
+              "src450": "img/fabrics/official/teddy/09-600.webp",
+              "src240": "img/fabrics/official/teddy/09-160.webp",
+              "hex": "#dcc2a6",
+              "plain3d": true
+            },
+            {
+              "name": "№ 10",
+              "src900": "img/fabrics/official/teddy/10-1200.webp",
+              "src450": "img/fabrics/official/teddy/10-600.webp",
+              "src240": "img/fabrics/official/teddy/10-160.webp",
+              "hex": "#ae8f67",
+              "plain3d": true
+            },
+            {
+              "name": "№ 11",
+              "src900": "img/fabrics/official/teddy/11-1200.webp",
+              "src450": "img/fabrics/official/teddy/11-600.webp",
+              "src240": "img/fabrics/official/teddy/11-160.webp",
+              "hex": "#c7a954",
+              "plain3d": true
+            },
+            {
+              "name": "№ 14",
+              "src900": "img/fabrics/official/teddy/14-1200.webp",
+              "src450": "img/fabrics/official/teddy/14-600.webp",
+              "src240": "img/fabrics/official/teddy/14-160.webp",
+              "hex": "#8e7b6b",
+              "plain3d": true
+            },
+            {
+              "name": "№ 15",
+              "src900": "img/fabrics/official/teddy/15-1200.webp",
+              "src450": "img/fabrics/official/teddy/15-600.webp",
+              "src240": "img/fabrics/official/teddy/15-160.webp",
+              "hex": "#483425",
+              "plain3d": true
+            },
+            {
+              "name": "№ 16",
+              "src900": "img/fabrics/official/teddy/16-1200.webp",
+              "src450": "img/fabrics/official/teddy/16-600.webp",
+              "src240": "img/fabrics/official/teddy/16-160.webp",
+              "hex": "#3a312d",
+              "plain3d": true
+            },
+            {
+              "name": "№ 17",
+              "src900": "img/fabrics/official/teddy/17-1200.webp",
+              "src450": "img/fabrics/official/teddy/17-600.webp",
+              "src240": "img/fabrics/official/teddy/17-160.webp",
+              "hex": "#63717c",
+              "plain3d": true
+            },
+            {
+              "name": "№ 18",
+              "src900": "img/fabrics/official/teddy/18-1200.webp",
+              "src450": "img/fabrics/official/teddy/18-600.webp",
+              "src240": "img/fabrics/official/teddy/18-160.webp",
+              "hex": "#49545a",
+              "plain3d": true
+            },
+            {
+              "name": "№ 20",
+              "src900": "img/fabrics/official/teddy/20-1200.webp",
+              "src450": "img/fabrics/official/teddy/20-600.webp",
+              "src240": "img/fabrics/official/teddy/20-160.webp",
+              "hex": "#333333",
+              "plain3d": true
+            },
+            {
+              "name": "№ 21",
+              "src900": "img/fabrics/official/teddy/21-1200.webp",
+              "src450": "img/fabrics/official/teddy/21-600.webp",
+              "src240": "img/fabrics/official/teddy/21-160.webp",
+              "hex": "#202020",
+              "plain3d": true
+            },
+            {
+              "name": "№ 22",
+              "src900": "img/fabrics/official/teddy/22-1200.webp",
+              "src450": "img/fabrics/official/teddy/22-600.webp",
+              "src240": "img/fabrics/official/teddy/22-160.webp",
+              "hex": "#bcbfbc",
+              "plain3d": true
+            },
+            {
+              "name": "№ 23",
+              "src900": "img/fabrics/official/teddy/23-1200.webp",
+              "src450": "img/fabrics/official/teddy/23-600.webp",
+              "src240": "img/fabrics/official/teddy/23-160.webp",
+              "hex": "#c6c9c1",
+              "plain3d": true
+            },
+            {
+              "name": "№ 24",
+              "src900": "img/fabrics/official/teddy/24-1200.webp",
+              "src450": "img/fabrics/official/teddy/24-600.webp",
+              "src240": "img/fabrics/official/teddy/24-160.webp",
+              "hex": "#a5a7a2",
+              "plain3d": true
+            },
+            {
+              "name": "№ 26",
+              "src900": "img/fabrics/official/teddy/26-1200.webp",
+              "src450": "img/fabrics/official/teddy/26-600.webp",
+              "src240": "img/fabrics/official/teddy/26-160.webp",
+              "hex": "#d2aa9f",
+              "plain3d": true
+            },
+            {
+              "name": "№ 27",
+              "src900": "img/fabrics/official/teddy/27-1200.webp",
+              "src450": "img/fabrics/official/teddy/27-600.webp",
+              "src240": "img/fabrics/official/teddy/27-160.webp",
+              "hex": "#eedad6",
+              "plain3d": true
+            },
+            {
+              "name": "№ 28",
+              "src900": "img/fabrics/official/teddy/28-1200.webp",
+              "src450": "img/fabrics/official/teddy/28-600.webp",
+              "src240": "img/fabrics/official/teddy/28-160.webp",
+              "hex": "#d3f0f3",
+              "plain3d": true
+            },
+            {
+              "name": "№ 29",
+              "src900": "img/fabrics/official/teddy/29-1200.webp",
+              "src450": "img/fabrics/official/teddy/29-600.webp",
+              "src240": "img/fabrics/official/teddy/29-160.webp",
+              "hex": "#c5d0b8",
+              "plain3d": true
+            },
+            {
+              "name": "№ 35",
+              "src900": "img/fabrics/official/teddy/35-1200.webp",
+              "src450": "img/fabrics/official/teddy/35-600.webp",
+              "src240": "img/fabrics/official/teddy/35-160.webp",
+              "hex": "#93a050",
+              "plain3d": true
+            },
+            {
+              "name": "№ 133",
+              "src900": "img/fabrics/official/teddy/133-1200.webp",
+              "src450": "img/fabrics/official/teddy/133-600.webp",
+              "src240": "img/fabrics/official/teddy/133-160.webp",
+              "hex": "#178da4",
+              "plain3d": true
+            },
+            {
+              "name": "№ 626",
+              "src900": "img/fabrics/official/teddy/626-1200.webp",
+              "src450": "img/fabrics/official/teddy/626-600.webp",
+              "src240": "img/fabrics/official/teddy/626-160.webp",
+              "hex": "#085647",
+              "plain3d": true
+            },
+            {
+              "name": "№ 628",
+              "src900": "img/fabrics/official/teddy/628-1200.webp",
+              "src450": "img/fabrics/official/teddy/628-600.webp",
+              "src240": "img/fabrics/official/teddy/628-160.webp",
+              "hex": "#f1d018",
+              "plain3d": true
+            },
+            {
+              "name": "№ 633",
+              "src900": "img/fabrics/official/teddy/633-1200.webp",
+              "src450": "img/fabrics/official/teddy/633-600.webp",
+              "src240": "img/fabrics/official/teddy/633-160.webp",
+              "hex": "#9a7c7b",
+              "plain3d": true
+            },
+            {
+              "name": "№ 638",
+              "src900": "img/fabrics/official/teddy/638-1200.webp",
+              "src450": "img/fabrics/official/teddy/638-600.webp",
+              "src240": "img/fabrics/official/teddy/638-160.webp",
+              "hex": "#906995",
+              "plain3d": true
+            },
+            {
+              "name": "№ 640",
+              "src900": "img/fabrics/official/teddy/640-1200.webp",
+              "src450": "img/fabrics/official/teddy/640-600.webp",
+              "src240": "img/fabrics/official/teddy/640-160.webp",
+              "hex": "#5d2249",
+              "plain3d": true
+            },
+            {
+              "name": "№ 641",
+              "src900": "img/fabrics/official/teddy/641-1200.webp",
+              "src450": "img/fabrics/official/teddy/641-600.webp",
+              "src240": "img/fabrics/official/teddy/641-160.webp",
+              "hex": "#d34a91",
+              "plain3d": true
+            },
+            {
+              "name": "№ 643",
+              "src900": "img/fabrics/official/teddy/643-1200.webp",
+              "src450": "img/fabrics/official/teddy/643-600.webp",
+              "src240": "img/fabrics/official/teddy/643-160.webp",
+              "hex": "#a02349",
+              "plain3d": true
+            },
+            {
+              "name": "№ 644",
+              "src900": "img/fabrics/official/teddy/644-1200.webp",
+              "src450": "img/fabrics/official/teddy/644-600.webp",
+              "src240": "img/fabrics/official/teddy/644-160.webp",
+              "hex": "#961b30",
+              "plain3d": true
+            },
+            {
+              "name": "№ 646",
+              "src900": "img/fabrics/official/teddy/646-1200.webp",
+              "src450": "img/fabrics/official/teddy/646-600.webp",
+              "src240": "img/fabrics/official/teddy/646-160.webp",
+              "hex": "#581f2f",
+              "plain3d": true
+            },
+            {
+              "name": "№ 654",
+              "src900": "img/fabrics/official/teddy/654-1200.webp",
+              "src450": "img/fabrics/official/teddy/654-600.webp",
+              "src240": "img/fabrics/official/teddy/654-160.webp",
+              "hex": "#31bcb9",
+              "plain3d": true
+            },
+            {
+              "name": "№ 663",
+              "src900": "img/fabrics/official/teddy/663-1200.webp",
+              "src450": "img/fabrics/official/teddy/663-600.webp",
+              "src240": "img/fabrics/official/teddy/663-160.webp",
+              "hex": "#1c8394",
+              "plain3d": true
+            },
+            {
+              "name": "№ 666",
+              "src900": "img/fabrics/official/teddy/666-1200.webp",
+              "src450": "img/fabrics/official/teddy/666-600.webp",
+              "src240": "img/fabrics/official/teddy/666-160.webp",
+              "hex": "#042450",
+              "plain3d": true
+            },
+            {
+              "name": "№ 727",
+              "src900": "img/fabrics/official/teddy/727-1200.webp",
+              "src450": "img/fabrics/official/teddy/727-600.webp",
+              "src240": "img/fabrics/official/teddy/727-160.webp",
+              "hex": "#3f3331",
+              "plain3d": true
+            },
+            {
+              "name": "№ 731",
+              "src900": "img/fabrics/official/teddy/731-1200.webp",
+              "src450": "img/fabrics/official/teddy/731-600.webp",
+              "src240": "img/fabrics/official/teddy/731-160.webp",
+              "hex": "#af9179",
+              "plain3d": true
+            },
+            {
+              "name": "№ 818",
+              "src900": "img/fabrics/official/teddy/818-1200.webp",
+              "src450": "img/fabrics/official/teddy/818-600.webp",
+              "src240": "img/fabrics/official/teddy/818-160.webp",
+              "hex": "#d5e89b",
+              "plain3d": true
+            },
+            {
+              "name": "№ 826",
+              "src900": "img/fabrics/official/teddy/826-1200.webp",
+              "src450": "img/fabrics/official/teddy/826-600.webp",
+              "src240": "img/fabrics/official/teddy/826-160.webp",
+              "hex": "#52d8f0",
+              "plain3d": true
+            },
+            {
+              "name": "№ 833",
+              "src900": "img/fabrics/official/teddy/833-1200.webp",
+              "src450": "img/fabrics/official/teddy/833-600.webp",
+              "src240": "img/fabrics/official/teddy/833-160.webp",
+              "hex": "#fca1be",
+              "plain3d": true
+            }
+          ]
+        },
+        {
+          "id": "crush",
+          "title": "CRUSH",
+          "kind": "микровелюр с мятым ворсом («мрамор»)",
+          "facts": [
+            "90 000 циклов",
+            "500 г/м.п.",
+            "ширина 142 см"
+          ],
+          "texture": "img/fabrics/official/crush/01-1200.webp",
+          "colours": [
+            {
+              "name": "№ 01",
+              "src900": "img/fabrics/official/crush/01-1200.webp",
+              "src450": "img/fabrics/official/crush/01-600.webp",
+              "src240": "img/fabrics/official/crush/01-160.webp",
+              "hex": "#f3f3f3"
+            },
+            {
+              "name": "№ 02",
+              "src900": "img/fabrics/official/crush/02-1200.webp",
+              "src450": "img/fabrics/official/crush/02-600.webp",
+              "src240": "img/fabrics/official/crush/02-160.webp",
+              "hex": "#eae0dd"
+            },
+            {
+              "name": "№ 03",
+              "src900": "img/fabrics/official/crush/03-1200.webp",
+              "src450": "img/fabrics/official/crush/03-600.webp",
+              "src240": "img/fabrics/official/crush/03-160.webp",
+              "hex": "#d0c5c4"
+            },
+            {
+              "name": "№ 04",
+              "src900": "img/fabrics/official/crush/04-1200.webp",
+              "src450": "img/fabrics/official/crush/04-600.webp",
+              "src240": "img/fabrics/official/crush/04-160.webp",
+              "hex": "#d1c4c6"
+            },
+            {
+              "name": "№ 05",
+              "src900": "img/fabrics/official/crush/05-1200.webp",
+              "src450": "img/fabrics/official/crush/05-600.webp",
+              "src240": "img/fabrics/official/crush/05-160.webp",
+              "hex": "#d9c5b7"
+            },
+            {
+              "name": "№ 06",
+              "src900": "img/fabrics/official/crush/06-1200.webp",
+              "src450": "img/fabrics/official/crush/06-600.webp",
+              "src240": "img/fabrics/official/crush/06-160.webp",
+              "hex": "#c1b3ab"
+            },
+            {
+              "name": "№ 07",
+              "src900": "img/fabrics/official/crush/07-1200.webp",
+              "src450": "img/fabrics/official/crush/07-600.webp",
+              "src240": "img/fabrics/official/crush/07-160.webp",
+              "hex": "#cccfd3"
+            },
+            {
+              "name": "№ 08",
+              "src900": "img/fabrics/official/crush/08-1200.webp",
+              "src450": "img/fabrics/official/crush/08-600.webp",
+              "src240": "img/fabrics/official/crush/08-160.webp",
+              "hex": "#938b8d"
+            },
+            {
+              "name": "№ 09",
+              "src900": "img/fabrics/official/crush/09-1200.webp",
+              "src450": "img/fabrics/official/crush/09-600.webp",
+              "src240": "img/fabrics/official/crush/09-160.webp",
+              "hex": "#544749"
+            },
+            {
+              "name": "№ 11",
+              "src900": "img/fabrics/official/crush/11-1200.webp",
+              "src450": "img/fabrics/official/crush/11-600.webp",
+              "src240": "img/fabrics/official/crush/11-160.webp",
+              "hex": "#83a671"
+            },
+            {
+              "name": "№ 12",
+              "src900": "img/fabrics/official/crush/12-1200.webp",
+              "src450": "img/fabrics/official/crush/12-600.webp",
+              "src240": "img/fabrics/official/crush/12-160.webp",
+              "hex": "#406353"
+            },
+            {
+              "name": "№ 13",
+              "src900": "img/fabrics/official/crush/13-1200.webp",
+              "src450": "img/fabrics/official/crush/13-600.webp",
+              "src240": "img/fabrics/official/crush/13-160.webp",
+              "hex": "#338893"
+            },
+            {
+              "name": "№ 14",
+              "src900": "img/fabrics/official/crush/14-1200.webp",
+              "src450": "img/fabrics/official/crush/14-600.webp",
+              "src240": "img/fabrics/official/crush/14-160.webp",
+              "hex": "#bfdde0"
+            },
+            {
+              "name": "№ 15",
+              "src900": "img/fabrics/official/crush/15-1200.webp",
+              "src450": "img/fabrics/official/crush/15-600.webp",
+              "src240": "img/fabrics/official/crush/15-160.webp",
+              "hex": "#495e94"
+            },
+            {
+              "name": "№ 16",
+              "src900": "img/fabrics/official/crush/16-1200.webp",
+              "src450": "img/fabrics/official/crush/16-600.webp",
+              "src240": "img/fabrics/official/crush/16-160.webp",
+              "hex": "#785173"
+            },
+            {
+              "name": "№ 17",
+              "src900": "img/fabrics/official/crush/17-1200.webp",
+              "src450": "img/fabrics/official/crush/17-600.webp",
+              "src240": "img/fabrics/official/crush/17-160.webp",
+              "hex": "#313037"
+            },
+            {
+              "name": "№ 18",
+              "src900": "img/fabrics/official/crush/18-1200.webp",
+              "src450": "img/fabrics/official/crush/18-600.webp",
+              "src240": "img/fabrics/official/crush/18-160.webp",
+              "hex": "#dcd8d5",
+              "plain3d": true
+            },
+            {
+              "name": "№ 19",
+              "src900": "img/fabrics/official/crush/19-1200.webp",
+              "src450": "img/fabrics/official/crush/19-600.webp",
+              "src240": "img/fabrics/official/crush/19-160.webp",
+              "hex": "#c5beb8"
+            },
+            {
+              "name": "№ 20",
+              "src900": "img/fabrics/official/crush/20-1200.webp",
+              "src450": "img/fabrics/official/crush/20-600.webp",
+              "src240": "img/fabrics/official/crush/20-160.webp",
+              "hex": "#b9aea5"
+            },
+            {
+              "name": "№ 21",
+              "src900": "img/fabrics/official/crush/21-1200.webp",
+              "src450": "img/fabrics/official/crush/21-600.webp",
+              "src240": "img/fabrics/official/crush/21-160.webp",
+              "hex": "#756e6c"
+            },
+            {
+              "name": "№ 22",
+              "src900": "img/fabrics/official/crush/22-1200.webp",
+              "src450": "img/fabrics/official/crush/22-600.webp",
+              "src240": "img/fabrics/official/crush/22-160.webp",
+              "hex": "#33373c"
+            },
+            {
+              "name": "№ 24",
+              "src900": "img/fabrics/official/crush/24-1200.webp",
+              "src450": "img/fabrics/official/crush/24-600.webp",
+              "src240": "img/fabrics/official/crush/24-160.webp",
+              "hex": "#918d8c"
+            },
+            {
+              "name": "№ 28",
+              "src900": "img/fabrics/official/crush/28-1200.webp",
+              "src450": "img/fabrics/official/crush/28-600.webp",
+              "src240": "img/fabrics/official/crush/28-160.webp",
+              "hex": "#456893"
+            },
+            {
+              "name": "№ 29",
+              "src900": "img/fabrics/official/crush/29-1200.webp",
+              "src450": "img/fabrics/official/crush/29-600.webp",
+              "src240": "img/fabrics/official/crush/29-160.webp",
+              "hex": "#3a4a57"
+            },
+            {
+              "name": "№ 30",
+              "src900": "img/fabrics/official/crush/30-1200.webp",
+              "src450": "img/fabrics/official/crush/30-600.webp",
+              "src240": "img/fabrics/official/crush/30-160.webp",
+              "hex": "#1d4343"
+            },
+            {
+              "name": "№ 31",
+              "src900": "img/fabrics/official/crush/31-1200.webp",
+              "src450": "img/fabrics/official/crush/31-600.webp",
+              "src240": "img/fabrics/official/crush/31-160.webp",
+              "hex": "#07354b"
+            },
+            {
+              "name": "№ 32",
+              "src900": "img/fabrics/official/crush/32-1200.webp",
+              "src450": "img/fabrics/official/crush/32-600.webp",
+              "src240": "img/fabrics/official/crush/32-160.webp",
+              "hex": "#052a23"
+            },
+            {
+              "name": "№ 33",
+              "src900": "img/fabrics/official/crush/33-1200.webp",
+              "src450": "img/fabrics/official/crush/33-600.webp",
+              "src240": "img/fabrics/official/crush/33-160.webp",
+              "hex": "#648581"
+            },
+            {
+              "name": "№ 34",
+              "src900": "img/fabrics/official/crush/34-1200.webp",
+              "src450": "img/fabrics/official/crush/34-600.webp",
+              "src240": "img/fabrics/official/crush/34-160.webp",
+              "hex": "#a6ac9d"
+            },
+            {
+              "name": "№ 36",
+              "src900": "img/fabrics/official/crush/36-1200.webp",
+              "src450": "img/fabrics/official/crush/36-600.webp",
+              "src240": "img/fabrics/official/crush/36-160.webp",
+              "hex": "#3d1016"
+            },
+            {
+              "name": "№ 37",
+              "src900": "img/fabrics/official/crush/37-1200.webp",
+              "src450": "img/fabrics/official/crush/37-600.webp",
+              "src240": "img/fabrics/official/crush/37-160.webp",
+              "hex": "#b07589"
+            }
+          ]
         }
       ]
     },
@@ -5073,6 +5653,155 @@ window.RICCA_FABRIC_LIBRARY = {
               "src450": "img/fabrics/official/timeless/633-600.webp",
               "src240": "img/fabrics/official/timeless/633-160.webp",
               "hex": "#ac8d94"
+            }
+          ]
+        },
+        {
+          "id": "graff",
+          "title": "GRAFF",
+          "kind": "искусственная замша",
+          "facts": [
+            "100 000 циклов",
+            "605 г/м.п.",
+            "ширина 142 см"
+          ],
+          "texture": "img/fabrics/official/graff/01-1200.webp",
+          "colours": [
+            {
+              "name": "№ 01",
+              "src900": "img/fabrics/official/graff/01-1200.webp",
+              "src450": "img/fabrics/official/graff/01-600.webp",
+              "src240": "img/fabrics/official/graff/01-160.webp",
+              "hex": "#ececec",
+              "plain3d": true
+            },
+            {
+              "name": "№ 02",
+              "src900": "img/fabrics/official/graff/02-1200.webp",
+              "src450": "img/fabrics/official/graff/02-600.webp",
+              "src240": "img/fabrics/official/graff/02-160.webp",
+              "hex": "#e6dedc",
+              "plain3d": true
+            },
+            {
+              "name": "№ 03",
+              "src900": "img/fabrics/official/graff/03-1200.webp",
+              "src450": "img/fabrics/official/graff/03-600.webp",
+              "src240": "img/fabrics/official/graff/03-160.webp",
+              "hex": "#d5c6c2",
+              "plain3d": true
+            },
+            {
+              "name": "№ 04",
+              "src900": "img/fabrics/official/graff/04-1200.webp",
+              "src450": "img/fabrics/official/graff/04-600.webp",
+              "src240": "img/fabrics/official/graff/04-160.webp",
+              "hex": "#c2a797",
+              "plain3d": true
+            },
+            {
+              "name": "№ 05",
+              "src900": "img/fabrics/official/graff/05-1200.webp",
+              "src450": "img/fabrics/official/graff/05-600.webp",
+              "src240": "img/fabrics/official/graff/05-160.webp",
+              "hex": "#b19e8d",
+              "plain3d": true
+            },
+            {
+              "name": "№ 06",
+              "src900": "img/fabrics/official/graff/06-1200.webp",
+              "src450": "img/fabrics/official/graff/06-600.webp",
+              "src240": "img/fabrics/official/graff/06-160.webp",
+              "hex": "#bebebc",
+              "plain3d": true
+            },
+            {
+              "name": "№ 07",
+              "src900": "img/fabrics/official/graff/07-1200.webp",
+              "src450": "img/fabrics/official/graff/07-600.webp",
+              "src240": "img/fabrics/official/graff/07-160.webp",
+              "hex": "#d8cfc5",
+              "plain3d": true
+            },
+            {
+              "name": "№ 08",
+              "src900": "img/fabrics/official/graff/08-1200.webp",
+              "src450": "img/fabrics/official/graff/08-600.webp",
+              "src240": "img/fabrics/official/graff/08-160.webp",
+              "hex": "#d3ced2",
+              "plain3d": true
+            },
+            {
+              "name": "№ 09",
+              "src900": "img/fabrics/official/graff/09-1200.webp",
+              "src450": "img/fabrics/official/graff/09-600.webp",
+              "src240": "img/fabrics/official/graff/09-160.webp",
+              "hex": "#d4d7dc",
+              "plain3d": true
+            },
+            {
+              "name": "№ 10",
+              "src900": "img/fabrics/official/graff/10-1200.webp",
+              "src450": "img/fabrics/official/graff/10-600.webp",
+              "src240": "img/fabrics/official/graff/10-160.webp",
+              "hex": "#aca9b0",
+              "plain3d": true
+            },
+            {
+              "name": "№ 11",
+              "src900": "img/fabrics/official/graff/11-1200.webp",
+              "src450": "img/fabrics/official/graff/11-600.webp",
+              "src240": "img/fabrics/official/graff/11-160.webp",
+              "hex": "#867b88",
+              "plain3d": true
+            },
+            {
+              "name": "№ 12",
+              "src900": "img/fabrics/official/graff/12-1200.webp",
+              "src450": "img/fabrics/official/graff/12-600.webp",
+              "src240": "img/fabrics/official/graff/12-160.webp",
+              "hex": "#9596ad",
+              "plain3d": true
+            },
+            {
+              "name": "№ 13",
+              "src900": "img/fabrics/official/graff/13-1200.webp",
+              "src450": "img/fabrics/official/graff/13-600.webp",
+              "src240": "img/fabrics/official/graff/13-160.webp",
+              "hex": "#406f67",
+              "plain3d": true
+            },
+            {
+              "name": "№ 14",
+              "src900": "img/fabrics/official/graff/14-1200.webp",
+              "src450": "img/fabrics/official/graff/14-600.webp",
+              "src240": "img/fabrics/official/graff/14-160.webp",
+              "hex": "#2b415a",
+              "plain3d": true
+            },
+            {
+              "name": "№ 16",
+              "src900": "img/fabrics/official/graff/16-1200.webp",
+              "src450": "img/fabrics/official/graff/16-600.webp",
+              "src240": "img/fabrics/official/graff/16-160.webp",
+              "hex": "#db9d7e",
+              "plain3d": true
+            },
+            {
+              "name": "№ 17",
+              "src900": "img/fabrics/official/graff/17-1200.webp",
+              "src450": "img/fabrics/official/graff/17-600.webp",
+              "src240": "img/fabrics/official/graff/17-160.webp",
+              "hex": "#b27f74",
+              "plain3d": true
+            },
+            {
+              "name": "№ 19",
+              "src900": "img/fabrics/official/graff/19-1200.webp",
+              "src450": "img/fabrics/official/graff/19-600.webp",
+              "src240": "img/fabrics/official/graff/19-160.webp",
+              "hex": "#b083a2",
+              "plain3d": true
             }
           ]
         }

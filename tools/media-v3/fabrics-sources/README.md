@@ -9,3 +9,9 @@
 `python3 tools/media-v3/fabrics-add.py <raw> <id>`. Что идёт на сайт и в каком порядке — `tools/media-v3/fabrics-new.json`.
 
 Не собраны: VIRGINIA и вешалка «Лэзертач» — сайт поставщика (ltex.ru) отсюда не открывается.
+
+3 декабря 2026 — добавлены по вешалкам владельца (велюр): Diagonal, Foxy, Novus, Романтика, Kiton, Teddy, Crush; замша Graff.
+Каждую заново сверил второй независимый проход. В файлах Teddy у цветов есть поля series и on_hanger (на вешалке — 42 цвета из 117).
+Crush — это две «мраморные» вешалки без названия (velur-mramornyy-bez-nazvaniya и velur-mramornyy-svetlyy); Graff — вешалка
+velur-gladkiy-bez-nazvaniya (QR на бирке ведёт на страницу Graff). Не найдены на официальных сайтах: Crystal Lab (на бирке нет названия
+коллекции), Mono (сайта с бирки не существует), «Лэзертач» (это название поставщика; сайт закрыт защитой от роботов).

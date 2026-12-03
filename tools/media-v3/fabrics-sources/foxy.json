@@ -1,0 +1,223 @@
+{
+  "id": "foxy",
+  "title": "FOXY",
+  "supplier": "Exterio",
+  "kind": "велюр с меланжевым ворсом",
+  "source_url": "https://exterio.ru/catalog/textile/foxy_03/",
+  "specs": {
+    "composition": "100% полиэстер",
+    "martindale": 50000,
+    "weight": "565 г/м²",
+    "width": "140 см",
+    "country": "Турция",
+    "care": "стирка при 30 °C; гладить при низкой температуре (до 110 °C), без отпаривания; не отбеливать; не сушить в стиральной машине и центрифуге; бережная химчистка простыми средствами",
+    "other": [
+      "Тип ткани: велюр; тип дизайна: однотонный; применение: мебельная",
+      "Ворс меланжевый: в составе нити трёх цветов, богат насыщенными оттенками (бирка и «фотовставка» на сайте)",
+      "Не подвержен заминанию, без «пальчикового эффекта»; можно стирать и гладить (бирка)"
+    ]
+  },
+  "colours": [
+    {
+      "code": "01",
+      "name": "Foxy 01",
+      "page_url": "https://exterio.ru/catalog/textile/foxy_01/",
+      "image_url": "https://exterio.ru/upload/iblock/adb/xmgk8n8jozrcxz1s34lmm60tvw8l0mw3.jpg",
+      "file": "img/01.jpg",
+      "w": 2000,
+      "h": 1335,
+      "folded": true
+    },
+    {
+      "code": "02",
+      "name": "Foxy 02",
+      "page_url": "https://exterio.ru/catalog/textile/foxy_02/",
+      "image_url": "https://exterio.ru/upload/iblock/59d/zgroisc9jdyf6t48037nfiwehuesda7u.jpg",
+      "file": "img/02.jpg",
+      "w": 2000,
+      "h": 1335,
+      "folded": true
+    },
+    {
+      "code": "03",
+      "name": "Foxy 03",
+      "page_url": "https://exterio.ru/catalog/textile/foxy_03/",
+      "image_url": "https://exterio.ru/upload/iblock/af2/o1hgw9zpdoi5902coj7lsg3e55ix8n5y.jpg",
+      "file": "img/03.jpg",
+      "w": 2000,
+      "h": 1335,
+      "folded": true
+    },
+    {
+      "code": "04",
+      "name": "Foxy 04",
+      "page_url": "https://exterio.ru/catalog/textile/foxy_04/",
+      "image_url": "https://exterio.ru/upload/iblock/cdd/q1805sbhsl39ig25lr5qqzy10h1r4ozq.jpg",
+      "file": "img/04.jpg",
+      "w": 2000,
+      "h": 1335,
+      "folded": true
+    },
+    {
+      "code": "05",
+      "name": "Foxy 05",
+      "page_url": "https://exterio.ru/catalog/textile/foxy_05/",
+      "image_url": "https://exterio.ru/upload/iblock/ea6/vvs2qk8ms3tndmt1qkercnvu6dhjeho5.jpg",
+      "file": "img/05.jpg",
+      "w": 2000,
+      "h": 1335,
+      "folded": true
+    },
+    {
+      "code": "06",
+      "name": "Foxy 06",
+      "page_url": "https://exterio.ru/catalog/textile/foxy_06/",
+      "image_url": "https://exterio.ru/upload/iblock/480/pch8vpa65jnhjgmdm15infgh3c416rso.jpg",
+      "file": "img/06.jpg",
+      "w": 2000,
+      "h": 1335,
+      "folded": true
+    },
+    {
+      "code": "07",
+      "name": "Foxy 07",
+      "page_url": "https://exterio.ru/catalog/textile/foxy_07/",
+      "image_url": "https://exterio.ru/upload/iblock/abe/0fp7fgh10vlwz34mizp5tk3r4dib2odu.jpg",
+      "file": "img/07.jpg",
+      "w": 2000,
+      "h": 1335,
+      "folded": true
+    },
+    {
+      "code": "09",
+      "name": "Foxy 09",
+      "page_url": "https://exterio.ru/catalog/textile/foxy_09/",
+      "image_url": "https://exterio.ru/upload/iblock/cd1/4bxb7y8pyza16gihaxmefvadcbfcxqvq.jpg",
+      "file": "img/09.jpg",
+      "w": 2000,
+      "h": 1335,
+      "folded": true
+    },
+    {
+      "code": "10",
+      "name": "Foxy 10",
+      "page_url": "https://exterio.ru/catalog/textile/foxy_10/",
+      "image_url": "https://exterio.ru/upload/iblock/b66/qb0yr6xrtgrhvd8ejd8uyhecf01586pz.jpg",
+      "file": "img/10.jpg",
+      "w": 2000,
+      "h": 1335,
+      "folded": true
+    },
+    {
+      "code": "11",
+      "name": "Foxy 11",
+      "page_url": "https://exterio.ru/catalog/textile/foxy_11/",
+      "image_url": "https://exterio.ru/upload/iblock/8db/ia4x4jabavy4sz48m2f98uf2hm36ip2k.jpg",
+      "file": "img/11.jpg",
+      "w": 2000,
+      "h": 1335,
+      "folded": true
+    },
+    {
+      "code": "13",
+      "name": "Foxy 13",
+      "page_url": "https://exterio.ru/catalog/textile/foxy_13/",
+      "image_url": "https://exterio.ru/upload/iblock/669/icvdrpv06siw4pi6xfg75w87pkqfiall.jpg",
+      "file": "img/13.jpg",
+      "w": 2000,
+      "h": 1335,
+      "folded": true
+    },
+    {
+      "code": "16",
+      "name": "Foxy 16",
+      "page_url": "https://exterio.ru/catalog/textile/foxy_16/",
+      "image_url": "https://exterio.ru/upload/iblock/0b5/yg6ccyr5tf375dv3co0a660w3xb92f8v.jpg",
+      "file": "img/16.jpg",
+      "w": 2000,
+      "h": 1335,
+      "folded": true
+    },
+    {
+      "code": "17",
+      "name": "Foxy 17",
+      "page_url": "https://exterio.ru/catalog/textile/foxy_17/",
+      "image_url": "https://exterio.ru/upload/iblock/214/41alf1onr9ncndew32wooo5aa1nddim5.jpg",
+      "file": "img/17.jpg",
+      "w": 2000,
+      "h": 1335,
+      "folded": true
+    },
+    {
+      "code": "19",
+      "name": "Foxy 19",
+      "page_url": "https://exterio.ru/catalog/textile/foxy_19/",
+      "image_url": "https://exterio.ru/upload/iblock/c56/lyzbv0ermchnuiq2glhj6kj3ijeubdjc.jpg",
+      "file": "img/19.jpg",
+      "w": 2000,
+      "h": 1335,
+      "folded": true
+    },
+    {
+      "code": "21",
+      "name": "Foxy 21",
+      "page_url": "https://exterio.ru/catalog/textile/foxy_21/",
+      "image_url": "https://exterio.ru/upload/iblock/7b6/7mepolr8o1zhmi3q9zq949frk8wd905u.jpg",
+      "file": "img/21.jpg",
+      "w": 2000,
+      "h": 1335,
+      "folded": true
+    },
+    {
+      "code": "32",
+      "name": "Foxy 32",
+      "page_url": "https://exterio.ru/catalog/textile/foxy_32/",
+      "image_url": "https://exterio.ru/upload/iblock/7a3/i72evk4f4ueasdwooxl2wl47jo2h3rri.jpg",
+      "file": "img/32.jpg",
+      "w": 2000,
+      "h": 1335,
+      "folded": true
+    },
+    {
+      "code": "50",
+      "name": "Foxy 50",
+      "page_url": "https://exterio.ru/catalog/textile/foxy_50/",
+      "image_url": "https://exterio.ru/upload/iblock/823/m7ok5x5zqal59l3zl260gmtdk6im3d7r.jpg",
+      "file": "img/50.jpg",
+      "w": 2000,
+      "h": 1335,
+      "folded": true
+    },
+    {
+      "code": "62",
+      "name": "Foxy 62",
+      "page_url": "https://exterio.ru/catalog/textile/foxy_62/",
+      "image_url": "https://exterio.ru/upload/iblock/f71/363zp6fml3vs72rx5qwbci140fy1pgix.jpg",
+      "file": "img/62.jpg",
+      "w": 2000,
+      "h": 1335,
+      "folded": true
+    },
+    {
+      "code": "90",
+      "name": "Foxy 90",
+      "page_url": "https://exterio.ru/catalog/textile/foxy_90/",
+      "image_url": "https://exterio.ru/upload/iblock/4ec/5veygnmsluw32uuv630dlsv1zyitrra2.jpg",
+      "file": "img/90.jpg",
+      "w": 2000,
+      "h": 1335,
+      "folded": true
+    },
+    {
+      "code": "98",
+      "name": "Foxy 98",
+      "page_url": "https://exterio.ru/catalog/textile/foxy_98/",
+      "image_url": "https://exterio.ru/upload/iblock/0a8/k047e452rdwtmp1pidq9mox8rciebk2b.jpg",
+      "file": "img/98.jpg",
+      "w": 2000,
+      "h": 1335,
+      "folded": true
+    }
+  ],
+  "notes": "20 цветов; порядок — как в блоке цветов на странице товара (по возрастанию номера: 01 … 98). Отдельной страницы коллекции нет: в каталоге (https://exterio.ru/catalog/textile/) коллекция показана одной карточкой «Foxy», она ведёт на Foxy 03 — это source_url; на каждой странице цвета есть список всех 20 цветов. Номеров 08, 12, 14, 15, 18, 20 и др. на сайте нет. Отметок «нет в наличии» на сайте нет (наличие сайт вообще не показывает). ВНИМАНИЕ: плоских образцов у поставщика нет — у каждого цвета одно своё фото, ткань мягкими складками (\"folded\": true у всех); без надписей и логотипа. Размер 2000x1335 — оригинал из /upload/iblock/ (то же фото стоит и в превью выбора цвета). Остальные 7 фото галереи на странице (/upload/export/gallery/foxy_0N_gallery.jpg) общие для коллекции и интерьерные (диваны, у двух — логотип MEDA), не брал; карточка коллекции в каталоге — несколько цветов на одном фото, тоже не брал. Слово цвета из поля «Цвет» на страницах: 01 — оранжевый, 02 — синий, 03 — серый, 04 — зелёный, 05 — зелёный, 06 — серый, 07 — серый, 09 — белый, 10 — бежевый, 11 — коричневый, 13 — красный, 16 — зелёный, 17 — фиолетовый, 19 — синий, 21 — зелёный, 32 — синий, 50 — зелёный, 62 — красный, 90 — бежевый, 98 — оранжевый. Названий у цветов нет, только номера; товар на сайте называется «Foxy 01». Бирка вешалки (EXTERIO «Театр тканей», www.exterio.ru, «Коллекция FOXY — велюр с меланжевым ворсом»): ширина 140 см, 100% полиэстер, Мартиндейл 50 000 оборотов, уход пиктограммами: стирка 30°, утюг (1 точка), не сушить в барабане, не отбеливать, химчистка (P) — совпадает с сайтом. Плотности и страны на бирке нет; на сайте плотность «565 г/м²», страна — Турция. Та же бирка лежит на сайте файлом «foxy фотовставка» (/upload/export/materials/foxy_фотовставка.jpg). На вешалке 20 полос (+ большой тёмно-синий образец-подложка) — по числу и оттенкам совпадает с 20 цветами сайта: фиолетовый (17), бордовый (13), красный (62), рыжий (01), горчичный (98), коричневый (11), песочный (90), светло-бежевый (10), молочный (09), светло-серый (06), тёмно-серый (03), серо-коричневый (07), тёмно-синий (02), серо-синий (32), петроль (19), сине-зелёный (04), мятный (16), изумрудный (50), салатовый (21), оливковый (05); сопоставление по фото, номеров на полосах вешалки не видно. Цвет 13 на фото сайта светлее и розовее, чем полоса на вешалке."
+}
