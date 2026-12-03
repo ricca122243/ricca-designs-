@@ -90,8 +90,8 @@ const STYLE = `/* Палитра ткани (tools/fabric-pages.mjs). Образ
 .fp-box button, .fp-box__3d { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, .2); background: none; color: inherit; font: 500 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .fp-box button:active, .fp-box__3d:active { background: rgba(255, 255, 255, .1); }
 .fp-box button:focus-visible, .fp-box__3d:focus-visible { outline: 2px solid #F5F6F8; outline-offset: 2px; }
-.fp-box__ph { display: grid; place-items: center; min-height: 0; padding: 0 var(--g); touch-action: pan-y pinch-zoom; }
-.fp-box__ph img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.fp-box__ph { display: grid; place-items: center; min-height: 0; overflow: hidden; padding: 0 var(--g); touch-action: pan-y pinch-zoom; }
+.fp-box__ph img { width: auto; max-width: 100%; max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); object-fit: contain; }
 .fp-box[open] .fp-box__ph img { animation: fp-in .3s var(--ease); }
 @keyframes fp-in { from { opacity: .4; } to { opacity: 1; } }
 .fp-w { display: none; }
