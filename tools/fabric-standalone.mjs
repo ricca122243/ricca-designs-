@@ -7,6 +7,7 @@
 // index.html — без <!doctype>/<head>/<body>: так его принимает страница Claude (Artifact оборачивает сам); paddington.html — целый документ.
 import fs from 'fs';
 import path from 'path';
+import { execFileSync } from 'child_process';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const OUT = path.resolve(process.argv[2] || 'fabric-standalone');
@@ -42,9 +43,12 @@ function convert(html, slug) {
     .replace(/<a href="\/">RICCA DESIGNS<\/a>/, '<a href="https://ricca.design" target="_blank" rel="noopener">RICCA DESIGNS</a>')
     .replace(/<section class="mp-ask mp-ask--lead"[\s\S]*?<\/section>/, `<section class="sa-ask" id="write" aria-labelledby="ask-t"><h2 id="ask-t">Подобрать ткань</h2><p>Напишите, какую мебель задумали и какой цвет понравился. Подберём ткань и&nbsp;покажем образцы в&nbsp;шоуруме в&nbsp;Алматы.</p><div class="mp-acts"><a class="mp-btn" href="${WA}" target="_blank" rel="noopener">Написать в WhatsApp</a><a class="mp-btn mp-btn--line" href="https://ricca.design/shourum" target="_blank" rel="noopener">Шоурум</a></div><p class="sa-tel">+7&nbsp;(707)&nbsp;955-08-08</p></section>`)
     .replace(/(href|src)="\/img\//g, '$1="img/');
-  b = b.replace(/srcset="([^"]+)"/g, (m, s) => `srcset="${s.replace(/(^|,\s*)\/img\//g, '$1img/')}"`);
+  // одно фото на цвет (у страницы Claude предел — 511 файлов на версию; 296 цветов × 2 размера в него не входят):
+  // <код>-600.webp и <код>-1200.webp → <код>.webp, 1000 px — хватает и для сетки на телефоне, и для окна на компьютере
+  b = b.replace(/\s(?:srcset|sizes)="[^"]*"/g, '')
+    .replace(/(href|src)="(img\/[^"?#]+)-(?:600|1200)\.webp"/g, '$1="$2.webp"')
+    .replace(/(<img [^>]*?)width="(?:700|1400)" height="(?:700|1400)"/g, '$1width="1000" height="1000"');
   for (const m of b.matchAll(/(?:href|src)="(img\/[^"?#]+)"/g)) used.add(m[1]);
-  for (const m of b.matchAll(/srcset="([^"]+)"/g)) for (const s of m[1].split(',')) used.add(s.trim().split(' ')[0]);
   if (/(href|src)="\/(?!\/)/.test(b)) throw new Error(`${slug}: остался адрес сайта: ` + b.match(/(href|src)="\/[^"]*"/)[0]);
   const head = `${title}${slug === 'velyur' ? '\n<link rel="artifact-thumbnail" href="thumb.jpg">' : ''}\n<meta name="robots" content="noindex">\n${FONT}\n<style>${css}</style>\n${style}`;
   const script = `<script>${js}</script>`;
@@ -58,6 +62,18 @@ fs.writeFileSync(path.join(OUT, 'index.html'), `${V.head}\n${V.body}\n`);
 const Pd = convert(fs.readFileSync(path.join(SRC, 'paddington.html'), 'utf8'), 'paddington');
 fs.writeFileSync(path.join(OUT, 'paddington.html'), `<!doctype html><html lang="ru" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n${Pd.head}\n</head><body>\n${Pd.body}\n</body></html>\n`);
 for (const u of [...V.used, ...Pd.used]) all.add(u);
-for (const u of all) { const d = path.join(OUT, u); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.copyFileSync(ROOT + 'ricca/' + u, d); }
+const make = [];   // [исходник 1400 px, куда 1000 px] — уменьшает Python (Pillow), цвет не меняется
+for (const u of all) {
+  const d = path.join(OUT, u); fs.mkdirSync(path.dirname(d), { recursive: true });
+  if (fs.existsSync(ROOT + 'ricca/' + u)) { fs.copyFileSync(ROOT + 'ricca/' + u, d); continue; }
+  const src = ROOT + 'ricca/' + u.replace(/\.webp$/, '-1200.webp');
+  if (!fs.existsSync(src)) throw new Error('нет фото ' + src);
+  if (!fs.existsSync(d) || fs.statSync(d).mtimeMs < fs.statSync(src).mtimeMs) make.push([src, d]);
+}
+if (make.length) {
+  const list = path.join(OUT, '.resize.json'); fs.writeFileSync(list, JSON.stringify(make));
+  execFileSync('python3', ['-c', `import json,sys\nfrom PIL import Image\nfor s,d in json.load(open(sys.argv[1])):\n  im=Image.open(s).convert('RGB')\n  if im.width>1000: im=im.resize((1000,round(im.height*1000/im.width)),Image.LANCZOS)\n  im.save(d,'WEBP',quality=84,method=6)`, list], { stdio: 'inherit' });
+  fs.unlinkSync(list);
+}
 const size = [...all].reduce((s, u) => s + fs.statSync(path.join(OUT, u)).size, 0);
 console.log(OUT, 'фото:', all.size, (size / 1e6).toFixed(1), 'МБ');

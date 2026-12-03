@@ -1354,6 +1354,1171 @@ window.RICCA_FABRIC_LIBRARY = {
               "plain3d": true
             }
           ]
+        },
+        {
+          "id": "river",
+          "title": "RIVER",
+          "kind": "велюр",
+          "facts": [
+            "145 000 циклов",
+            "420 г/м²",
+            "ширина 140 см"
+          ],
+          "texture": "img/fabrics/official/river/01-1200.webp",
+          "colours": [
+            {
+              "name": "№ 01",
+              "src900": "img/fabrics/official/river/01-1200.webp",
+              "src450": "img/fabrics/official/river/01-600.webp",
+              "src240": "img/fabrics/official/river/01-160.webp",
+              "hex": "#cbc9bf"
+            },
+            {
+              "name": "№ 02",
+              "src900": "img/fabrics/official/river/02-1200.webp",
+              "src450": "img/fabrics/official/river/02-600.webp",
+              "src240": "img/fabrics/official/river/02-160.webp",
+              "hex": "#b4af9d"
+            },
+            {
+              "name": "№ 03",
+              "src900": "img/fabrics/official/river/03-1200.webp",
+              "src450": "img/fabrics/official/river/03-600.webp",
+              "src240": "img/fabrics/official/river/03-160.webp",
+              "hex": "#9f978e"
+            },
+            {
+              "name": "№ 04",
+              "src900": "img/fabrics/official/river/04-1200.webp",
+              "src450": "img/fabrics/official/river/04-600.webp",
+              "src240": "img/fabrics/official/river/04-160.webp",
+              "hex": "#97a2a8"
+            },
+            {
+              "name": "№ 05",
+              "src900": "img/fabrics/official/river/05-1200.webp",
+              "src450": "img/fabrics/official/river/05-600.webp",
+              "src240": "img/fabrics/official/river/05-160.webp",
+              "hex": "#778488"
+            },
+            {
+              "name": "№ 06",
+              "src900": "img/fabrics/official/river/06-1200.webp",
+              "src450": "img/fabrics/official/river/06-600.webp",
+              "src240": "img/fabrics/official/river/06-160.webp",
+              "hex": "#495254"
+            },
+            {
+              "name": "№ 07",
+              "src900": "img/fabrics/official/river/07-1200.webp",
+              "src450": "img/fabrics/official/river/07-600.webp",
+              "src240": "img/fabrics/official/river/07-160.webp",
+              "hex": "#906a5e"
+            },
+            {
+              "name": "№ 08",
+              "src900": "img/fabrics/official/river/08-1200.webp",
+              "src450": "img/fabrics/official/river/08-600.webp",
+              "src240": "img/fabrics/official/river/08-160.webp",
+              "hex": "#5a4f41"
+            },
+            {
+              "name": "№ 09",
+              "src900": "img/fabrics/official/river/09-1200.webp",
+              "src450": "img/fabrics/official/river/09-600.webp",
+              "src240": "img/fabrics/official/river/09-160.webp",
+              "hex": "#9c5723"
+            },
+            {
+              "name": "№ 10",
+              "src900": "img/fabrics/official/river/10-1200.webp",
+              "src450": "img/fabrics/official/river/10-600.webp",
+              "src240": "img/fabrics/official/river/10-160.webp",
+              "hex": "#ba7e29"
+            },
+            {
+              "name": "№ 11",
+              "src900": "img/fabrics/official/river/11-1200.webp",
+              "src450": "img/fabrics/official/river/11-600.webp",
+              "src240": "img/fabrics/official/river/11-160.webp",
+              "hex": "#927e2a"
+            },
+            {
+              "name": "№ 12",
+              "src900": "img/fabrics/official/river/12-1200.webp",
+              "src450": "img/fabrics/official/river/12-600.webp",
+              "src240": "img/fabrics/official/river/12-160.webp",
+              "hex": "#3a3e23"
+            },
+            {
+              "name": "№ 13",
+              "src900": "img/fabrics/official/river/13-1200.webp",
+              "src450": "img/fabrics/official/river/13-600.webp",
+              "src240": "img/fabrics/official/river/13-160.webp",
+              "hex": "#273f4f"
+            },
+            {
+              "name": "№ 14",
+              "src900": "img/fabrics/official/river/14-1200.webp",
+              "src450": "img/fabrics/official/river/14-600.webp",
+              "src240": "img/fabrics/official/river/14-160.webp",
+              "hex": "#373738"
+            }
+          ]
+        },
+        {
+          "id": "diagonal",
+          "title": "DIAGONAL",
+          "kind": "велюр",
+          "facts": [
+            "65 000 циклов",
+            "360 г/м²",
+            "ширина 140 см"
+          ],
+          "texture": "img/fabrics/official/diagonal/100-1200.webp",
+          "colours": [
+            {
+              "name": "№ 100",
+              "src900": "img/fabrics/official/diagonal/100-1200.webp",
+              "src450": "img/fabrics/official/diagonal/100-600.webp",
+              "src240": "img/fabrics/official/diagonal/100-160.webp",
+              "hex": "#f4ebe3"
+            },
+            {
+              "name": "№ 114",
+              "src900": "img/fabrics/official/diagonal/114-1200.webp",
+              "src450": "img/fabrics/official/diagonal/114-600.webp",
+              "src240": "img/fabrics/official/diagonal/114-160.webp",
+              "hex": "#dcccbe"
+            },
+            {
+              "name": "№ 160",
+              "src900": "img/fabrics/official/diagonal/160-1200.webp",
+              "src450": "img/fabrics/official/diagonal/160-600.webp",
+              "src240": "img/fabrics/official/diagonal/160-160.webp",
+              "hex": "#dbd7cf"
+            },
+            {
+              "name": "№ 233",
+              "src900": "img/fabrics/official/diagonal/233-1200.webp",
+              "src450": "img/fabrics/official/diagonal/233-600.webp",
+              "src240": "img/fabrics/official/diagonal/233-160.webp",
+              "hex": "#614946"
+            },
+            {
+              "name": "№ 268",
+              "src900": "img/fabrics/official/diagonal/268-1200.webp",
+              "src450": "img/fabrics/official/diagonal/268-600.webp",
+              "src240": "img/fabrics/official/diagonal/268-160.webp",
+              "hex": "#554c47"
+            },
+            {
+              "name": "№ 290",
+              "src900": "img/fabrics/official/diagonal/290-1200.webp",
+              "src450": "img/fabrics/official/diagonal/290-600.webp",
+              "src240": "img/fabrics/official/diagonal/290-160.webp",
+              "hex": "#b99c89"
+            },
+            {
+              "name": "№ 310",
+              "src900": "img/fabrics/official/diagonal/310-1200.webp",
+              "src450": "img/fabrics/official/diagonal/310-600.webp",
+              "src240": "img/fabrics/official/diagonal/310-160.webp",
+              "hex": "#fde4de"
+            },
+            {
+              "name": "№ 411",
+              "src900": "img/fabrics/official/diagonal/411-1200.webp",
+              "src450": "img/fabrics/official/diagonal/411-600.webp",
+              "src240": "img/fabrics/official/diagonal/411-160.webp",
+              "hex": "#b94f22"
+            },
+            {
+              "name": "№ 540",
+              "src900": "img/fabrics/official/diagonal/540-1200.webp",
+              "src450": "img/fabrics/official/diagonal/540-600.webp",
+              "src240": "img/fabrics/official/diagonal/540-160.webp",
+              "hex": "#e4902b"
+            },
+            {
+              "name": "№ 618",
+              "src900": "img/fabrics/official/diagonal/618-1200.webp",
+              "src450": "img/fabrics/official/diagonal/618-600.webp",
+              "src240": "img/fabrics/official/diagonal/618-160.webp",
+              "hex": "#60553f"
+            },
+            {
+              "name": "№ 694",
+              "src900": "img/fabrics/official/diagonal/694-1200.webp",
+              "src450": "img/fabrics/official/diagonal/694-600.webp",
+              "src240": "img/fabrics/official/diagonal/694-160.webp",
+              "hex": "#78826d"
+            },
+            {
+              "name": "№ 779",
+              "src900": "img/fabrics/official/diagonal/779-1200.webp",
+              "src450": "img/fabrics/official/diagonal/779-600.webp",
+              "src240": "img/fabrics/official/diagonal/779-160.webp",
+              "hex": "#022436"
+            },
+            {
+              "name": "№ 900",
+              "src900": "img/fabrics/official/diagonal/900-1200.webp",
+              "src450": "img/fabrics/official/diagonal/900-600.webp",
+              "src240": "img/fabrics/official/diagonal/900-160.webp",
+              "hex": "#c8cdcf"
+            },
+            {
+              "name": "№ 995",
+              "src900": "img/fabrics/official/diagonal/995-1200.webp",
+              "src450": "img/fabrics/official/diagonal/995-600.webp",
+              "src240": "img/fabrics/official/diagonal/995-160.webp",
+              "hex": "#848d9a"
+            },
+            {
+              "name": "№ 997",
+              "src900": "img/fabrics/official/diagonal/997-1200.webp",
+              "src450": "img/fabrics/official/diagonal/997-600.webp",
+              "src240": "img/fabrics/official/diagonal/997-160.webp",
+              "hex": "#3b4550"
+            },
+            {
+              "name": "№ 999",
+              "src900": "img/fabrics/official/diagonal/999-1200.webp",
+              "src450": "img/fabrics/official/diagonal/999-600.webp",
+              "src240": "img/fabrics/official/diagonal/999-160.webp",
+              "hex": "#254059"
+            }
+          ]
+        },
+        {
+          "id": "foxy",
+          "title": "FOXY",
+          "kind": "велюр с меланжевым ворсом",
+          "facts": [
+            "50 000 циклов",
+            "565 г/м²",
+            "ширина 140 см"
+          ],
+          "texture": "img/fabrics/official/foxy/01-1200.webp",
+          "colours": [
+            {
+              "name": "№ 01",
+              "src900": "img/fabrics/official/foxy/01-1200.webp",
+              "src450": "img/fabrics/official/foxy/01-600.webp",
+              "src240": "img/fabrics/official/foxy/01-160.webp",
+              "hex": "#b25338",
+              "plain3d": true
+            },
+            {
+              "name": "№ 02",
+              "src900": "img/fabrics/official/foxy/02-1200.webp",
+              "src450": "img/fabrics/official/foxy/02-600.webp",
+              "src240": "img/fabrics/official/foxy/02-160.webp",
+              "hex": "#3e445a",
+              "plain3d": true
+            },
+            {
+              "name": "№ 03",
+              "src900": "img/fabrics/official/foxy/03-1200.webp",
+              "src450": "img/fabrics/official/foxy/03-600.webp",
+              "src240": "img/fabrics/official/foxy/03-160.webp",
+              "hex": "#4c4a4f",
+              "plain3d": true
+            },
+            {
+              "name": "№ 04",
+              "src900": "img/fabrics/official/foxy/04-1200.webp",
+              "src450": "img/fabrics/official/foxy/04-600.webp",
+              "src240": "img/fabrics/official/foxy/04-160.webp",
+              "hex": "#366863",
+              "plain3d": true
+            },
+            {
+              "name": "№ 05",
+              "src900": "img/fabrics/official/foxy/05-1200.webp",
+              "src450": "img/fabrics/official/foxy/05-600.webp",
+              "src240": "img/fabrics/official/foxy/05-160.webp",
+              "hex": "#8f7d1f",
+              "plain3d": true
+            },
+            {
+              "name": "№ 06",
+              "src900": "img/fabrics/official/foxy/06-1200.webp",
+              "src450": "img/fabrics/official/foxy/06-600.webp",
+              "src240": "img/fabrics/official/foxy/06-160.webp",
+              "hex": "#a8a09e",
+              "plain3d": true
+            },
+            {
+              "name": "№ 07",
+              "src900": "img/fabrics/official/foxy/07-1200.webp",
+              "src450": "img/fabrics/official/foxy/07-600.webp",
+              "src240": "img/fabrics/official/foxy/07-160.webp",
+              "hex": "#5e514a",
+              "plain3d": true
+            },
+            {
+              "name": "№ 09",
+              "src900": "img/fabrics/official/foxy/09-1200.webp",
+              "src450": "img/fabrics/official/foxy/09-600.webp",
+              "src240": "img/fabrics/official/foxy/09-160.webp",
+              "hex": "#e3dbd2",
+              "plain3d": true
+            },
+            {
+              "name": "№ 10",
+              "src900": "img/fabrics/official/foxy/10-1200.webp",
+              "src450": "img/fabrics/official/foxy/10-600.webp",
+              "src240": "img/fabrics/official/foxy/10-160.webp",
+              "hex": "#d2beb3",
+              "plain3d": true
+            },
+            {
+              "name": "№ 11",
+              "src900": "img/fabrics/official/foxy/11-1200.webp",
+              "src450": "img/fabrics/official/foxy/11-600.webp",
+              "src240": "img/fabrics/official/foxy/11-160.webp",
+              "hex": "#987143",
+              "plain3d": true
+            },
+            {
+              "name": "№ 13",
+              "src900": "img/fabrics/official/foxy/13-1200.webp",
+              "src450": "img/fabrics/official/foxy/13-600.webp",
+              "src240": "img/fabrics/official/foxy/13-160.webp",
+              "hex": "#945b65",
+              "plain3d": true
+            },
+            {
+              "name": "№ 16",
+              "src900": "img/fabrics/official/foxy/16-1200.webp",
+              "src450": "img/fabrics/official/foxy/16-600.webp",
+              "src240": "img/fabrics/official/foxy/16-160.webp",
+              "hex": "#9cada4",
+              "plain3d": true
+            },
+            {
+              "name": "№ 17",
+              "src900": "img/fabrics/official/foxy/17-1200.webp",
+              "src450": "img/fabrics/official/foxy/17-600.webp",
+              "src240": "img/fabrics/official/foxy/17-160.webp",
+              "hex": "#5a445a",
+              "plain3d": true
+            },
+            {
+              "name": "№ 19",
+              "src900": "img/fabrics/official/foxy/19-1200.webp",
+              "src450": "img/fabrics/official/foxy/19-600.webp",
+              "src240": "img/fabrics/official/foxy/19-160.webp",
+              "hex": "#245563",
+              "plain3d": true
+            },
+            {
+              "name": "№ 21",
+              "src900": "img/fabrics/official/foxy/21-1200.webp",
+              "src450": "img/fabrics/official/foxy/21-600.webp",
+              "src240": "img/fabrics/official/foxy/21-160.webp",
+              "hex": "#a8ad59",
+              "plain3d": true
+            },
+            {
+              "name": "№ 32",
+              "src900": "img/fabrics/official/foxy/32-1200.webp",
+              "src450": "img/fabrics/official/foxy/32-600.webp",
+              "src240": "img/fabrics/official/foxy/32-160.webp",
+              "hex": "#415768",
+              "plain3d": true
+            },
+            {
+              "name": "№ 50",
+              "src900": "img/fabrics/official/foxy/50-1200.webp",
+              "src450": "img/fabrics/official/foxy/50-600.webp",
+              "src240": "img/fabrics/official/foxy/50-160.webp",
+              "hex": "#285241",
+              "plain3d": true
+            },
+            {
+              "name": "№ 62",
+              "src900": "img/fabrics/official/foxy/62-1200.webp",
+              "src450": "img/fabrics/official/foxy/62-600.webp",
+              "src240": "img/fabrics/official/foxy/62-160.webp",
+              "hex": "#a03340",
+              "plain3d": true
+            },
+            {
+              "name": "№ 90",
+              "src900": "img/fabrics/official/foxy/90-1200.webp",
+              "src450": "img/fabrics/official/foxy/90-600.webp",
+              "src240": "img/fabrics/official/foxy/90-160.webp",
+              "hex": "#c39d79",
+              "plain3d": true
+            },
+            {
+              "name": "№ 98",
+              "src900": "img/fabrics/official/foxy/98-1200.webp",
+              "src450": "img/fabrics/official/foxy/98-600.webp",
+              "src240": "img/fabrics/official/foxy/98-160.webp",
+              "hex": "#cc852d",
+              "plain3d": true
+            }
+          ]
+        },
+        {
+          "id": "novus",
+          "title": "NOVUS",
+          "kind": "велюр",
+          "facts": [
+            "60 000 циклов",
+            "515 г/м²",
+            "ширина 141 см"
+          ],
+          "texture": "img/fabrics/official/novus/000-1200.webp",
+          "colours": [
+            {
+              "name": "№ 000",
+              "src900": "img/fabrics/official/novus/000-1200.webp",
+              "src450": "img/fabrics/official/novus/000-600.webp",
+              "src240": "img/fabrics/official/novus/000-160.webp",
+              "hex": "#f8f7f6",
+              "plain3d": true
+            },
+            {
+              "name": "№ 020",
+              "src900": "img/fabrics/official/novus/020-1200.webp",
+              "src450": "img/fabrics/official/novus/020-600.webp",
+              "src240": "img/fabrics/official/novus/020-160.webp",
+              "hex": "#f1e7dd",
+              "plain3d": true
+            },
+            {
+              "name": "№ 150",
+              "src900": "img/fabrics/official/novus/150-1200.webp",
+              "src450": "img/fabrics/official/novus/150-600.webp",
+              "src240": "img/fabrics/official/novus/150-160.webp",
+              "hex": "#efdfc9",
+              "plain3d": true
+            },
+            {
+              "name": "№ 152",
+              "src900": "img/fabrics/official/novus/152-1200.webp",
+              "src450": "img/fabrics/official/novus/152-600.webp",
+              "src240": "img/fabrics/official/novus/152-160.webp",
+              "hex": "#d7bfad",
+              "plain3d": true
+            },
+            {
+              "name": "№ 230",
+              "src900": "img/fabrics/official/novus/230-1200.webp",
+              "src450": "img/fabrics/official/novus/230-600.webp",
+              "src240": "img/fabrics/official/novus/230-160.webp",
+              "hex": "#c0a6a5",
+              "plain3d": true
+            },
+            {
+              "name": "№ 236",
+              "src900": "img/fabrics/official/novus/236-1200.webp",
+              "src450": "img/fabrics/official/novus/236-600.webp",
+              "src240": "img/fabrics/official/novus/236-160.webp",
+              "hex": "#917d7d",
+              "plain3d": true
+            },
+            {
+              "name": "№ 238",
+              "src900": "img/fabrics/official/novus/238-1200.webp",
+              "src450": "img/fabrics/official/novus/238-600.webp",
+              "src240": "img/fabrics/official/novus/238-160.webp",
+              "hex": "#8c6262",
+              "plain3d": true
+            },
+            {
+              "name": "№ 410",
+              "src900": "img/fabrics/official/novus/410-1200.webp",
+              "src450": "img/fabrics/official/novus/410-600.webp",
+              "src240": "img/fabrics/official/novus/410-160.webp",
+              "hex": "#bf7461",
+              "plain3d": true
+            },
+            {
+              "name": "№ 659",
+              "src900": "img/fabrics/official/novus/659-1200.webp",
+              "src450": "img/fabrics/official/novus/659-600.webp",
+              "src240": "img/fabrics/official/novus/659-160.webp",
+              "hex": "#426b59",
+              "plain3d": true
+            },
+            {
+              "name": "№ 690",
+              "src900": "img/fabrics/official/novus/690-1200.webp",
+              "src450": "img/fabrics/official/novus/690-600.webp",
+              "src240": "img/fabrics/official/novus/690-160.webp",
+              "hex": "#b0d3d3",
+              "plain3d": true
+            },
+            {
+              "name": "№ 695",
+              "src900": "img/fabrics/official/novus/695-1200.webp",
+              "src450": "img/fabrics/official/novus/695-600.webp",
+              "src240": "img/fabrics/official/novus/695-160.webp",
+              "hex": "#758682",
+              "plain3d": true
+            },
+            {
+              "name": "№ 750",
+              "src900": "img/fabrics/official/novus/750-1200.webp",
+              "src450": "img/fabrics/official/novus/750-600.webp",
+              "src240": "img/fabrics/official/novus/750-160.webp",
+              "hex": "#7ea7ba",
+              "plain3d": true
+            },
+            {
+              "name": "№ 760",
+              "src900": "img/fabrics/official/novus/760-1200.webp",
+              "src450": "img/fabrics/official/novus/760-600.webp",
+              "src240": "img/fabrics/official/novus/760-160.webp",
+              "hex": "#187387",
+              "plain3d": true
+            },
+            {
+              "name": "№ 785",
+              "src900": "img/fabrics/official/novus/785-1200.webp",
+              "src450": "img/fabrics/official/novus/785-600.webp",
+              "src240": "img/fabrics/official/novus/785-160.webp",
+              "hex": "#2a6297",
+              "plain3d": true
+            },
+            {
+              "name": "№ 789",
+              "src900": "img/fabrics/official/novus/789-1200.webp",
+              "src450": "img/fabrics/official/novus/789-600.webp",
+              "src240": "img/fabrics/official/novus/789-160.webp",
+              "hex": "#354e6e",
+              "plain3d": true
+            },
+            {
+              "name": "№ 810",
+              "src900": "img/fabrics/official/novus/810-1200.webp",
+              "src450": "img/fabrics/official/novus/810-600.webp",
+              "src240": "img/fabrics/official/novus/810-160.webp",
+              "hex": "#cda1a3",
+              "plain3d": true
+            },
+            {
+              "name": "№ 905",
+              "src900": "img/fabrics/official/novus/905-1200.webp",
+              "src450": "img/fabrics/official/novus/905-600.webp",
+              "src240": "img/fabrics/official/novus/905-160.webp",
+              "hex": "#8e97aa",
+              "plain3d": true
+            },
+            {
+              "name": "№ 910",
+              "src900": "img/fabrics/official/novus/910-1200.webp",
+              "src450": "img/fabrics/official/novus/910-600.webp",
+              "src240": "img/fabrics/official/novus/910-160.webp",
+              "hex": "#b9b4b4",
+              "plain3d": true
+            },
+            {
+              "name": "№ 970",
+              "src900": "img/fabrics/official/novus/970-1200.webp",
+              "src450": "img/fabrics/official/novus/970-600.webp",
+              "src240": "img/fabrics/official/novus/970-160.webp",
+              "hex": "#d5e0ed",
+              "plain3d": true
+            },
+            {
+              "name": "№ 980",
+              "src900": "img/fabrics/official/novus/980-1200.webp",
+              "src450": "img/fabrics/official/novus/980-600.webp",
+              "src240": "img/fabrics/official/novus/980-160.webp",
+              "hex": "#726776",
+              "plain3d": true
+            },
+            {
+              "name": "№ 997",
+              "src900": "img/fabrics/official/novus/997-1200.webp",
+              "src450": "img/fabrics/official/novus/997-600.webp",
+              "src240": "img/fabrics/official/novus/997-160.webp",
+              "hex": "#7f7c83",
+              "plain3d": true
+            },
+            {
+              "name": "№ 998",
+              "src900": "img/fabrics/official/novus/998-1200.webp",
+              "src450": "img/fabrics/official/novus/998-600.webp",
+              "src240": "img/fabrics/official/novus/998-160.webp",
+              "hex": "#6a6778",
+              "plain3d": true
+            }
+          ]
+        },
+        {
+          "id": "romantika",
+          "title": "РОМАНТИКА",
+          "kind": "микровелюр",
+          "facts": [
+            "90 000 циклов",
+            "450 г/м.п.",
+            "ширина 145 см"
+          ],
+          "texture": "img/fabrics/official/romantika/01-1200.webp",
+          "colours": [
+            {
+              "name": "№ 01",
+              "src900": "img/fabrics/official/romantika/01-1200.webp",
+              "src450": "img/fabrics/official/romantika/01-600.webp",
+              "src240": "img/fabrics/official/romantika/01-160.webp",
+              "hex": "#ece8df",
+              "plain3d": true
+            },
+            {
+              "name": "№ 07",
+              "src900": "img/fabrics/official/romantika/07-1200.webp",
+              "src450": "img/fabrics/official/romantika/07-600.webp",
+              "src240": "img/fabrics/official/romantika/07-160.webp",
+              "hex": "#ddcbbd",
+              "plain3d": true
+            },
+            {
+              "name": "№ 18",
+              "src900": "img/fabrics/official/romantika/18-1200.webp",
+              "src450": "img/fabrics/official/romantika/18-600.webp",
+              "src240": "img/fabrics/official/romantika/18-160.webp",
+              "hex": "#9a8f7a",
+              "plain3d": true
+            },
+            {
+              "name": "№ 23",
+              "src900": "img/fabrics/official/romantika/23-1200.webp",
+              "src450": "img/fabrics/official/romantika/23-600.webp",
+              "src240": "img/fabrics/official/romantika/23-160.webp",
+              "hex": "#9f958c",
+              "plain3d": true
+            },
+            {
+              "name": "№ 42",
+              "src900": "img/fabrics/official/romantika/42-1200.webp",
+              "src450": "img/fabrics/official/romantika/42-600.webp",
+              "src240": "img/fabrics/official/romantika/42-160.webp",
+              "hex": "#87806d",
+              "plain3d": true
+            },
+            {
+              "name": "№ 43",
+              "src900": "img/fabrics/official/romantika/43-1200.webp",
+              "src450": "img/fabrics/official/romantika/43-600.webp",
+              "src240": "img/fabrics/official/romantika/43-160.webp",
+              "hex": "#65605e",
+              "plain3d": true
+            },
+            {
+              "name": "№ 52",
+              "src900": "img/fabrics/official/romantika/52-1200.webp",
+              "src450": "img/fabrics/official/romantika/52-600.webp",
+              "src240": "img/fabrics/official/romantika/52-160.webp",
+              "hex": "#46a6e1",
+              "plain3d": true
+            },
+            {
+              "name": "№ 53",
+              "src900": "img/fabrics/official/romantika/53-1200.webp",
+              "src450": "img/fabrics/official/romantika/53-600.webp",
+              "src240": "img/fabrics/official/romantika/53-160.webp",
+              "hex": "#306c9f",
+              "plain3d": true
+            },
+            {
+              "name": "№ 56",
+              "src900": "img/fabrics/official/romantika/56-1200.webp",
+              "src450": "img/fabrics/official/romantika/56-600.webp",
+              "src240": "img/fabrics/official/romantika/56-160.webp",
+              "hex": "#91bbad",
+              "plain3d": true
+            },
+            {
+              "name": "№ 62",
+              "src900": "img/fabrics/official/romantika/62-1200.webp",
+              "src450": "img/fabrics/official/romantika/62-600.webp",
+              "src240": "img/fabrics/official/romantika/62-160.webp",
+              "hex": "#b3994c",
+              "plain3d": true
+            },
+            {
+              "name": "№ 63",
+              "src900": "img/fabrics/official/romantika/63-1200.webp",
+              "src450": "img/fabrics/official/romantika/63-600.webp",
+              "src240": "img/fabrics/official/romantika/63-160.webp",
+              "hex": "#ca9c4f",
+              "plain3d": true
+            },
+            {
+              "name": "№ 80",
+              "src900": "img/fabrics/official/romantika/80-1200.webp",
+              "src450": "img/fabrics/official/romantika/80-600.webp",
+              "src240": "img/fabrics/official/romantika/80-160.webp",
+              "hex": "#297477",
+              "plain3d": true
+            },
+            {
+              "name": "№ 85",
+              "src900": "img/fabrics/official/romantika/85-1200.webp",
+              "src450": "img/fabrics/official/romantika/85-600.webp",
+              "src240": "img/fabrics/official/romantika/85-160.webp",
+              "hex": "#c1aaa9",
+              "plain3d": true
+            },
+            {
+              "name": "№ 86",
+              "src900": "img/fabrics/official/romantika/86-1200.webp",
+              "src450": "img/fabrics/official/romantika/86-600.webp",
+              "src240": "img/fabrics/official/romantika/86-160.webp",
+              "hex": "#9a8095",
+              "plain3d": true
+            },
+            {
+              "name": "№ 89",
+              "src900": "img/fabrics/official/romantika/89-1200.webp",
+              "src450": "img/fabrics/official/romantika/89-600.webp",
+              "src240": "img/fabrics/official/romantika/89-160.webp",
+              "hex": "#aa2946",
+              "plain3d": true
+            },
+            {
+              "name": "№ 98",
+              "src900": "img/fabrics/official/romantika/98-1200.webp",
+              "src450": "img/fabrics/official/romantika/98-600.webp",
+              "src240": "img/fabrics/official/romantika/98-160.webp",
+              "hex": "#573b59",
+              "plain3d": true
+            },
+            {
+              "name": "№ 270",
+              "src900": "img/fabrics/official/romantika/270-1200.webp",
+              "src450": "img/fabrics/official/romantika/270-600.webp",
+              "src240": "img/fabrics/official/romantika/270-160.webp",
+              "hex": "#24725d",
+              "plain3d": true
+            },
+            {
+              "name": "№ 402",
+              "src900": "img/fabrics/official/romantika/402-1200.webp",
+              "src450": "img/fabrics/official/romantika/402-600.webp",
+              "src240": "img/fabrics/official/romantika/402-160.webp",
+              "hex": "#a4a4b4",
+              "plain3d": true
+            },
+            {
+              "name": "№ 501",
+              "src900": "img/fabrics/official/romantika/501-1200.webp",
+              "src450": "img/fabrics/official/romantika/501-600.webp",
+              "src240": "img/fabrics/official/romantika/501-160.webp",
+              "hex": "#c0c2cf",
+              "plain3d": true
+            },
+            {
+              "name": "№ 503",
+              "src900": "img/fabrics/official/romantika/503-1200.webp",
+              "src450": "img/fabrics/official/romantika/503-600.webp",
+              "src240": "img/fabrics/official/romantika/503-160.webp",
+              "hex": "#78788c",
+              "plain3d": true
+            },
+            {
+              "name": "№ 504",
+              "src900": "img/fabrics/official/romantika/504-1200.webp",
+              "src450": "img/fabrics/official/romantika/504-600.webp",
+              "src240": "img/fabrics/official/romantika/504-160.webp",
+              "hex": "#615d70",
+              "plain3d": true
+            },
+            {
+              "name": "№ 505",
+              "src900": "img/fabrics/official/romantika/505-1200.webp",
+              "src450": "img/fabrics/official/romantika/505-600.webp",
+              "src240": "img/fabrics/official/romantika/505-160.webp",
+              "hex": "#9198ac",
+              "plain3d": true
+            },
+            {
+              "name": "№ 506",
+              "src900": "img/fabrics/official/romantika/506-1200.webp",
+              "src450": "img/fabrics/official/romantika/506-600.webp",
+              "src240": "img/fabrics/official/romantika/506-160.webp",
+              "hex": "#8594ac",
+              "plain3d": true
+            },
+            {
+              "name": "№ 507",
+              "src900": "img/fabrics/official/romantika/507-1200.webp",
+              "src450": "img/fabrics/official/romantika/507-600.webp",
+              "src240": "img/fabrics/official/romantika/507-160.webp",
+              "hex": "#9fb1c9",
+              "plain3d": true
+            },
+            {
+              "name": "№ 508",
+              "src900": "img/fabrics/official/romantika/508-1200.webp",
+              "src450": "img/fabrics/official/romantika/508-600.webp",
+              "src240": "img/fabrics/official/romantika/508-160.webp",
+              "hex": "#aab6d4",
+              "plain3d": true
+            },
+            {
+              "name": "№ 509",
+              "src900": "img/fabrics/official/romantika/509-1200.webp",
+              "src450": "img/fabrics/official/romantika/509-600.webp",
+              "src240": "img/fabrics/official/romantika/509-160.webp",
+              "hex": "#c1a5ab",
+              "plain3d": true
+            },
+            {
+              "name": "№ 510",
+              "src900": "img/fabrics/official/romantika/510-1200.webp",
+              "src450": "img/fabrics/official/romantika/510-600.webp",
+              "src240": "img/fabrics/official/romantika/510-160.webp",
+              "hex": "#c6a89a",
+              "plain3d": true
+            },
+            {
+              "name": "№ 511",
+              "src900": "img/fabrics/official/romantika/511-1200.webp",
+              "src450": "img/fabrics/official/romantika/511-600.webp",
+              "src240": "img/fabrics/official/romantika/511-160.webp",
+              "hex": "#dec2bc",
+              "plain3d": true
+            },
+            {
+              "name": "№ 512",
+              "src900": "img/fabrics/official/romantika/512-1200.webp",
+              "src450": "img/fabrics/official/romantika/512-600.webp",
+              "src240": "img/fabrics/official/romantika/512-160.webp",
+              "hex": "#a9adb1",
+              "plain3d": true
+            },
+            {
+              "name": "№ 513",
+              "src900": "img/fabrics/official/romantika/513-1200.webp",
+              "src450": "img/fabrics/official/romantika/513-600.webp",
+              "src240": "img/fabrics/official/romantika/513-160.webp",
+              "hex": "#c4cfc5",
+              "plain3d": true
+            },
+            {
+              "name": "№ 514",
+              "src900": "img/fabrics/official/romantika/514-1200.webp",
+              "src450": "img/fabrics/official/romantika/514-600.webp",
+              "src240": "img/fabrics/official/romantika/514-160.webp",
+              "hex": "#a5926e",
+              "plain3d": true
+            },
+            {
+              "name": "№ 516",
+              "src900": "img/fabrics/official/romantika/516-1200.webp",
+              "src450": "img/fabrics/official/romantika/516-600.webp",
+              "src240": "img/fabrics/official/romantika/516-160.webp",
+              "hex": "#ccb7b4",
+              "plain3d": true
+            },
+            {
+              "name": "№ 517",
+              "src900": "img/fabrics/official/romantika/517-1200.webp",
+              "src450": "img/fabrics/official/romantika/517-600.webp",
+              "src240": "img/fabrics/official/romantika/517-160.webp",
+              "hex": "#baaba9",
+              "plain3d": true
+            },
+            {
+              "name": "№ 518",
+              "src900": "img/fabrics/official/romantika/518-1200.webp",
+              "src450": "img/fabrics/official/romantika/518-600.webp",
+              "src240": "img/fabrics/official/romantika/518-160.webp",
+              "hex": "#ad9fa6",
+              "plain3d": true
+            },
+            {
+              "name": "№ 519",
+              "src900": "img/fabrics/official/romantika/519-1200.webp",
+              "src450": "img/fabrics/official/romantika/519-600.webp",
+              "src240": "img/fabrics/official/romantika/519-160.webp",
+              "hex": "#a89995",
+              "plain3d": true
+            },
+            {
+              "name": "№ 520",
+              "src900": "img/fabrics/official/romantika/520-1200.webp",
+              "src450": "img/fabrics/official/romantika/520-600.webp",
+              "src240": "img/fabrics/official/romantika/520-160.webp",
+              "hex": "#524b4f",
+              "plain3d": true
+            },
+            {
+              "name": "№ 523",
+              "src900": "img/fabrics/official/romantika/523-1200.webp",
+              "src450": "img/fabrics/official/romantika/523-600.webp",
+              "src240": "img/fabrics/official/romantika/523-160.webp",
+              "hex": "#8e9b72",
+              "plain3d": true
+            },
+            {
+              "name": "№ 525",
+              "src900": "img/fabrics/official/romantika/525-1200.webp",
+              "src450": "img/fabrics/official/romantika/525-600.webp",
+              "src240": "img/fabrics/official/romantika/525-160.webp",
+              "hex": "#dac245",
+              "plain3d": true
+            },
+            {
+              "name": "№ 526",
+              "src900": "img/fabrics/official/romantika/526-1200.webp",
+              "src450": "img/fabrics/official/romantika/526-600.webp",
+              "src240": "img/fabrics/official/romantika/526-160.webp",
+              "hex": "#ab6d58",
+              "plain3d": true
+            },
+            {
+              "name": "№ 527",
+              "src900": "img/fabrics/official/romantika/527-1200.webp",
+              "src450": "img/fabrics/official/romantika/527-600.webp",
+              "src240": "img/fabrics/official/romantika/527-160.webp",
+              "hex": "#9b818d",
+              "plain3d": true
+            },
+            {
+              "name": "№ 528",
+              "src900": "img/fabrics/official/romantika/528-1200.webp",
+              "src450": "img/fabrics/official/romantika/528-600.webp",
+              "src240": "img/fabrics/official/romantika/528-160.webp",
+              "hex": "#536f8c",
+              "plain3d": true
+            },
+            {
+              "name": "№ 529",
+              "src900": "img/fabrics/official/romantika/529-1200.webp",
+              "src450": "img/fabrics/official/romantika/529-600.webp",
+              "src240": "img/fabrics/official/romantika/529-160.webp",
+              "hex": "#2d4154",
+              "plain3d": true
+            },
+            {
+              "name": "№ 530",
+              "src900": "img/fabrics/official/romantika/530-1200.webp",
+              "src450": "img/fabrics/official/romantika/530-600.webp",
+              "src240": "img/fabrics/official/romantika/530-160.webp",
+              "hex": "#213367",
+              "plain3d": true
+            },
+            {
+              "name": "№ 531",
+              "src900": "img/fabrics/official/romantika/531-1200.webp",
+              "src450": "img/fabrics/official/romantika/531-600.webp",
+              "src240": "img/fabrics/official/romantika/531-160.webp",
+              "hex": "#677fc0",
+              "plain3d": true
+            }
+          ]
+        },
+        {
+          "id": "kiton",
+          "title": "KITON",
+          "kind": "микровелюр",
+          "facts": [
+            "100 000 циклов",
+            "380 г/м²",
+            "ширина 140 см"
+          ],
+          "texture": "img/fabrics/official/kiton/701-1200.webp",
+          "colours": [
+            {
+              "name": "№ 701",
+              "src900": "img/fabrics/official/kiton/701-1200.webp",
+              "src450": "img/fabrics/official/kiton/701-600.webp",
+              "src240": "img/fabrics/official/kiton/701-160.webp",
+              "hex": "#c3c8bf"
+            },
+            {
+              "name": "№ 702",
+              "src900": "img/fabrics/official/kiton/702-1200.webp",
+              "src450": "img/fabrics/official/kiton/702-600.webp",
+              "src240": "img/fabrics/official/kiton/702-160.webp",
+              "hex": "#c7c2b0"
+            },
+            {
+              "name": "№ 703",
+              "src900": "img/fabrics/official/kiton/703-1200.webp",
+              "src450": "img/fabrics/official/kiton/703-600.webp",
+              "src240": "img/fabrics/official/kiton/703-160.webp",
+              "hex": "#afafa2"
+            },
+            {
+              "name": "№ 704",
+              "src900": "img/fabrics/official/kiton/704-1200.webp",
+              "src450": "img/fabrics/official/kiton/704-600.webp",
+              "src240": "img/fabrics/official/kiton/704-160.webp",
+              "hex": "#6e8082"
+            },
+            {
+              "name": "№ 705",
+              "src900": "img/fabrics/official/kiton/705-1200.webp",
+              "src450": "img/fabrics/official/kiton/705-600.webp",
+              "src240": "img/fabrics/official/kiton/705-160.webp",
+              "hex": "#66695f"
+            },
+            {
+              "name": "№ 706",
+              "src900": "img/fabrics/official/kiton/706-1200.webp",
+              "src450": "img/fabrics/official/kiton/706-600.webp",
+              "src240": "img/fabrics/official/kiton/706-160.webp",
+              "hex": "#6d6351"
+            },
+            {
+              "name": "№ 707",
+              "src900": "img/fabrics/official/kiton/707-1200.webp",
+              "src450": "img/fabrics/official/kiton/707-600.webp",
+              "src240": "img/fabrics/official/kiton/707-160.webp",
+              "hex": "#1d3646"
+            },
+            {
+              "name": "№ 708",
+              "src900": "img/fabrics/official/kiton/708-1200.webp",
+              "src450": "img/fabrics/official/kiton/708-600.webp",
+              "src240": "img/fabrics/official/kiton/708-160.webp",
+              "hex": "#2b392e"
+            },
+            {
+              "name": "№ 709",
+              "src900": "img/fabrics/official/kiton/709-1200.webp",
+              "src450": "img/fabrics/official/kiton/709-600.webp",
+              "src240": "img/fabrics/official/kiton/709-160.webp",
+              "hex": "#085242"
+            },
+            {
+              "name": "№ 710",
+              "src900": "img/fabrics/official/kiton/710-1200.webp",
+              "src450": "img/fabrics/official/kiton/710-600.webp",
+              "src240": "img/fabrics/official/kiton/710-160.webp",
+              "hex": "#3d322a"
+            },
+            {
+              "name": "№ 711",
+              "src900": "img/fabrics/official/kiton/711-1200.webp",
+              "src450": "img/fabrics/official/kiton/711-600.webp",
+              "src240": "img/fabrics/official/kiton/711-160.webp",
+              "hex": "#444f51"
+            },
+            {
+              "name": "№ 712",
+              "src900": "img/fabrics/official/kiton/712-1200.webp",
+              "src450": "img/fabrics/official/kiton/712-600.webp",
+              "src240": "img/fabrics/official/kiton/712-160.webp",
+              "hex": "#51646f"
+            },
+            {
+              "name": "№ 713",
+              "src900": "img/fabrics/official/kiton/713-1200.webp",
+              "src450": "img/fabrics/official/kiton/713-600.webp",
+              "src240": "img/fabrics/official/kiton/713-160.webp",
+              "hex": "#3a434b"
+            },
+            {
+              "name": "№ 714",
+              "src900": "img/fabrics/official/kiton/714-1200.webp",
+              "src450": "img/fabrics/official/kiton/714-600.webp",
+              "src240": "img/fabrics/official/kiton/714-160.webp",
+              "hex": "#948778"
+            },
+            {
+              "name": "№ 715",
+              "src900": "img/fabrics/official/kiton/715-1200.webp",
+              "src450": "img/fabrics/official/kiton/715-600.webp",
+              "src240": "img/fabrics/official/kiton/715-160.webp",
+              "hex": "#455a6b"
+            },
+            {
+              "name": "№ 716",
+              "src900": "img/fabrics/official/kiton/716-1200.webp",
+              "src450": "img/fabrics/official/kiton/716-600.webp",
+              "src240": "img/fabrics/official/kiton/716-160.webp",
+              "hex": "#808475"
+            },
+            {
+              "name": "№ 717",
+              "src900": "img/fabrics/official/kiton/717-1200.webp",
+              "src450": "img/fabrics/official/kiton/717-600.webp",
+              "src240": "img/fabrics/official/kiton/717-160.webp",
+              "hex": "#7c6c50"
+            },
+            {
+              "name": "№ 718",
+              "src900": "img/fabrics/official/kiton/718-1200.webp",
+              "src450": "img/fabrics/official/kiton/718-600.webp",
+              "src240": "img/fabrics/official/kiton/718-160.webp",
+              "hex": "#285d60"
+            },
+            {
+              "name": "№ 719",
+              "src900": "img/fabrics/official/kiton/719-1200.webp",
+              "src450": "img/fabrics/official/kiton/719-600.webp",
+              "src240": "img/fabrics/official/kiton/719-160.webp",
+              "hex": "#ca8206"
+            },
+            {
+              "name": "№ 720",
+              "src900": "img/fabrics/official/kiton/720-1200.webp",
+              "src450": "img/fabrics/official/kiton/720-600.webp",
+              "src240": "img/fabrics/official/kiton/720-160.webp",
+              "hex": "#985951"
+            },
+            {
+              "name": "№ 721",
+              "src900": "img/fabrics/official/kiton/721-1200.webp",
+              "src450": "img/fabrics/official/kiton/721-600.webp",
+              "src240": "img/fabrics/official/kiton/721-160.webp",
+              "hex": "#78606e"
+            },
+            {
+              "name": "№ 722",
+              "src900": "img/fabrics/official/kiton/722-1200.webp",
+              "src450": "img/fabrics/official/kiton/722-600.webp",
+              "src240": "img/fabrics/official/kiton/722-160.webp",
+              "hex": "#717472"
+            },
+            {
+              "name": "№ 723",
+              "src900": "img/fabrics/official/kiton/723-1200.webp",
+              "src450": "img/fabrics/official/kiton/723-600.webp",
+              "src240": "img/fabrics/official/kiton/723-160.webp",
+              "hex": "#69685e"
+            },
+            {
+              "name": "№ 724",
+              "src900": "img/fabrics/official/kiton/724-1200.webp",
+              "src450": "img/fabrics/official/kiton/724-600.webp",
+              "src240": "img/fabrics/official/kiton/724-160.webp",
+              "hex": "#0e4d56"
+            },
+            {
+              "name": "№ 725",
+              "src900": "img/fabrics/official/kiton/725-1200.webp",
+              "src450": "img/fabrics/official/kiton/725-600.webp",
+              "src240": "img/fabrics/official/kiton/725-160.webp",
+              "hex": "#3e413d"
+            },
+            {
+              "name": "№ 726",
+              "src900": "img/fabrics/official/kiton/726-1200.webp",
+              "src450": "img/fabrics/official/kiton/726-600.webp",
+              "src240": "img/fabrics/official/kiton/726-160.webp",
+              "hex": "#48402f"
+            },
+            {
+              "name": "№ 727",
+              "src900": "img/fabrics/official/kiton/727-1200.webp",
+              "src450": "img/fabrics/official/kiton/727-600.webp",
+              "src240": "img/fabrics/official/kiton/727-160.webp",
+              "hex": "#101018"
+            }
+          ]
         }
       ]
     },

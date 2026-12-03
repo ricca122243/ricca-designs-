@@ -1,5 +1,5 @@
 {
-  "_": "Новые коллекции тканей (24 ноября). На сайт идёт только исправленная партия фото владельца (IMG_2592–2615). Первая партия (IMG_2616–2631) помечена \"skip\": владелец сказал «там не те фотографии, последнюю партию не надо добавлять»; данные собраны (fabrics-sources/), вернуть — убрать \"skip\" и запустить fabrics-add.py. order — порядок внутри типа; martindale — число с бирки на вешалке, если оно ниже, чем на сайте поставщика.",
+  "_": "Новые коллекции тканей (24 ноября). На сайт идёт только исправленная партия фото владельца (IMG_2592–2615). Первая партия (IMG_2616–2631) помечена \"skip\": владелец сказал «там не те фотографии, последнюю партию не надо добавлять»; данные собраны (fabrics-sources/), вернуть — убрать \"skip\" и запустить fabrics-add.py. order — порядок внутри типа; martindale — число с бирки на вешалке, если оно ниже, чем на сайте поставщика. 3 декабря: владелец — «велюр мало, поищи ещё»; по вешалкам владельца добавлены River (своя вешалка с биркой, velur-river), Diagonal, Foxy, Novus, Романтика, Kiton — фото с официальных сайтов.",
 
   "borneo": {"order": 12, "title": "BORNEO", "sort": "code", "plain3d": true},
   "kingsman-spy": {"order": 13, "title": "KINGSMAN SPY", "sort": "code", "plain3d": ["06"]},
@@ -23,7 +23,7 @@
   "charisma": {"order": 70, "title": "CHARISMA", "kind": "искусственный мех", "plain3d": ["01", "02"]},
   "cayman": {"order": 71, "title": "CAYMAN", "kind": "искусственный мех", "plain3d": true},
   "bernar": {"order": 10, "title": "BERNAR", "skip": true},
-  "river": {"order": 11, "title": "RIVER", "skip": true},
+  "river": {"order": 16, "title": "RIVER", "sort": "code"},
   "limber": {"order": 30, "title": "LIMBER", "skip": true},
   "escada": {"order": 31, "title": "ESCADA", "skip": true},
   "noblesse": {"order": 32, "title": "NOBLESSE", "skip": true},
@@ -34,5 +34,10 @@
   "cos": {"order": 50, "title": "COS", "sort": "code", "skip": true},
   "woolly": {"order": 51, "title": "WOOLLY", "martindale": 40000, "skip": true},
   "laura": {"order": 52, "title": "LAURA", "skip": true},
-  "grande": {"order": 55, "title": "GRANDE", "drop": ["03", "39", "77", "81", "97"], "skip": true}
+  "grande": {"order": 55, "title": "GRANDE", "drop": ["03", "39", "77", "81", "97"], "skip": true},
+  "diagonal": {"order": 17, "title": "DIAGONAL", "sort": "code"},
+  "foxy": {"order": 18, "title": "FOXY", "sort": "code", "plain3d": true},
+  "novus": {"order": 19, "title": "NOVUS", "sort": "code", "plain3d": true},
+  "romantika": {"order": 20, "title": "РОМАНТИКА", "sort": "code", "plain3d": true},
+  "kiton": {"order": 21, "title": "KITON", "sort": "code"}
 }

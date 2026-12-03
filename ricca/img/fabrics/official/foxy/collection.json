@@ -1,0 +1,236 @@
+{
+ "id": "foxy",
+ "title": "FOXY",
+ "kind": "велюр с меланжевым ворсом",
+ "type": "velur",
+ "no3d": false,
+ "facts": [
+  "50 000 циклов",
+  "565 г/м²",
+  "ширина 140 см"
+ ],
+ "colours": [
+  {
+   "code": "01",
+   "label": "01",
+   "name": "Foxy 01",
+   "hex": "#b25338",
+   "plain3d": true,
+   "fold": 0.276,
+   "src1200": "img/fabrics/official/foxy/01-1200.webp",
+   "src600": "img/fabrics/official/foxy/01-600.webp",
+   "thumb": "img/fabrics/official/foxy/01-160.webp"
+  },
+  {
+   "code": "02",
+   "label": "02",
+   "name": "Foxy 02",
+   "hex": "#3e445a",
+   "plain3d": true,
+   "fold": 0.136,
+   "src1200": "img/fabrics/official/foxy/02-1200.webp",
+   "src600": "img/fabrics/official/foxy/02-600.webp",
+   "thumb": "img/fabrics/official/foxy/02-160.webp"
+  },
+  {
+   "code": "03",
+   "label": "03",
+   "name": "Foxy 03",
+   "hex": "#4c4a4f",
+   "plain3d": true,
+   "fold": 0.101,
+   "src1200": "img/fabrics/official/foxy/03-1200.webp",
+   "src600": "img/fabrics/official/foxy/03-600.webp",
+   "thumb": "img/fabrics/official/foxy/03-160.webp"
+  },
+  {
+   "code": "04",
+   "label": "04",
+   "name": "Foxy 04",
+   "hex": "#366863",
+   "plain3d": true,
+   "fold": 0.274,
+   "src1200": "img/fabrics/official/foxy/04-1200.webp",
+   "src600": "img/fabrics/official/foxy/04-600.webp",
+   "thumb": "img/fabrics/official/foxy/04-160.webp"
+  },
+  {
+   "code": "05",
+   "label": "05",
+   "name": "Foxy 05",
+   "hex": "#8f7d1f",
+   "plain3d": true,
+   "fold": 0.128,
+   "src1200": "img/fabrics/official/foxy/05-1200.webp",
+   "src600": "img/fabrics/official/foxy/05-600.webp",
+   "thumb": "img/fabrics/official/foxy/05-160.webp"
+  },
+  {
+   "code": "06",
+   "label": "06",
+   "name": "Foxy 06",
+   "hex": "#a8a09e",
+   "plain3d": true,
+   "fold": 0.081,
+   "src1200": "img/fabrics/official/foxy/06-1200.webp",
+   "src600": "img/fabrics/official/foxy/06-600.webp",
+   "thumb": "img/fabrics/official/foxy/06-160.webp"
+  },
+  {
+   "code": "07",
+   "label": "07",
+   "name": "Foxy 07",
+   "hex": "#5e514a",
+   "plain3d": true,
+   "fold": 0.19,
+   "src1200": "img/fabrics/official/foxy/07-1200.webp",
+   "src600": "img/fabrics/official/foxy/07-600.webp",
+   "thumb": "img/fabrics/official/foxy/07-160.webp"
+  },
+  {
+   "code": "09",
+   "label": "09",
+   "name": "Foxy 09",
+   "hex": "#e3dbd2",
+   "plain3d": true,
+   "fold": 0.034,
+   "src1200": "img/fabrics/official/foxy/09-1200.webp",
+   "src600": "img/fabrics/official/foxy/09-600.webp",
+   "thumb": "img/fabrics/official/foxy/09-160.webp"
+  },
+  {
+   "code": "10",
+   "label": "10",
+   "name": "Foxy 10",
+   "hex": "#d2beb3",
+   "plain3d": true,
+   "fold": 0.079,
+   "src1200": "img/fabrics/official/foxy/10-1200.webp",
+   "src600": "img/fabrics/official/foxy/10-600.webp",
+   "thumb": "img/fabrics/official/foxy/10-160.webp"
+  },
+  {
+   "code": "11",
+   "label": "11",
+   "name": "Foxy 11",
+   "hex": "#987143",
+   "plain3d": true,
+   "fold": 0.241,
+   "src1200": "img/fabrics/official/foxy/11-1200.webp",
+   "src600": "img/fabrics/official/foxy/11-600.webp",
+   "thumb": "img/fabrics/official/foxy/11-160.webp"
+  },
+  {
+   "code": "13",
+   "label": "13",
+   "name": "Foxy 13",
+   "hex": "#945b65",
+   "plain3d": true,
+   "fold": 0.265,
+   "src1200": "img/fabrics/official/foxy/13-1200.webp",
+   "src600": "img/fabrics/official/foxy/13-600.webp",
+   "thumb": "img/fabrics/official/foxy/13-160.webp"
+  },
+  {
+   "code": "16",
+   "label": "16",
+   "name": "Foxy 16",
+   "hex": "#9cada4",
+   "plain3d": true,
+   "fold": 0.095,
+   "src1200": "img/fabrics/official/foxy/16-1200.webp",
+   "src600": "img/fabrics/official/foxy/16-600.webp",
+   "thumb": "img/fabrics/official/foxy/16-160.webp"
+  },
+  {
+   "code": "17",
+   "label": "17",
+   "name": "Foxy 17",
+   "hex": "#5a445a",
+   "plain3d": true,
+   "fold": 0.161,
+   "src1200": "img/fabrics/official/foxy/17-1200.webp",
+   "src600": "img/fabrics/official/foxy/17-600.webp",
+   "thumb": "img/fabrics/official/foxy/17-160.webp"
+  },
+  {
+   "code": "19",
+   "label": "19",
+   "name": "Foxy 19",
+   "hex": "#245563",
+   "plain3d": true,
+   "fold": 0.173,
+   "src1200": "img/fabrics/official/foxy/19-1200.webp",
+   "src600": "img/fabrics/official/foxy/19-600.webp",
+   "thumb": "img/fabrics/official/foxy/19-160.webp"
+  },
+  {
+   "code": "21",
+   "label": "21",
+   "name": "Foxy 21",
+   "hex": "#a8ad59",
+   "plain3d": true,
+   "fold": 0.202,
+   "src1200": "img/fabrics/official/foxy/21-1200.webp",
+   "src600": "img/fabrics/official/foxy/21-600.webp",
+   "thumb": "img/fabrics/official/foxy/21-160.webp"
+  },
+  {
+   "code": "32",
+   "label": "32",
+   "name": "Foxy 32",
+   "hex": "#415768",
+   "plain3d": true,
+   "fold": 0.187,
+   "src1200": "img/fabrics/official/foxy/32-1200.webp",
+   "src600": "img/fabrics/official/foxy/32-600.webp",
+   "thumb": "img/fabrics/official/foxy/32-160.webp"
+  },
+  {
+   "code": "50",
+   "label": "50",
+   "name": "Foxy 50",
+   "hex": "#285241",
+   "plain3d": true,
+   "fold": 0.212,
+   "src1200": "img/fabrics/official/foxy/50-1200.webp",
+   "src600": "img/fabrics/official/foxy/50-600.webp",
+   "thumb": "img/fabrics/official/foxy/50-160.webp"
+  },
+  {
+   "code": "62",
+   "label": "62",
+   "name": "Foxy 62",
+   "hex": "#a03340",
+   "plain3d": true,
+   "fold": 0.235,
+   "src1200": "img/fabrics/official/foxy/62-1200.webp",
+   "src600": "img/fabrics/official/foxy/62-600.webp",
+   "thumb": "img/fabrics/official/foxy/62-160.webp"
+  },
+  {
+   "code": "90",
+   "label": "90",
+   "name": "Foxy 90",
+   "hex": "#c39d79",
+   "plain3d": true,
+   "fold": 0.058,
+   "src1200": "img/fabrics/official/foxy/90-1200.webp",
+   "src600": "img/fabrics/official/foxy/90-600.webp",
+   "thumb": "img/fabrics/official/foxy/90-160.webp"
+  },
+  {
+   "code": "98",
+   "label": "98",
+   "name": "Foxy 98",
+   "hex": "#cc852d",
+   "plain3d": true,
+   "fold": 0.177,
+   "src1200": "img/fabrics/official/foxy/98-1200.webp",
+   "src600": "img/fabrics/official/foxy/98-600.webp",
+   "thumb": "img/fabrics/official/foxy/98-160.webp"
+  }
+ ],
+ "heroes": [],
+ "inuse": []
+}
