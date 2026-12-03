@@ -2204,6 +2204,9 @@ window.RICCA_CATALOG = [
   {
     id: "armchair-24",
     cfg: "t.armchair~w.100",   // 30 ноября: рецепт для 3D по фото (форму задаёт ручная модель models3d/free)
+    fab: "coco:5",
+    glb: "models3d/free/armchair-24.json",
+    nosize: true,   // 3 декабря: размеров от владельца нет — на странице модели габарит не пишем (3D собрано по пропорциям фото)
     category: "armchairs",
     tags: [],
     type: "Кресло",
@@ -2593,7 +2596,10 @@ window.RICCA_CATALOG = [
   },
   {
     id: "sofa-52",
-    cfg: "t.sofa~lh.2~lg.hidden~w.260",   // 30 ноября: рецепт для 3D по фото (форму задаёт ручная модель models3d/free)
+    cfg: "t.sofa~d.118.9~h.77~lh.2~lg.hidden~sd.73.9~w.300.7",   // 30 ноября: рецепт для 3D по фото (форму задаёт ручная модель models3d/free)
+    fab: "noble:1",
+    glb: "models3d/free/sofa-52.json",
+    nosize: true,   // 3 декабря: размеров от владельца нет — на странице модели габарит не пишем (3D собрано по пропорциям фото)
     category: "sofas",
     tags: ["modular"],
     type: "Диван",
@@ -2613,6 +2619,9 @@ window.RICCA_CATALOG = [
   {
     id: "sofa-53",
     cfg: "t.sofa~lh.2~lg.hidden~w.260",   // 30 ноября: рецепт для 3D по фото (форму задаёт ручная модель models3d/free)
+    fab: "noble:1",
+    glb: "models3d/free/sofa-53.json",
+    nosize: true,   // 3 декабря: размеров от владельца нет — на странице модели габарит не пишем (3D собрано по пропорциям фото)
     category: "sofas",
     tags: ["modular"],
     type: "Диван",
@@ -2631,7 +2640,10 @@ window.RICCA_CATALOG = [
   },
   {
     id: "sofa-54",
-    cfg: "t.corner~lh.2~lg.hidden~w.300",   // 30 ноября: рецепт для 3D по фото (форму задаёт ручная модель models3d/free)
+    cfg: "t.corner~lf.walnut~lg.wood~w.300",   // 30 ноября: рецепт для 3D по фото (форму задаёт ручная модель models3d/free)
+    fab: "noble:3",
+    glb: "models3d/free/sofa-54.json",
+    nosize: true,   // 3 декабря: размеров от владельца нет — на странице модели габарит не пишем (3D собрано по пропорциям фото)
     category: "sofas",
     tags: ["corner", "modular"],
     type: "Диван",
@@ -2650,7 +2662,10 @@ window.RICCA_CATALOG = [
   },
   {
     id: "sofa-55",
-    cfg: "t.sofa~w.280",   // 30 ноября: рецепт для 3D по фото (форму задаёт ручная модель models3d/free)
+    cfg: "t.sofa~d.159~h.69~sd.114~w.348",   // 30 ноября: рецепт для 3D по фото (форму задаёт ручная модель models3d/free)
+    fab: "sambia:11",
+    glb: "models3d/free/sofa-55.json",
+    nosize: true,   // 3 декабря: размеров от владельца нет — на странице модели габарит не пишем (3D собрано по пропорциям фото)
     category: "sofas",
     tags: ["modular"],
     type: "Диван",
@@ -2670,6 +2685,9 @@ window.RICCA_CATALOG = [
   {
     id: "sofa-56",
     cfg: "t.sofa~w.240",   // 30 ноября: рецепт для 3D по фото (форму задаёт ручная модель models3d/free)
+    fab: "lucky:10",
+    glb: "models3d/free/sofa-56.json",
+    nosize: true,   // 3 декабря: размеров от владельца нет — на странице модели габарит не пишем (3D собрано по пропорциям фото)
     category: "sofas",
     tags: ["straight"],
     type: "Диван",
@@ -2688,7 +2706,10 @@ window.RICCA_CATALOG = [
   },
   {
     id: "sofa-57",
-    cfg: "t.sofa~w.230",   // 30 ноября: рецепт для 3D по фото (форму задаёт ручная модель models3d/free)
+    cfg: "t.sofa~d.98~h.90~w.230",   // 30 ноября: рецепт для 3D по фото (форму задаёт ручная модель models3d/free)
+    fab: "coco:11",
+    glb: "models3d/free/sofa-57.json",
+    nosize: true,   // 3 декабря: размеров от владельца нет — на странице модели габарит не пишем (3D собрано по пропорциям фото)
     category: "sofas",
     tags: ["straight"],
     type: "Диван",
@@ -2707,7 +2728,10 @@ window.RICCA_CATALOG = [
   },
   {
     id: "sofa-58",
-    cfg: "t.sofa~w.230",   // 30 ноября: рецепт для 3D по фото (форму задаёт ручная модель models3d/free)
+    cfg: "t.sofa~d.100~h.69~w.230",   // 30 ноября: рецепт для 3D по фото (форму задаёт ручная модель models3d/free)
+    fab: "noble:8",
+    glb: "models3d/free/sofa-58.json",
+    nosize: true,   // 3 декабря: размеров от владельца нет — на странице модели габарит не пишем (3D собрано по пропорциям фото)
     category: "sofas",
     tags: ["straight"],
     type: "Диван",
@@ -2727,7 +2751,10 @@ window.RICCA_CATALOG = [
   },
   {
     id: "sofa-59",
-    cfg: "t.sofa~w.250",   // 30 ноября: рецепт для 3D по фото (форму задаёт ручная модель models3d/free)
+    cfg: "t.sofa~d.97.5~h.70~lf.smoked~lg.wood~w.250",   // 30 ноября: рецепт для 3D по фото (форму задаёт ручная модель models3d/free)
+    fab: "ricca:3",
+    glb: "models3d/free/sofa-59.json",
+    nosize: true,   // 3 декабря: размеров от владельца нет — на странице модели габарит не пишем (3D собрано по пропорциям фото)
     category: "sofas",
     tags: ["straight", "modular"],
     type: "Диван",
@@ -2747,6 +2774,9 @@ window.RICCA_CATALOG = [
   {
     id: "sofa-60",
     cfg: "t.sofa~w.230",   // 30 ноября: рецепт для 3D по фото (форму задаёт ручная модель models3d/free)
+    fab: "sambia:3",
+    glb: "models3d/free/sofa-60.json",
+    nosize: true,   // 3 декабря: размеров от владельца нет — на странице модели габарит не пишем (3D собрано по пропорциям фото)
     category: "sofas",
     tags: ["straight"],
     type: "Диван",
@@ -2766,6 +2796,9 @@ window.RICCA_CATALOG = [
   {
     id: "sofa-61",
     cfg: "t.corner~w.300",   // 30 ноября: рецепт для 3D по фото (форму задаёт ручная модель models3d/free)
+    fab: "ricca:13",
+    glb: "models3d/free/sofa-61.json",
+    nosize: true,   // 3 декабря: размеров от владельца нет — на странице модели габарит не пишем (3D собрано по пропорциям фото)
     category: "sofas",
     tags: ["corner", "modular"],
     type: "Диван",
@@ -2784,7 +2817,10 @@ window.RICCA_CATALOG = [
   },
   {
     id: "sofa-62",
-    cfg: "t.sofa~lf.oak~lg.wood~w.240",   // 30 ноября: рецепт для 3D по фото (форму задаёт ручная модель models3d/free)
+    cfg: "t.sofa~h.69~lf.oak~lg.wood~w.240",   // 30 ноября: рецепт для 3D по фото (форму задаёт ручная модель models3d/free)
+    fab: "lucky:5",
+    glb: "models3d/free/sofa-62.json",
+    nosize: true,   // 3 декабря: размеров от владельца нет — на странице модели габарит не пишем (3D собрано по пропорциям фото)
     category: "sofas",
     tags: ["straight"],
     type: "Диван",
@@ -2803,7 +2839,10 @@ window.RICCA_CATALOG = [
   },
   {
     id: "sofa-63",
-    cfg: "t.sofa~w.230",   // 30 ноября: рецепт для 3D по фото (форму задаёт ручная модель models3d/free)
+    cfg: "t.sofa~d.96~h.69~w.230",   // 30 ноября: рецепт для 3D по фото (форму задаёт ручная модель models3d/free)
+    fab: "sambia:8",
+    glb: "models3d/free/sofa-63.json",
+    nosize: true,   // 3 декабря: размеров от владельца нет — на странице модели габарит не пишем (3D собрано по пропорциям фото)
     category: "sofas",
     tags: ["straight"],
     type: "Диван",
@@ -2822,7 +2861,10 @@ window.RICCA_CATALOG = [
   },
   {
     id: "sofa-64",
-    cfg: "t.sofa~w.190",   // 30 ноября: рецепт для 3D по фото (форму задаёт ручная модель models3d/free)
+    cfg: "t.sofa~d.85~h.75~w.190",   // 30 ноября: рецепт для 3D по фото (форму задаёт ручная модель models3d/free)
+    fab: "noble:1",
+    glb: "models3d/free/sofa-64.json",
+    nosize: true,   // 3 декабря: размеров от владельца нет — на странице модели габарит не пишем (3D собрано по пропорциям фото)
     category: "sofas",
     tags: ["straight"],
     type: "Диван",

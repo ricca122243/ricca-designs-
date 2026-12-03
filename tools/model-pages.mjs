@@ -22,14 +22,14 @@ const slug = (m) => m.short.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 const cm = (v) => Math.round(v * 100);
 
 function size(m) {
-  if (!m.cfg) return '';
+  if (!m.cfg || m.nosize) return '';   // nosize (каталог): размеров от владельца нет — габарит на странице не пишем
   try { const s = decodeCfg(m.cfg.startsWith('t.') ? m.cfg : 't.' + m.cfg); const d = dims(s.type, normalize(s.type, s.params)); return `${cm(d.w)} × ${cm(d.d)} × ${cm(d.h)} см`; } catch { return ''; }
 }
 
 const cfgOf = (m) => (m.cfg.startsWith('t.') ? m.cfg : 't.' + m.cfg);
 const cfgHref = (m) => `/configurator.html#cfg=v1~${cfgOf(m)}${m.fab ? `&f=${encodeURIComponent(m.fab)}` : ''}${m.glb ? `&m=${encodeURIComponent(m.id)}` : ''}`;
 function seat(m) {
-  if (!m.cfg || !['sofas', 'armchairs'].includes(m.category)) return '';
+  if (!m.cfg || m.nosize || !['sofas', 'armchairs'].includes(m.category)) return '';
   try { const s = decodeCfg(cfgOf(m)); const p = normalize(s.type, s.params); return p.seatH ? `Высота сиденья — ${cm(p.seatH)}&nbsp;см, глубина посадки — ${cm(p.seatD)}&nbsp;см.` : ''; } catch { return ''; }
 }
 await import(ROOT + 'ricca/js/fabrics-data.js');

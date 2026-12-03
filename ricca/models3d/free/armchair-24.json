@@ -12,19 +12,18 @@
   "zoom": 1.12
  },
  "light": {
-  "az": -95,
-  "contrast": 0.85,
-  "high": 1.2,
-  "exposure": 1.5,
-  "top": 4.0
+  "az": -40,
+  "contrast": 0.5,
+  "exposure": 1.32,
+  "high": 5,
+  "top": 4
  },
  "fab": "coco:5",
  "measure": {
-  "seatH": 0.365,
+  "seatH": 0.38,
   "seatD": 0.61,
   "armH": 0.415,
-  "armW": 0.32,
-  "legH": 0
+  "armW": 0.32
  },
  "items": [
   {
@@ -50,8 +49,8 @@
    "bulge": 0.016,
    "warp": {
     "topProfile": [
-     0.98,
-     0.995,
+     0.92,
+     0.99,
      1,
      1,
      1
@@ -61,7 +60,8 @@
      1
     ]
    },
-   "rzBack": 0.14
+   "rzBack": 0.18,
+   "noOcc": true
   },
   {
    "id": "armL",
@@ -75,38 +75,38 @@
     0.415,
     0.91
    ],
-   "rx": 0.09,
+   "rx": 0.13,
    "rz": 0.09,
-   "rzBack": 0.03,
+   "rzBack": 0.08,
    "rTop": 0.11,
    "rBottom": 0.035,
    "crown": 0.012,
    "crownP": 2.4,
-   "bulge": 0.02,
+   "bulge": 0.035,
    "rxBack": 0.1,
-   "slump": 0.06
+   "slump": 0.03
   },
   {
    "id": "armR",
    "p": [
     0.376,
-    0.2275,
+    0.215,
     0.455
    ],
    "s": [
     0.284,
-    0.425,
+    0.43,
     0.91
    ],
-   "rx": 0.11,
-   "rz": 0.12,
+   "rx": 0.12,
+   "rz": 0.17,
    "rzBack": 0.06,
-   "rTop": 0.1,
-   "rBottom": 0.07,
-   "crown": 0.012,
-   "crownP": 2.4,
+   "rTop": 0.14,
+   "rBottom": 0.035,
+   "crown": 0.01,
+   "crownP": 3,
    "bulge": 0.02,
-   "rxBack": 0.09,
+   "rxBack": 0.08,
    "warp": {
     "topSlope": [
      0.97,
@@ -119,19 +119,19 @@
    "id": "seat",
    "p": [
     0.0175,
-    0.2005,
+    0.188,
     0.585
    ],
    "s": [
     0.427,
-    0.351,
+    0.376,
     0.63
    ],
-   "rx": 0.035,
+   "rx": 0.06,
    "rz": 0.06,
    "rzBack": 0.03,
-   "rTop": 0.05,
-   "rBottom": 0.08,
+   "rTop": 0.07,
+   "rBottom": 0.035,
    "crown": 0.018,
    "crownP": 2.6,
    "bulge": 0.016,
