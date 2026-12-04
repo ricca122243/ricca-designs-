@@ -1,0 +1,170 @@
+{
+ "id": "river",
+ "title": "RIVER",
+ "kind": "велюр",
+ "type": "velur",
+ "no3d": false,
+ "facts": [
+  "145 000 циклов",
+  "420 г/м²",
+  "ширина 140 см"
+ ],
+ "colours": [
+  {
+   "code": "01",
+   "label": "01",
+   "name": "01 Cream/Крем",
+   "hex": "#cbc9bf",
+   "plain3d": false,
+   "fold": 0.009,
+   "src1200": "img/fabrics/official/river/01-1200.webp",
+   "src600": "img/fabrics/official/river/01-600.webp",
+   "thumb": "img/fabrics/official/river/01-160.webp"
+  },
+  {
+   "code": "02",
+   "label": "02",
+   "name": "02 Tofu/Тофу",
+   "hex": "#b4af9d",
+   "plain3d": false,
+   "fold": 0.015,
+   "src1200": "img/fabrics/official/river/02-1200.webp",
+   "src600": "img/fabrics/official/river/02-600.webp",
+   "thumb": "img/fabrics/official/river/02-160.webp"
+  },
+  {
+   "code": "03",
+   "label": "03",
+   "name": "03 Taupe/Тауп",
+   "hex": "#9f978e",
+   "plain3d": false,
+   "fold": 0.016,
+   "src1200": "img/fabrics/official/river/03-1200.webp",
+   "src600": "img/fabrics/official/river/03-600.webp",
+   "thumb": "img/fabrics/official/river/03-160.webp"
+  },
+  {
+   "code": "04",
+   "label": "04",
+   "name": "04 Silver/Серебро",
+   "hex": "#97a2a8",
+   "plain3d": false,
+   "fold": 0.014,
+   "src1200": "img/fabrics/official/river/04-1200.webp",
+   "src600": "img/fabrics/official/river/04-600.webp",
+   "thumb": "img/fabrics/official/river/04-160.webp"
+  },
+  {
+   "code": "05",
+   "label": "05",
+   "name": "05 Anthracite/Антрацит",
+   "hex": "#778488",
+   "plain3d": false,
+   "fold": 0.02,
+   "src1200": "img/fabrics/official/river/05-1200.webp",
+   "src600": "img/fabrics/official/river/05-600.webp",
+   "thumb": "img/fabrics/official/river/05-160.webp"
+  },
+  {
+   "code": "06",
+   "label": "06",
+   "name": "06 Steel/Сталь",
+   "hex": "#495254",
+   "plain3d": false,
+   "fold": 0.035,
+   "src1200": "img/fabrics/official/river/06-1200.webp",
+   "src600": "img/fabrics/official/river/06-600.webp",
+   "thumb": "img/fabrics/official/river/06-160.webp"
+  },
+  {
+   "code": "07",
+   "label": "07",
+   "name": "07 Rose/Роза",
+   "hex": "#906a5e",
+   "plain3d": false,
+   "fold": 0.013,
+   "src1200": "img/fabrics/official/river/07-1200.webp",
+   "src600": "img/fabrics/official/river/07-600.webp",
+   "thumb": "img/fabrics/official/river/07-160.webp"
+  },
+  {
+   "code": "08",
+   "label": "08",
+   "name": "08 Cocoa/Какао",
+   "hex": "#5a4f41",
+   "plain3d": false,
+   "fold": 0.035,
+   "src1200": "img/fabrics/official/river/08-1200.webp",
+   "src600": "img/fabrics/official/river/08-600.webp",
+   "thumb": "img/fabrics/official/river/08-160.webp"
+  },
+  {
+   "code": "09",
+   "label": "09",
+   "name": "09 Carrot/Морковный",
+   "hex": "#9c5723",
+   "plain3d": false,
+   "fold": 0.027,
+   "src1200": "img/fabrics/official/river/09-1200.webp",
+   "src600": "img/fabrics/official/river/09-600.webp",
+   "thumb": "img/fabrics/official/river/09-160.webp"
+  },
+  {
+   "code": "10",
+   "label": "10",
+   "name": "10 Corn/Кукурузный",
+   "hex": "#ba7e29",
+   "plain3d": false,
+   "fold": 0.018,
+   "src1200": "img/fabrics/official/river/10-1200.webp",
+   "src600": "img/fabrics/official/river/10-600.webp",
+   "thumb": "img/fabrics/official/river/10-160.webp"
+  },
+  {
+   "code": "11",
+   "label": "11",
+   "name": "11 Olive/Оливковый",
+   "hex": "#927e2a",
+   "plain3d": false,
+   "fold": 0.034,
+   "src1200": "img/fabrics/official/river/11-1200.webp",
+   "src600": "img/fabrics/official/river/11-600.webp",
+   "thumb": "img/fabrics/official/river/11-160.webp"
+  },
+  {
+   "code": "12",
+   "label": "12",
+   "name": "12 Herbal/Травяной",
+   "hex": "#3a3e23",
+   "plain3d": false,
+   "fold": 0.049,
+   "src1200": "img/fabrics/official/river/12-1200.webp",
+   "src600": "img/fabrics/official/river/12-600.webp",
+   "thumb": "img/fabrics/official/river/12-160.webp"
+  },
+  {
+   "code": "13",
+   "label": "13",
+   "name": "13 Sapphire/Сапфир",
+   "hex": "#273f4f",
+   "plain3d": false,
+   "fold": 0.051,
+   "src1200": "img/fabrics/official/river/13-1200.webp",
+   "src600": "img/fabrics/official/river/13-600.webp",
+   "thumb": "img/fabrics/official/river/13-160.webp"
+  },
+  {
+   "code": "14",
+   "label": "14",
+   "name": "14 Shadow/Дымчатый",
+   "hex": "#373738",
+   "plain3d": false,
+   "fold": 0.039,
+   "src1200": "img/fabrics/official/river/14-1200.webp",
+   "src600": "img/fabrics/official/river/14-600.webp",
+   "thumb": "img/fabrics/official/river/14-160.webp"
+  }
+ ],
+ "heroes": [],
+ "inuse": []
+}

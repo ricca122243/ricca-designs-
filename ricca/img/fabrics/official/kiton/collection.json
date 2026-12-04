@@ -1,0 +1,313 @@
+{
+ "id": "kiton",
+ "title": "KITON",
+ "kind": "микровелюр",
+ "type": "velur",
+ "no3d": false,
+ "facts": [
+  "100 000 циклов",
+  "380 г/м²",
+  "ширина 140 см"
+ ],
+ "colours": [
+  {
+   "code": "701",
+   "label": "701",
+   "name": "701 Antarctica/Антарктика",
+   "hex": "#c3c8bf",
+   "plain3d": false,
+   "fold": 0.008,
+   "src1200": "img/fabrics/official/kiton/701-1200.webp",
+   "src600": "img/fabrics/official/kiton/701-600.webp",
+   "thumb": "img/fabrics/official/kiton/701-160.webp"
+  },
+  {
+   "code": "702",
+   "label": "702",
+   "name": "702 Ivory/Слоновая кость",
+   "hex": "#c7c2b0",
+   "plain3d": false,
+   "fold": 0.02,
+   "src1200": "img/fabrics/official/kiton/702-1200.webp",
+   "src600": "img/fabrics/official/kiton/702-600.webp",
+   "thumb": "img/fabrics/official/kiton/702-160.webp"
+  },
+  {
+   "code": "703",
+   "label": "703",
+   "name": "703 Fog/Туман",
+   "hex": "#afafa2",
+   "plain3d": false,
+   "fold": 0.016,
+   "src1200": "img/fabrics/official/kiton/703-1200.webp",
+   "src600": "img/fabrics/official/kiton/703-600.webp",
+   "thumb": "img/fabrics/official/kiton/703-160.webp"
+  },
+  {
+   "code": "704",
+   "label": "704",
+   "name": "704 Ice/Лед",
+   "hex": "#6e8082",
+   "plain3d": false,
+   "fold": 0.03,
+   "src1200": "img/fabrics/official/kiton/704-1200.webp",
+   "src600": "img/fabrics/official/kiton/704-600.webp",
+   "thumb": "img/fabrics/official/kiton/704-160.webp"
+  },
+  {
+   "code": "705",
+   "label": "705",
+   "name": "705 Storm/Шторм",
+   "hex": "#66695f",
+   "plain3d": false,
+   "fold": 0.022,
+   "src1200": "img/fabrics/official/kiton/705-1200.webp",
+   "src600": "img/fabrics/official/kiton/705-600.webp",
+   "thumb": "img/fabrics/official/kiton/705-160.webp"
+  },
+  {
+   "code": "706",
+   "label": "706",
+   "name": "706 Latte/Латте",
+   "hex": "#6d6351",
+   "plain3d": false,
+   "fold": 0.022,
+   "src1200": "img/fabrics/official/kiton/706-1200.webp",
+   "src600": "img/fabrics/official/kiton/706-600.webp",
+   "thumb": "img/fabrics/official/kiton/706-160.webp"
+  },
+  {
+   "code": "707",
+   "label": "707",
+   "name": "707 Ocean/Океан",
+   "hex": "#1d3646",
+   "plain3d": false,
+   "fold": 0.048,
+   "src1200": "img/fabrics/official/kiton/707-1200.webp",
+   "src600": "img/fabrics/official/kiton/707-600.webp",
+   "thumb": "img/fabrics/official/kiton/707-160.webp"
+  },
+  {
+   "code": "708",
+   "label": "708",
+   "name": "708 Forest/Лес",
+   "hex": "#2b392e",
+   "plain3d": false,
+   "fold": 0.052,
+   "src1200": "img/fabrics/official/kiton/708-1200.webp",
+   "src600": "img/fabrics/official/kiton/708-600.webp",
+   "thumb": "img/fabrics/official/kiton/708-160.webp"
+  },
+  {
+   "code": "709",
+   "label": "709",
+   "name": "709 Jungle/Джунгли",
+   "hex": "#085242",
+   "plain3d": false,
+   "fold": 0.042,
+   "src1200": "img/fabrics/official/kiton/709-1200.webp",
+   "src600": "img/fabrics/official/kiton/709-600.webp",
+   "thumb": "img/fabrics/official/kiton/709-160.webp"
+  },
+  {
+   "code": "710",
+   "label": "710",
+   "name": "710 Chocolate/Шоколад",
+   "hex": "#3d322a",
+   "plain3d": false,
+   "fold": 0.029,
+   "src1200": "img/fabrics/official/kiton/710-1200.webp",
+   "src600": "img/fabrics/official/kiton/710-600.webp",
+   "thumb": "img/fabrics/official/kiton/710-160.webp"
+  },
+  {
+   "code": "711",
+   "label": "711",
+   "name": "711 Grey/Серый",
+   "hex": "#444f51",
+   "plain3d": false,
+   "fold": 0.039,
+   "src1200": "img/fabrics/official/kiton/711-1200.webp",
+   "src600": "img/fabrics/official/kiton/711-600.webp",
+   "thumb": "img/fabrics/official/kiton/711-160.webp"
+  },
+  {
+   "code": "712",
+   "label": "712",
+   "name": "712 Mouse/Мышь",
+   "hex": "#51646f",
+   "plain3d": false,
+   "fold": 0.04,
+   "src1200": "img/fabrics/official/kiton/712-1200.webp",
+   "src600": "img/fabrics/official/kiton/712-600.webp",
+   "thumb": "img/fabrics/official/kiton/712-160.webp"
+  },
+  {
+   "code": "713",
+   "label": "713",
+   "name": "713 Graphite/Гафит",
+   "hex": "#3a434b",
+   "plain3d": false,
+   "fold": 0.028,
+   "src1200": "img/fabrics/official/kiton/713-1200.webp",
+   "src600": "img/fabrics/official/kiton/713-600.webp",
+   "thumb": "img/fabrics/official/kiton/713-160.webp"
+  },
+  {
+   "code": "714",
+   "label": "714",
+   "name": "714 Powder/Пудровый",
+   "hex": "#948778",
+   "plain3d": false,
+   "fold": 0.02,
+   "src1200": "img/fabrics/official/kiton/714-1200.webp",
+   "src600": "img/fabrics/official/kiton/714-600.webp",
+   "thumb": "img/fabrics/official/kiton/714-160.webp"
+  },
+  {
+   "code": "715",
+   "label": "715",
+   "name": "715 Denim/Деним",
+   "hex": "#455a6b",
+   "plain3d": false,
+   "fold": 0.02,
+   "src1200": "img/fabrics/official/kiton/715-1200.webp",
+   "src600": "img/fabrics/official/kiton/715-600.webp",
+   "thumb": "img/fabrics/official/kiton/715-160.webp"
+  },
+  {
+   "code": "716",
+   "label": "716",
+   "name": "716 Shalfey/Шалфей",
+   "hex": "#808475",
+   "plain3d": false,
+   "fold": 0.032,
+   "src1200": "img/fabrics/official/kiton/716-1200.webp",
+   "src600": "img/fabrics/official/kiton/716-600.webp",
+   "thumb": "img/fabrics/official/kiton/716-160.webp"
+  },
+  {
+   "code": "717",
+   "label": "717",
+   "name": "717 Biscuit/Бисквит",
+   "hex": "#7c6c50",
+   "plain3d": false,
+   "fold": 0.016,
+   "src1200": "img/fabrics/official/kiton/717-1200.webp",
+   "src600": "img/fabrics/official/kiton/717-600.webp",
+   "thumb": "img/fabrics/official/kiton/717-160.webp"
+  },
+  {
+   "code": "718",
+   "label": "718",
+   "name": "718 Lazur/Лазурный",
+   "hex": "#285d60",
+   "plain3d": false,
+   "fold": 0.018,
+   "src1200": "img/fabrics/official/kiton/718-1200.webp",
+   "src600": "img/fabrics/official/kiton/718-600.webp",
+   "thumb": "img/fabrics/official/kiton/718-160.webp"
+  },
+  {
+   "code": "719",
+   "label": "719",
+   "name": "719 Mimoza/Мимоза",
+   "hex": "#ca8206",
+   "plain3d": false,
+   "fold": 0.032,
+   "src1200": "img/fabrics/official/kiton/719-1200.webp",
+   "src600": "img/fabrics/official/kiton/719-600.webp",
+   "thumb": "img/fabrics/official/kiton/719-160.webp"
+  },
+  {
+   "code": "720",
+   "label": "720",
+   "name": "720 Rose/Розовый",
+   "hex": "#985951",
+   "plain3d": false,
+   "fold": 0.025,
+   "src1200": "img/fabrics/official/kiton/720-1200.webp",
+   "src600": "img/fabrics/official/kiton/720-600.webp",
+   "thumb": "img/fabrics/official/kiton/720-160.webp"
+  },
+  {
+   "code": "721",
+   "label": "721",
+   "name": "721 Lavender/Лавандовый",
+   "hex": "#78606e",
+   "plain3d": false,
+   "fold": 0.024,
+   "src1200": "img/fabrics/official/kiton/721-1200.webp",
+   "src600": "img/fabrics/official/kiton/721-600.webp",
+   "thumb": "img/fabrics/official/kiton/721-160.webp"
+  },
+  {
+   "code": "722",
+   "label": "722",
+   "name": "722 Smoke/Дымный",
+   "hex": "#717472",
+   "plain3d": false,
+   "fold": 0.02,
+   "src1200": "img/fabrics/official/kiton/722-1200.webp",
+   "src600": "img/fabrics/official/kiton/722-600.webp",
+   "thumb": "img/fabrics/official/kiton/722-160.webp"
+  },
+  {
+   "code": "723",
+   "label": "723",
+   "name": "723 Dune/Дюна",
+   "hex": "#69685e",
+   "plain3d": false,
+   "fold": 0.025,
+   "src1200": "img/fabrics/official/kiton/723-1200.webp",
+   "src600": "img/fabrics/official/kiton/723-600.webp",
+   "thumb": "img/fabrics/official/kiton/723-160.webp"
+  },
+  {
+   "code": "724",
+   "label": "724",
+   "name": "724 Aquamarine/Аквамарин",
+   "hex": "#0e4d56",
+   "plain3d": false,
+   "fold": 0.023,
+   "src1200": "img/fabrics/official/kiton/724-1200.webp",
+   "src600": "img/fabrics/official/kiton/724-600.webp",
+   "thumb": "img/fabrics/official/kiton/724-160.webp"
+  },
+  {
+   "code": "725",
+   "label": "725",
+   "name": "725 Stone/Камень",
+   "hex": "#3e413d",
+   "plain3d": false,
+   "fold": 0.039,
+   "src1200": "img/fabrics/official/kiton/725-1200.webp",
+   "src600": "img/fabrics/official/kiton/725-600.webp",
+   "thumb": "img/fabrics/official/kiton/725-160.webp"
+  },
+  {
+   "code": "726",
+   "label": "726",
+   "name": "726 Taupe/Тауп",
+   "hex": "#48402f",
+   "plain3d": false,
+   "fold": 0.029,
+   "src1200": "img/fabrics/official/kiton/726-1200.webp",
+   "src600": "img/fabrics/official/kiton/726-600.webp",
+   "thumb": "img/fabrics/official/kiton/726-160.webp"
+  },
+  {
+   "code": "727",
+   "label": "727",
+   "name": "727 Black/Черный",
+   "hex": "#101018",
+   "plain3d": false,
+   "fold": 0.062,
+   "src1200": "img/fabrics/official/kiton/727-1200.webp",
+   "src600": "img/fabrics/official/kiton/727-600.webp",
+   "thumb": "img/fabrics/official/kiton/727-160.webp"
+  }
+ ],
+ "heroes": [],
+ "inuse": []
+}

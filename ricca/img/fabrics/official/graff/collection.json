@@ -1,0 +1,203 @@
+{
+ "id": "graff",
+ "title": "GRAFF",
+ "kind": "искусственная замша",
+ "type": "zamsha",
+ "no3d": false,
+ "facts": [
+  "100 000 циклов",
+  "605 г/м.п.",
+  "ширина 142 см"
+ ],
+ "colours": [
+  {
+   "code": "01",
+   "label": "01",
+   "name": "Graff 01",
+   "hex": "#ececec",
+   "plain3d": true,
+   "fold": 0.032,
+   "src1200": "img/fabrics/official/graff/01-1200.webp",
+   "src600": "img/fabrics/official/graff/01-600.webp",
+   "thumb": "img/fabrics/official/graff/01-160.webp"
+  },
+  {
+   "code": "02",
+   "label": "02",
+   "name": "Graff 02",
+   "hex": "#e6dedc",
+   "plain3d": true,
+   "fold": 0.03,
+   "src1200": "img/fabrics/official/graff/02-1200.webp",
+   "src600": "img/fabrics/official/graff/02-600.webp",
+   "thumb": "img/fabrics/official/graff/02-160.webp"
+  },
+  {
+   "code": "03",
+   "label": "03",
+   "name": "Graff 03",
+   "hex": "#d5c6c2",
+   "plain3d": true,
+   "fold": 0.039,
+   "src1200": "img/fabrics/official/graff/03-1200.webp",
+   "src600": "img/fabrics/official/graff/03-600.webp",
+   "thumb": "img/fabrics/official/graff/03-160.webp"
+  },
+  {
+   "code": "04",
+   "label": "04",
+   "name": "Graff 04",
+   "hex": "#c2a797",
+   "plain3d": true,
+   "fold": 0.052,
+   "src1200": "img/fabrics/official/graff/04-1200.webp",
+   "src600": "img/fabrics/official/graff/04-600.webp",
+   "thumb": "img/fabrics/official/graff/04-160.webp"
+  },
+  {
+   "code": "05",
+   "label": "05",
+   "name": "Graff 05",
+   "hex": "#b19e8d",
+   "plain3d": true,
+   "fold": 0.057,
+   "src1200": "img/fabrics/official/graff/05-1200.webp",
+   "src600": "img/fabrics/official/graff/05-600.webp",
+   "thumb": "img/fabrics/official/graff/05-160.webp"
+  },
+  {
+   "code": "06",
+   "label": "06",
+   "name": "Graff 06",
+   "hex": "#bebebc",
+   "plain3d": true,
+   "fold": 0.042,
+   "src1200": "img/fabrics/official/graff/06-1200.webp",
+   "src600": "img/fabrics/official/graff/06-600.webp",
+   "thumb": "img/fabrics/official/graff/06-160.webp"
+  },
+  {
+   "code": "07",
+   "label": "07",
+   "name": "Graff 07",
+   "hex": "#d8cfc5",
+   "plain3d": true,
+   "fold": 0.037,
+   "src1200": "img/fabrics/official/graff/07-1200.webp",
+   "src600": "img/fabrics/official/graff/07-600.webp",
+   "thumb": "img/fabrics/official/graff/07-160.webp"
+  },
+  {
+   "code": "08",
+   "label": "08",
+   "name": "Graff 08",
+   "hex": "#d3ced2",
+   "plain3d": true,
+   "fold": 0.033,
+   "src1200": "img/fabrics/official/graff/08-1200.webp",
+   "src600": "img/fabrics/official/graff/08-600.webp",
+   "thumb": "img/fabrics/official/graff/08-160.webp"
+  },
+  {
+   "code": "09",
+   "label": "09",
+   "name": "Graff 09",
+   "hex": "#d4d7dc",
+   "plain3d": true,
+   "fold": 0.038,
+   "src1200": "img/fabrics/official/graff/09-1200.webp",
+   "src600": "img/fabrics/official/graff/09-600.webp",
+   "thumb": "img/fabrics/official/graff/09-160.webp"
+  },
+  {
+   "code": "10",
+   "label": "10",
+   "name": "Graff 10",
+   "hex": "#aca9b0",
+   "plain3d": true,
+   "fold": 0.051,
+   "src1200": "img/fabrics/official/graff/10-1200.webp",
+   "src600": "img/fabrics/official/graff/10-600.webp",
+   "thumb": "img/fabrics/official/graff/10-160.webp"
+  },
+  {
+   "code": "11",
+   "label": "11",
+   "name": "Graff 11",
+   "hex": "#867b88",
+   "plain3d": true,
+   "fold": 0.065,
+   "src1200": "img/fabrics/official/graff/11-1200.webp",
+   "src600": "img/fabrics/official/graff/11-600.webp",
+   "thumb": "img/fabrics/official/graff/11-160.webp"
+  },
+  {
+   "code": "12",
+   "label": "12",
+   "name": "Graff 12",
+   "hex": "#9596ad",
+   "plain3d": true,
+   "fold": 0.077,
+   "src1200": "img/fabrics/official/graff/12-1200.webp",
+   "src600": "img/fabrics/official/graff/12-600.webp",
+   "thumb": "img/fabrics/official/graff/12-160.webp"
+  },
+  {
+   "code": "13",
+   "label": "13",
+   "name": "Graff 13",
+   "hex": "#406f67",
+   "plain3d": true,
+   "fold": 0.059,
+   "src1200": "img/fabrics/official/graff/13-1200.webp",
+   "src600": "img/fabrics/official/graff/13-600.webp",
+   "thumb": "img/fabrics/official/graff/13-160.webp"
+  },
+  {
+   "code": "14",
+   "label": "14",
+   "name": "Graff 14",
+   "hex": "#2b415a",
+   "plain3d": true,
+   "fold": 0.108,
+   "src1200": "img/fabrics/official/graff/14-1200.webp",
+   "src600": "img/fabrics/official/graff/14-600.webp",
+   "thumb": "img/fabrics/official/graff/14-160.webp"
+  },
+  {
+   "code": "16",
+   "label": "16",
+   "name": "Graff 16",
+   "hex": "#db9d7e",
+   "plain3d": true,
+   "fold": 0.079,
+   "src1200": "img/fabrics/official/graff/16-1200.webp",
+   "src600": "img/fabrics/official/graff/16-600.webp",
+   "thumb": "img/fabrics/official/graff/16-160.webp"
+  },
+  {
+   "code": "17",
+   "label": "17",
+   "name": "Graff 17",
+   "hex": "#b27f74",
+   "plain3d": true,
+   "fold": 0.065,
+   "src1200": "img/fabrics/official/graff/17-1200.webp",
+   "src600": "img/fabrics/official/graff/17-600.webp",
+   "thumb": "img/fabrics/official/graff/17-160.webp"
+  },
+  {
+   "code": "19",
+   "label": "19",
+   "name": "Graff 19",
+   "hex": "#b083a2",
+   "plain3d": true,
+   "fold": 0.077,
+   "src1200": "img/fabrics/official/graff/19-1200.webp",
+   "src600": "img/fabrics/official/graff/19-600.webp",
+   "thumb": "img/fabrics/official/graff/19-160.webp"
+  }
+ ],
+ "heroes": [],
+ "inuse": []
+}
