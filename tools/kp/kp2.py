@@ -85,7 +85,7 @@ def _logos():
     return out
 
 def about_page():
-    logos = ''.join(f'<li><img src="file://{f}" alt="{e(a)}" style="height:{min(11 * k, 19):.1f}mm"></li>' for f, a, k in _logos())
+    logos = ''.join(f'<li><img src="file://{f}" alt="{e(a)}" style="height:{min(14 * k, 25):.1f}mm"></li>' for f, a, k in _logos())
     return f"""<h2>Нам доверяют</h2>
 <ul class="logos">{logos}</ul>
 <h2 class="ab-t">О нас</h2>
@@ -115,7 +115,6 @@ def build(key):
 <div class="cov"><p class="kick">Коммерческое предложение</p><h1>Selin Residence</h1><p class="sub">{e(d['kind'])}</p>
 <div class="sum"><span>Стоимость под ключ</span><b>{fmt(total)}</b></div>
 <dl class="keys"><div><dt>Срок</dt><dd>до {d['days']} дней</dd></div><div><dt>Предоплата</dt><dd>70%</dd></div><div><dt>В цене</dt><dd>доставка и монтаж</dd></div></dl></div>'''))
-    pages.append(('', about_page()))
     for pg in d['rooms']:
         pages.append(('', ''.join(room(t, ph, it, big=len(pg) == 1) for t, ph, it in pg)))
     if d['panels']:
@@ -147,6 +146,7 @@ def build(key):
 <span class="esc">Шпон, LED-подсветка, мягкая мебель — под ключ.</span>
 <span class="strip">{office}</span></a>
 <p class="note">Не входят: стулья, столы, техника, сантехника, свет, двери.</p>'''))
+    pages.append(('', about_page()))
     T = len(pages)
     body = ''.join(page(inner, i + 1, T, cls) for i, (cls, inner) in enumerate(pages))
     css = open(os.path.join(OUT, 'kp2.css')).read()
