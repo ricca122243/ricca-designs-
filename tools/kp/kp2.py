@@ -99,7 +99,7 @@ def page(inner, n, T, cls=''):
             f'<footer class="ft"><span>ricca.design · +7 707 955 08 08</span><span>{n:02d} / {T:02d}</span></footer></section>')
 
 def items_tbl(items):
-    return '<table class="it">' + ''.join(f'<tr><td><b>{e(t)}</b><small>{gap(e(s))}</small></td><td>{fmt(p)}</td></tr>' for t, s, p in items) + '</table>'
+    return '<table class="it">' + ''.join(f'<tr><td><b>{e(t)}</b><small>{gap(e(s))}</small></td><td>{fmt(p) if len(items) > 1 else ""}</td></tr>' for t, s, p in items) + '</table>'
 
 def room(title, photos, items, big=False):
     st = sum(p for *_, p in items)
