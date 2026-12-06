@@ -113,10 +113,10 @@ def build(key):
     total = sum(p for _, it in groups for *_, p in it)
     pre = round(total * .7); rest = total - pre
     pages = []
-    pages.append(('p-cov', f'''<div class="cov-ph"><img src="{img(d['cover'])}" alt=""><span class="vis">Визуализация проекта</span></div>
-<div class="cov"><p class="kick">Коммерческое предложение</p><h1>Selin Residence</h1><p class="sub">{e(d['kind'])}</p>
-<div class="sum"><span>Стоимость под ключ</span><b>{fmt(total)}</b></div>
-<dl class="keys"><div><dt>Срок</dt><dd>до {d['days']} дней</dd></div><div><dt>Предоплата</dt><dd>70%</dd></div><div><dt>В цене</dt><dd>доставка и монтаж</dd></div></dl></div>'''))
+    pages.append(('p-cov', f'''<div class="cov-ph"><img src="{img(d['cover'])}" alt="">
+<div class="cov-t"><p class="kick">Коммерческое предложение</p><h1>Selin Residence</h1><p class="sub">{e(d['kind'])}</p></div><span class="vis">Визуализация проекта</span></div>
+<div class="cov"><div class="sum"><span>Стоимость под ключ</span><b>{fmt(total)}</b></div>
+<dl class="keys"><div><dt>Срок</dt><dd>до {d['days']} дней</dd></div><div><dt>Предоплата</dt><dd>70%</dd></div><div><dt>Гарантия</dt><dd>5 лет</dd></div><div><dt>В цене</dt><dd>доставка и монтаж</dd></div></dl></div>'''))
     for pg in d['rooms']:
         pages.append(('', ''.join(room(t, ph, it, big=len(pg) == 1) for t, ph, it in pg)))
     if d['panels']:
