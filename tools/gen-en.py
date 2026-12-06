@@ -241,6 +241,11 @@ TEXT = {
     'Выбрать': 'Choose',
 }
 ATTR = {
+    'Мастер вырезает деталь из пенополиуретана по разметке': 'A craftsman cuts a foam part along a marked line',
+    'Обивщик натягивает букле на подлокотник и закрепляет его степлером': 'An upholsterer stretches boucle over an armrest and staples it',
+    'Двое мастеров несут упакованный в плёнку диван к фургону доставки': 'Two craftsmen carry a film-wrapped sofa to the delivery van',
+    'Мастер кроит ткань по картонному лекалу на раскройном столе': 'A craftswoman cuts fabric around a cardboard pattern on the cutting table',
+    'Мастер скрепляет каркас дивана степлером, в сиденье натянуты ремни': 'A craftsman staples a sofa frame joint, with webbing across the seat',
     'Видео: доставка и установка углового дивана в ЖК Selin Residence': 'Video: delivering and installing a corner sofa at Selin Residence',
     'Цех RICCA DESIGNS: мастера собирают каркас дивана, позади станок с ЧПУ, листы фанеры и рулоны ткани': 'RICCA DESIGNS workshop: craftsmen assemble a sofa frame, with a CNC machine, plywood sheets and fabric rolls behind',
     'Станок с ЧПУ вырезает детали каркаса из листа берёзовой фанеры, мастер следит за пультом': 'A CNC router cuts frame parts from a birch plywood sheet while a craftsman watches the controls',
