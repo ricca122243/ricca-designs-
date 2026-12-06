@@ -104,7 +104,7 @@ def build(key):
 <h2>Материалы</h2><dl class="mat">{mats}</dl>
 <div class="opt"><h3>Как снизить стоимость</h3><ul>{''.join(f'<li>{x}</li>' for x in d['optim'])}</ul><p>Покажем варианты на образцах и пересчитаем смету за 1 рабочий день.</p></div>'''))
     inc = ''.join(f'<li>{e(x)}</li>' for x in INCLUDED)
-    office = ''.join(f'<img src="file://{R}/img/objects/office/office-{n}-1000.webp" alt="">' for n in ('01', '04', '14'))
+    office = ''.join(f'<img src="file://{R}/img/objects/office/office-{n}-1000.webp" alt="">' for n in ('01', '05', '08'))
     pages.append(('', f'''<h2>Оплата и сроки</h2>
 <table class="pay"><tr><td>Итого</td><td>{fmt(total)}</td></tr><tr><td>Предоплата 70% — при запуске</td><td>{fmt(pre)}</td></tr><tr><td>Остаток 30% — перед доставкой</td><td>{fmt(rest)}</td></tr></table>
 <p class="days">Производство — <b>до {d['days']} дней</b> после замера, утверждения спецификации и предоплаты.</p>
