@@ -86,3 +86,7 @@ dt { font: 500 8pt/1.2 'Montserrat'; letter-spacing: .1em; text-transform: upper
 .off { margin-top: 4mm; }
 .qr svg { width: 17mm; height: 17mm; }
 .inc { margin-bottom: 4mm; }
+.off .strip { grid-template-columns: repeat(3, 1fr); row-gap: 2.5mm; }
+.off .strip img { height: 31mm; }
+.inc { grid-template-columns: repeat(3, 1fr); }
+.mgr-t b { font-size: 13pt; }

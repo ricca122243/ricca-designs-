@@ -50,23 +50,22 @@ SOFT_ROOMS = [
      ('Прихожая и мастер-спальня', [2], [('Малые пуфы', '2 шт. × 220 000 ₸', 440000)])],
 ]
 
-INCLUDED = ['Замер и чертежи изделий', 'Образцы материалов и тканей', 'Доставка по Алматы и занос',
-            'Сборка, монтаж и регулировка', 'Персональный менеджер-технолог', 'Гарантия 5 лет']
+INCLUDED = ['Замер и чертежи', 'Образцы', 'Доставка', 'Монтаж', 'Менеджер-технолог', 'Гарантия 5 лет']
 DOCS = {
     'korpus': dict(file='RICCA_Selin_Residence_KP_Korpusnaya', kind='Корпусная мебель и стеновые панели', days=60, cover=7,
                    rooms=KORPUS_ROOMS, panels=PANELS,
                    materials=[('Корпуса', 'ЛДСП EGGER Eurodekor'), ('Фасады', 'Крашеный МДФ, матовая эмаль'),
                               ('Акценты', 'Натуральный шпон, стекло в алюминиевом профиле'), ('Столешницы', 'Кварцевый агломерат'),
                               ('Фурнитура', 'Blum: петли с доводчиками, выдвижные и подъёмные механизмы')],
-                   optim=['<b>Фасады 50 / 50.</b> Крашеный МДФ — на видимых зонах, ЛДСП EGGER — в гардеробных, прачечной и технических шкафах.',
-                                                    '<b>Фурнитура по задаче.</b> Blum на основных ящиках и петлях, аналоги — внутри.',
-                          '<b>Декор.</b> Часть шпона и панелей — МДФ или ЛДСП с той же фактурой.']),
+                   optim=['<b>Фасады 50 / 50:</b> МДФ снаружи, ЛДСП внутри.',
+                                                    '<b>Фурнитура:</b> Blum — на главном, аналоги — внутри.',
+                          '<b>Декор:</b> часть шпона — МДФ с той же фактурой.']),
     'soft': dict(file='RICCA_Selin_Residence_KP_Myagkaya', kind='Мягкая мебель', days=40, cover=9, rooms=SOFT_ROOMS, panels=None,
                  materials=[('Каркас', 'Берёзовая фанера и сухой брус'), ('Наполнитель', 'ELAX / EHR — держит форму'),
                             ('Обивка', 'Велюр, букле, шенилл, рогожка — по образцам'), ('Подсветка', 'Встроенная LED-подсветка кровати')],
-                 optim=['<b>Ткани.</b> Подберём коллекции дешевле с тем же цветом и фактурой.',
-                        '<b>Наполнение.</b> Жёсткость и состав — под каждое изделие, без переплаты.',
-                        '<b>Комплект.</b> Пуфы и кресла в одной ткани с диваном — меньше обрезков.']),
+                 optim=['<b>Ткани:</b> тот же цвет, коллекция дешевле.',
+                        '<b>Наполнение:</b> под каждое изделие, без переплаты.',
+                        '<b>Комплект:</b> пуфы и кресла в ткани дивана.']),
 }
 
 def page(inner, n, T, cls=''):
@@ -101,21 +100,20 @@ def build(key):
     mats = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in d['materials'])
     pages.append(('', f'''<h2>Смета</h2><table class="sm">{summ}<tr class="tot"><td>Итого</td><td>{fmt(total)}</td></tr></table>
 <h2>Материалы</h2><dl class="mat">{mats}</dl>
-<div class="opt"><h3>Как снизить стоимость — пересчитаем за 1 день</h3><ul>{''.join(f'<li>{x}</li>' for x in d['optim'])}</ul></div>'''))
+<div class="opt"><h3>Как снизить стоимость</h3><ul>{''.join(f'<li>{x}</li>' for x in d['optim'])}</ul></div>'''))
     inc = ''.join(f'<li>{e(x)}</li>' for x in INCLUDED)
     frames = ''.join(f'<img src="{img(n)}" alt="">' for n in ('v12.5', 'v9', 'v17'))
-    office = ''.join(f'<img src="file://{R}/img/objects/office/office-{n}-1000.webp" alt="">' for n in ('01', '05', '08'))
+    office = ''.join(f'<img src="file://{R}/img/objects/office/office-{n}-1000.webp" alt="">' for n in ('01', '05', '08', '04', '14', '13'))
     pages.append(('', f'''<h2>Оплата и сроки</h2>
 <table class="pay"><tr><td>Итого</td><td>{fmt(total)}</td></tr><tr><td>Предоплата 70% — при запуске</td><td>{fmt(pre)}</td></tr><tr><td>Остаток 30% — перед доставкой</td><td>{fmt(rest)}</td></tr></table>
-<p class="days">Производство — <b>до {d['days']} дней</b> после замера, утверждения спецификации и предоплаты.</p>
+<p class="days">Срок — <b>до {d['days']} дней</b> после замера и предоплаты.</p>
 <h3 class="h3s">Уже включено в стоимость</h3><ul class="inc">{inc}</ul>
 <a class="mgr" href="{VIDEO}"><span class="mgr-v"><img src="file://{R}/kp/selin/manager-poster.jpg" alt=""><i>▶</i></span>
-<span class="mgr-t"><b>Ваш менеджер-технолог — смотреть видео</b><span>Ведёт проект от образцов до приёмки. Нажмите на фото или наведите камеру на QR-код.</span>{qr(VIDEO)}</span></a>
-<a class="off" href="{VIDEO}"><span class="cap">Esentai City — наш реализованный объект из видео</span>
-<span class="esc">Встроенные стеллажи и тумбы в натуральном шпоне, полки со скрытой LED-подсветкой, стойки под наклоном. Изготовили, доставили и смонтировали под ключ.</span>
-<span class="strip">{frames}</span></a>
-<a class="off" href="{OFFICE}"><span class="cap">Офис в Esentai — смотреть проект на ricca.design</span><span class="strip">{office}</span></a>
-<p class="note">Не входят: стулья и столы, техника, сантехника, свет, межкомнатные двери, общестроительные работы и подключение к сетям. Цена фиксируется после замера.</p>'''))
+<span class="mgr-t"><b>Смотреть видео</b><span>Ваш менеджер-технолог</span>{qr(VIDEO)}</span></a>
+<a class="off" href="{OFFICE}"><span class="cap">Esentai City — наш объект</span>
+<span class="esc">Шпон, LED-подсветка, мягкая мебель — под ключ.</span>
+<span class="strip">{office}</span></a>
+<p class="note">Не входят: стулья, столы, техника, сантехника, свет, двери.</p>'''))
     T = len(pages)
     body = ''.join(page(inner, i + 1, T, cls) for i, (cls, inner) in enumerate(pages))
     css = open(os.path.join(OUT, 'kp2.css')).read()
