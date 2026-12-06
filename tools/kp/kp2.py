@@ -73,6 +73,27 @@ DOCS = {
                         '<b>Комплект:</b> пуфы и кресла в ткани дивана.']),
 }
 
+
+import re as _re
+def _logos():
+    t = open(R + '/index.html', encoding='utf-8').read()
+    box = t[t.index('trust__grid'):]; box = box[:box.index('</ul>')]
+    out = []
+    for li in _re.findall(r'<li(.*?)</li>', box, _re.S):
+        k = _re.search(r'--k:([\d.]+)', li); src = _re.search(r'src="([^"]+)"', li); alt = _re.search(r'alt="([^"]*)"', li)
+        out.append((R + '/' + src.group(1), alt.group(1), float(k.group(1)) if k else 1.0))
+    return out
+
+def about_page():
+    at = lambda n: f'file://{R}/img/process/{n}-1000.webp'
+    logos = ''.join(f'<li><img src="file://{f}" alt="{e(a)}" style="height:{min(9 * k, 15):.1f}mm"></li>' for f, a, k in _logos())
+    return f"""<h2>О нас</h2>
+<p class="ab-lead">RICCA DESIGNS — мебельное ателье в Алматы. Проектируем, производим, доставляем и монтируем сами: от замера и чертежа до приёмки.</p>
+<div class="ab-ph"><img src="{at('atelier-01')}" alt=""><img src="{at('atelier-02-cnc')}" alt=""><img src="{at('atelier-05-uph')}" alt=""></div>
+<dl class="ab-f"><div><dt>Производство</dt><dd>Своё, в Алматы</dd></div><div><dt>Гарантия</dt><dd>5 лет</dd></div><div><dt>Проект ведёт</dt><dd>Менеджер-технолог</dd></div></dl>
+<h2 class="ab-t">Нам доверяют</h2>
+<ul class="logos">{logos}</ul>"""
+
 def page(inner, n, T, cls=''):
     return (f'<section class="pg {cls}"><header class="hd"><span>RICCA DESIGNS</span><span>Selin Residence · {DATE}</span></header>{inner}'
             f'<footer class="ft"><span>ricca.design · +7 707 955 08 08</span><span>{n:02d} / {T:02d}</span></footer></section>')
@@ -96,6 +117,7 @@ def build(key):
 <div class="cov"><p class="kick">Коммерческое предложение</p><h1>Selin Residence</h1><p class="sub">{e(d['kind'])}</p>
 <div class="sum"><span>Стоимость под ключ</span><b>{fmt(total)}</b></div>
 <dl class="keys"><div><dt>Срок</dt><dd>до {d['days']} дней</dd></div><div><dt>Предоплата</dt><dd>70%</dd></div><div><dt>В цене</dt><dd>доставка и монтаж</dd></div></dl></div>'''))
+    pages.append(('', about_page()))
     for pg in d['rooms']:
         pages.append(('', ''.join(room(t, ph, it, big=len(pg) == 1) for t, ph, it in pg)))
     if d['panels']:
