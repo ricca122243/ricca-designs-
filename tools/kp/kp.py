@@ -55,7 +55,7 @@ SOFT = [
 DOCS = {
     'korpus': dict(
         file='RICCA_Selin_Residence_KP_Korpusnaya', kind='Корпусная мебель и стеновые панели', days=60, groups=KORPUS,
-        photo='/tmp/claude-0/-home-user-ricca-designs-/7d4b9392-3709-5b3c-b3c8-5df7ba7c4e43/scratchpad/kp/rr/p14-14.jpg', renders=['/tmp/claude-0/-home-user-ricca-designs-/7d4b9392-3709-5b3c-b3c8-5df7ba7c4e43/scratchpad/kp/rr/p7-07.jpg', '/tmp/claude-0/-home-user-ricca-designs-/7d4b9392-3709-5b3c-b3c8-5df7ba7c4e43/scratchpad/kp/rr/p13-13.jpg', '/tmp/claude-0/-home-user-ricca-designs-/7d4b9392-3709-5b3c-b3c8-5df7ba7c4e43/scratchpad/kp/rr/p26-26.jpg'], strip=['office-04', 'office-14', 'office-08'],
+        photo='/tmp/claude-0/-home-user-ricca-designs-/7d4b9392-3709-5b3c-b3c8-5df7ba7c4e43/scratchpad/kp/rr/p7-07.jpg', renders=['/tmp/claude-0/-home-user-ricca-designs-/7d4b9392-3709-5b3c-b3c8-5df7ba7c4e43/scratchpad/kp/rr/p17-17.jpg', '/tmp/claude-0/-home-user-ricca-designs-/7d4b9392-3709-5b3c-b3c8-5df7ba7c4e43/scratchpad/kp/rr/p32-32.jpg', '/tmp/claude-0/-home-user-ricca-designs-/7d4b9392-3709-5b3c-b3c8-5df7ba7c4e43/scratchpad/kp/rr/p26-26.jpg'], strip=['office-04', 'office-14', 'office-08'],
         materials=[('Корпуса', 'ЛДСП EGGER Eurodekor'),
                    ('Фасады', 'Крашеный МДФ, матовая эмаль; радиусные и фрезерованные детали'),
                    ('Акценты', 'Натуральный шпон, стекло в алюминиевом профиле'),
