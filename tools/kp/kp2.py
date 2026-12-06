@@ -85,14 +85,12 @@ def _logos():
     return out
 
 def about_page():
-    at = lambda n: f'file://{R}/img/process/{n}-1000.webp'
-    logos = ''.join(f'<li><img src="file://{f}" alt="{e(a)}" style="height:{min(9 * k, 15):.1f}mm"></li>' for f, a, k in _logos())
-    return f"""<h2>О нас</h2>
-<p class="ab-lead">RICCA DESIGNS — мебельное ателье в Алматы. Проектируем, производим, доставляем и монтируем сами: от замера и чертежа до приёмки.</p>
-<div class="ab-ph"><img src="{at('atelier-01')}" alt=""><img src="{at('atelier-02-cnc')}" alt=""><img src="{at('atelier-05-uph')}" alt=""></div>
-<dl class="ab-f"><div><dt>Производство</dt><dd>Своё, в Алматы</dd></div><div><dt>Гарантия</dt><dd>5 лет</dd></div><div><dt>Проект ведёт</dt><dd>Менеджер-технолог</dd></div></dl>
-<h2 class="ab-t">Нам доверяют</h2>
-<ul class="logos">{logos}</ul>"""
+    logos = ''.join(f'<li><img src="file://{f}" alt="{e(a)}" style="height:{min(11 * k, 19):.1f}mm"></li>' for f, a, k in _logos())
+    return f"""<h2>Нам доверяют</h2>
+<ul class="logos">{logos}</ul>
+<h2 class="ab-t">О нас</h2>
+<p class="ab-lead">RICCA DESIGNS — мебель на заказ в Алматы. Проектируем, производим, доставляем и монтируем сами: от замера и чертежа до приёмки. Работаем с жилыми и коммерческими объектами.</p>
+<dl class="ab-f"><div><dt>Производство</dt><dd>Своё, в Алматы</dd></div><div><dt>Гарантия</dt><dd>5 лет</dd></div><div><dt>Проект ведёт</dt><dd>Менеджер-технолог</dd></div></dl>"""
 
 def page(inner, n, T, cls=''):
     return (f'<section class="pg {cls}"><header class="hd"><span>RICCA DESIGNS</span><span>Selin Residence · {DATE}</span></header>{inner}'
