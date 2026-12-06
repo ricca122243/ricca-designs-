@@ -115,7 +115,9 @@ def build(key):
 <p class="days">Срок — <b>до {d['days']} дней</b> после замера и предоплаты.</p>
 <a class="mgr" href="{VIDEO}"><span class="mgr-v"><img src="file://{R}/kp/selin/manager-poster.jpg" alt=""><i>▶</i></span>
 <span class="mgr-t"><b>Смотреть видео: ваш менеджер-технолог</b><span>Нажмите на фото или наведите камеру на QR-код.</span>{qr(VIDEO)}</span></a>
-<a class="off" href="{VIDEO}"><span class="cap">Esentai City · наш объект из видео</span><span class="strip s3">{frames}</span></a>
+<a class="off" href="{VIDEO}"><span class="cap">Esentai City — наш реализованный объект</span>
+<span class="esc">Встроенные стеллажи и тумбы в натуральном шпоне, полки со скрытой LED-подсветкой, стойки под наклоном. Изготовили на своём производстве, доставили и смонтировали под ключ. Так же будем вести и ваш проект.</span>
+<span class="strip s3">{frames}</span></a>
 <a class="off" href="{OFFICE}"><span class="cap">Офис в Esentai — смотреть проект на ricca.design</span><span class="strip s3">{office}</span></a>
 <p class="note">Не входят: стулья и столы, техника, сантехника, свет, двери, строительные работы и подключение к сетям. Цена фиксируется после замера.</p>'''))
     T = len(pages)
