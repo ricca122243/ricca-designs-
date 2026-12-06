@@ -90,3 +90,36 @@ dt { font: 500 8pt/1.2 'Montserrat'; letter-spacing: .1em; text-transform: upper
 .off .strip img { height: 31mm; }
 .inc { grid-template-columns: repeat(3, 1fr); }
 .mgr-t b { font-size: 13pt; }
+
+/* v3: крупнее и понятнее (06.12) */
+body { font-size: 12.5pt; }
+.hd, .ft { font-size: 9.5pt; }
+.kick { font-size: 10.5pt; }
+.vis { font-size: 9pt; }
+dt { font-size: 9.5pt; }
+.keys dd { font-size: 15pt; }
+.sub { font-size: 16pt; }
+.sum span { font-size: 10pt; }
+.sum b { font-size: 30pt; }
+h2 { font-size: 26pt; }
+.rh { background: var(--noir); color: #fff; border: 0; padding: 3mm 4mm; margin: 3mm 0 1mm; align-items: center; }
+.rh h3 { font-size: 15pt; font-weight: 500; }
+.rh span { font: 500 15pt/1 'Montserrat'; }
+.it td { padding: 2.4mm 0; }
+.it td:first-child { padding-left: 4mm; }
+.it td:last-child { padding-right: 4mm; }
+.it small { font-size: 10.5pt; }
+.sm td { padding: 1.6mm 0; }
+.sm .zn td { font-weight: 600; padding-top: 2.2mm; border-bottom: 1.5px solid var(--ink); }
+.sm .sr td { font-size: 11pt; color: var(--ink-2); }
+.sm .sr td:first-child { padding-left: 5mm; }
+.mat div { padding: 1.6mm 0; }
+.opt li { font-size: 11pt; }
+.inc { font-size: 11pt; }
+.mgr-t > span:not(.qr), .esc { font-size: 11pt; }
+.cap { font-size: 11pt; }
+.note { font-size: 10pt; }
+.sm .sr td { padding: 1.1mm 0; }
+.mat div { padding: 1.2mm 0; }
+.mat, .sm { margin-bottom: 5mm; }
+.opt { padding: 4mm 6mm; } .opt li { padding: 1.2mm 0; } h2 { margin-bottom: 3.5mm; }

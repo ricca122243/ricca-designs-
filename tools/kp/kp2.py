@@ -54,9 +54,14 @@ INCLUDED = ['Замер и чертежи', 'Образцы', 'Доставка'
 DOCS = {
     'korpus': dict(file='RICCA_Selin_Residence_KP_Korpusnaya', kind='Корпусная мебель и стеновые панели', days=60, cover=7,
                    rooms=KORPUS_ROOMS, panels=PANELS,
+                   zones=[('Прихожая, гостиная, кухня', ['Прихожая и коридор', 'Гостиная', 'Кухня']),
+                          ('Кабинет и прачечная', ['Кабинет', 'Прачечная']),
+                          ('Спальни и гардеробные', ['Мастер-спальня', 'Мастер-гардеробная', 'Детская спальня', 'Детская гардеробная']),
+                          ('Санузлы: гостевой, мастер, детский', ['Санузлы']),
+                          ('Стеновые панели и декор', ['Стеновые панели и декор'])],
                    materials=[('Корпуса', 'ЛДСП EGGER Eurodekor'), ('Фасады', 'Крашеный МДФ, матовая эмаль'),
                               ('Акценты', 'Натуральный шпон, стекло в алюминиевом профиле'), ('Столешницы', 'Кварцевый агломерат'),
-                              ('Фурнитура', 'Blum: петли с доводчиками, выдвижные и подъёмные механизмы')],
+                              ('Фурнитура', 'Blum: доводчики и механизмы')],
                    optim=['<b>Фасады 50 / 50:</b> МДФ снаружи, ЛДСП внутри.',
                                                     '<b>Фурнитура:</b> Blum — на главном, аналоги — внутри.',
                           '<b>Декор:</b> часть шпона — МДФ с той же фактурой.']),
@@ -96,7 +101,15 @@ def build(key):
     if d['panels']:
         t, ph, it = d['panels']
         pages.append(('', room(t, ph, it, big=True)))
-    summ = ''.join(f'<tr><td>{e(t)}</td><td>{fmt(sum(p for *_, p in it))}</td></tr>' for t, it in groups)
+    rs = lambda it: sum(p for *_, p in it)
+    zones = d.get('zones')
+    if zones:
+        by = dict(groups); summ = ''
+        for z, names in zones:
+            summ += f'<tr class="zn"><td>{e(z)}</td><td>{fmt(sum(rs(by[n]) for n in names))}</td></tr>'
+            if len(names) > 1: summ += ''.join(f'<tr class="sr"><td>{e(n)}</td><td>{fmt(rs(by[n]))}</td></tr>' for n in names)
+    else:
+        summ = ''.join(f'<tr><td>{e(t)}</td><td>{fmt(rs(it))}</td></tr>' for t, it in groups)
     mats = ''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in d['materials'])
     pages.append(('', f'''<h2>Смета</h2><table class="sm">{summ}<tr class="tot"><td>Итого</td><td>{fmt(total)}</td></tr></table>
 <h2>Материалы</h2><dl class="mat">{mats}</dl>
