@@ -55,7 +55,7 @@ SOFT = [
 DOCS = {
     'korpus': dict(
         file='RICCA_Selin_Residence_KP_Korpusnaya', kind='Корпусная мебель и стеновые панели', days=60, groups=KORPUS,
-        photo=R + '/img/objects/office/office-01.webp', strip=['office-04', 'office-14', 'office-08'],
+        photo='/tmp/claude-0/-home-user-ricca-designs-/7d4b9392-3709-5b3c-b3c8-5df7ba7c4e43/scratchpad/kp/rr/p14-14.jpg', renders=['/tmp/claude-0/-home-user-ricca-designs-/7d4b9392-3709-5b3c-b3c8-5df7ba7c4e43/scratchpad/kp/rr/p7-07.jpg', '/tmp/claude-0/-home-user-ricca-designs-/7d4b9392-3709-5b3c-b3c8-5df7ba7c4e43/scratchpad/kp/rr/p13-13.jpg', '/tmp/claude-0/-home-user-ricca-designs-/7d4b9392-3709-5b3c-b3c8-5df7ba7c4e43/scratchpad/kp/rr/p26-26.jpg'], strip=['office-04', 'office-14', 'office-08'],
         materials=[('Корпуса', 'ЛДСП EGGER Eurodekor'),
                    ('Фасады', 'Крашеный МДФ, матовая эмаль; радиусные и фрезерованные детали'),
                    ('Акценты', 'Натуральный шпон, стекло в алюминиевом профиле'),
@@ -68,7 +68,7 @@ DOCS = {
     ),
     'soft': dict(
         file='RICCA_Selin_Residence_KP_Myagkaya', kind='Мягкая мебель', days=40, groups=SOFT,
-        photo=R + '/img/works/ricca-2518-1-1600.webp', strip=['works/ricca-2490-1-800', 'works/ricca-2515-1-800', 'works/ricca-2521-1-800'],
+        photo='/tmp/claude-0/-home-user-ricca-designs-/7d4b9392-3709-5b3c-b3c8-5df7ba7c4e43/scratchpad/kp/rr/p8-08.jpg', renders=['/tmp/claude-0/-home-user-ricca-designs-/7d4b9392-3709-5b3c-b3c8-5df7ba7c4e43/scratchpad/kp/rr/p10-10.jpg', '/tmp/claude-0/-home-user-ricca-designs-/7d4b9392-3709-5b3c-b3c8-5df7ba7c4e43/scratchpad/kp/rr/p26-26.jpg', '/tmp/claude-0/-home-user-ricca-designs-/7d4b9392-3709-5b3c-b3c8-5df7ba7c4e43/scratchpad/kp/rr/p36-36.jpg'], strip=['works/ricca-2490-1-800', 'works/ricca-2515-1-800', 'works/ricca-2521-1-800'],
         materials=[('Каркас', 'Берёзовая фанера и сухой брус'),
                    ('Наполнитель', 'ELAX / EHR — пена, которая держит форму'),
                    ('Обивка', 'Ткани из согласованной коллекции: велюр, букле, шенилл, рогожка'),
@@ -100,7 +100,7 @@ def build(key):
     total = sum(p for _, items in d['groups'] for *_, p in items)
     pre, rest = round(total * .7), total - round(total * .7)
     T = 3 if key == 'soft' else 4
-    cover = f'''<div class="cov-ph"><img src="file://{d['photo']}" alt=""></div>
+    cover = f'''<div class="cov-ph"><img src="file://{d['photo']}" alt=""><span class="vis">Визуализация проекта</span></div>
 <div class="cov">
   <p class="kick">Коммерческое предложение</p>
   <h1>Selin Residence</h1>
@@ -122,6 +122,7 @@ def build(key):
 <div class="opt"><h3>Как снизить стоимость</h3><ul>{''.join(f'<li>{x}</li>' for x in d['optim'])}</ul>
 <p>Покажем варианты на образцах и пересчитаем смету за 1 рабочий день.</p></div>'''
     strip = ''.join(f'<img src="file://{R}/img/{s if "/" in s else "objects/office/" + s + "-1000"}.webp" alt="">' for s in d['strip'])
+    rend = ''.join(f'<img src="file://{x}" alt="">' for x in d['renders'])
     p4 = f'''<h2>Оплата и сроки</h2>
 <table class="pay"><tr><td>Итого</td><td>{fmt(total)}</td></tr><tr><td>Предоплата 70% — при запуске</td><td>{fmt(pre)}</td></tr><tr><td>Остаток 30% — перед доставкой</td><td>{fmt(rest)}</td></tr></table>
 <ol class="steps"><li><b>Замер и согласование.</b> Проверяем размеры на объекте, утверждаем материалы, оттенки и чертежи.</li>
@@ -130,7 +131,7 @@ def build(key):
 <div class="mgr"><div class="mgr-v"><img src="file://{R}/kp/selin/manager-poster.jpg" alt=""><span>▶</span></div>
 <div class="mgr-t"><h3>Ваш менеджер-технолог</h3><p>Ведёт проект от образцов до приёмки: график, контроль узлов и отделки по чертежам. Видео — о нашей работе на объекте.</p>
 <div class="qr">{qr_svg(VIDEO_URL)}<a href="{VIDEO_URL}">ricca.design/kp/selin</a></div></div></div>
-<div class="strip">{strip}</div>
+<p class="cap">Проект Selin Residence · визуализация</p><div class="strip">{rend}</div><p class="cap">Наши выполненные работы</p><div class="strip">{strip}</div>
 <p class="note">Не входят: стулья, техника, сантехника, свет, межкомнатные двери; общестроительные работы и подключение к сетям. Изделия ставим на подготовленные основания. Цена фиксируется после замера.</p>'''
     if key == 'soft':
         body = page(cover, 1, T, 'p-cov') + page(spec + '<div class="gap"></div>' + p3, 2, T) + page(p4, 3, T)

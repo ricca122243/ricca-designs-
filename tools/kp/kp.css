@@ -73,3 +73,8 @@ dt { font: 500 7pt/1.2 'Montserrat'; letter-spacing: .12em; text-transform: uppe
 .note { margin-top: auto; font-size: 7.5pt; color: var(--ink-2); }
 .gap { height: 0; flex: none; }
 .pg h2 + .mat { margin-top: -1mm; } .gap + h2 { margin-top: 6mm; }
+.cov-ph { position: relative; }
+.vis { position: absolute; right: 18mm; bottom: 5mm; font: 500 6.5pt/1 'Montserrat'; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.85); }
+.cap { margin: 5mm 0 2mm; font: 500 7pt/1 'Montserrat'; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.cap + .strip { margin-top: 0; }
+.strip img { height: 36mm; }
