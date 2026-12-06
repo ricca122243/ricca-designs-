@@ -6,6 +6,25 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'ricca')) +
 s = open(ROOT + 'index.html', encoding='utf-8').read()
 
 TEXT = {
+    'Угловой диван для жилого комплекса: упаковали в&nbsp;ателье, привезли своей бригадой, занесли и&nbsp;собрали на&nbsp;месте. В&nbsp;конце видео&nbsp;— готовый диван в&nbsp;интерьере вблизи: ткань, швы, канты подушек.': 'A&nbsp;corner sofa for a&nbsp;residential complex: packed at&nbsp;the atelier, delivered by&nbsp;our own crew, carried in&nbsp;and assembled on&nbsp;site. At&nbsp;the end&nbsp;— the&nbsp;finished sofa up&nbsp;close: fabric, seams, piped cushions.',
+    'Своё производство в&nbsp;Алматы: здесь делаем мягкую и&nbsp;корпусную мебель&nbsp;— от&nbsp;чертежа до&nbsp;упаковки. Каждый мастер отвечает за&nbsp;свой этап, менеджер-технолог проверяет изделие на&nbsp;каждом из&nbsp;них.': 'Our own workshop in&nbsp;Almaty: we make upholstered and&nbsp;cabinet furniture here&nbsp;— from drawing to&nbsp;packing. Each craftsman owns a&nbsp;stage, and&nbsp;a&nbsp;production manager checks the&nbsp;piece at&nbsp;every one.',
+    '01&nbsp;· Чертёж и&nbsp;раскрой': '01&nbsp;· Drawing and&nbsp;cutting',
+    'Каждая деталь&nbsp;— по&nbsp;чертежу': 'Every part&nbsp;— to&nbsp;the drawing',
+    'После замера технолог делает чертёж изделия и&nbsp;программу для станка. Фрезерный станок с&nbsp;ЧПУ SCM вырезает детали каркаса из&nbsp;берёзовой фанеры с&nbsp;точностью до&nbsp;миллиметра: изгибы спинки, подлокотники, царги. Пыль сразу уходит в&nbsp;аспирацию, кромки получаются чистыми.': 'After measuring, the&nbsp;technologist draws the&nbsp;piece and&nbsp;writes the&nbsp;machine program. An&nbsp;SCM CNC router cuts the&nbsp;frame parts from birch plywood to&nbsp;the millimetre: back curves, armrests, rails. Dust goes straight into extraction, and&nbsp;the edges come out clean.',
+    'Каркас собираем из&nbsp;фанеры и&nbsp;сухого бруса: соединения на&nbsp;клей и&nbsp;скобы, нагруженные узлы усиливаем. В&nbsp;сиденье натягиваем эластичные ремни или пружинную «змейку»&nbsp;— так посадка не&nbsp;проседает годами.': 'The&nbsp;frame is&nbsp;built from plywood and&nbsp;kiln-dried timber: glued and&nbsp;stapled joints, with load-bearing points reinforced. Elastic webbing or&nbsp;zigzag springs go across the&nbsp;seat&nbsp;— so&nbsp;it does not sag for years.',
+    '03&nbsp;· Посадка': '03&nbsp;· Seat',
+    'На&nbsp;каркас послойно клеим упругий пенополиуретан разной плотности: снизу&nbsp;— жёсткий, сверху&nbsp;— мягкий. Мягче или плотнее&nbsp;— решаете вы, на&nbsp;образцах в&nbsp;шоуруме.': 'High-resilience foam of&nbsp;different densities is&nbsp;glued onto the&nbsp;frame in&nbsp;layers: firm below, soft on&nbsp;top. Softer or&nbsp;firmer&nbsp;— you decide, on&nbsp;samples in&nbsp;the showroom.',
+    '04&nbsp;· Ткань, раскрой, пошив': '04&nbsp;· Fabric, cutting, sewing',
+    'Ткань выбираете в&nbsp;шоуруме. На&nbsp;раскройном столе размечаем её по&nbsp;лекалам модели и&nbsp;кроим так, чтобы рисунок и&nbsp;ворс шли в&nbsp;одну сторону на&nbsp;всех деталях.': 'You choose the&nbsp;fabric in&nbsp;the showroom. On&nbsp;the cutting table we mark it&nbsp;to&nbsp;the model’s patterns and&nbsp;cut it&nbsp;so the&nbsp;print and&nbsp;pile run the&nbsp;same way on&nbsp;every part.',
+    'Чехлы шьём на&nbsp;промышленных машинах Dürkopp&nbsp;Adler: ровная плотная строчка, кант по&nbsp;краю подушек, швы точно по&nbsp;линии.': 'Covers are sewn on&nbsp;industrial Dürkopp&nbsp;Adler machines: an&nbsp;even, tight stitch, piping along the&nbsp;cushion edges, seams exactly on&nbsp;line.',
+    '05&nbsp;· Обивка': '05&nbsp;· Upholstery',
+    'Обивщик натягивает ткань на&nbsp;каркас и&nbsp;закрепляет её скобами с&nbsp;изнанки. Следим, чтобы не&nbsp;было складок, а&nbsp;швы шли ровно по&nbsp;граням. Затем ставим ножки и&nbsp;механизмы.': 'The&nbsp;upholsterer stretches the&nbsp;fabric over the&nbsp;frame and&nbsp;staples it&nbsp;on&nbsp;the inside. No&nbsp;wrinkles, seams straight along the&nbsp;edges. Then legs and&nbsp;mechanisms go on.',
+    '06&nbsp;· Корпусная мебель': '06&nbsp;· Cabinet furniture',
+    'Шкафы, кухни, стеновые панели': 'Wardrobes, kitchens, wall panels',
+    'Плиты ЛДСП и&nbsp;МДФ раскраиваем на&nbsp;форматно-раскроечном станке по&nbsp;карте раскроя. Торцы закрываем на&nbsp;кромкооблицовочном станке: кромка ложится на&nbsp;клей ровно, без зазоров.': 'Chipboard and&nbsp;MDF boards are cut on&nbsp;a&nbsp;panel saw to&nbsp;a&nbsp;cutting map. Edges are sealed on&nbsp;an&nbsp;edge banding machine: the&nbsp;edging is&nbsp;glued on&nbsp;evenly, with no&nbsp;gaps.',
+    'Фасады из&nbsp;МДФ красим в&nbsp;покрасочной камере: грунт, шлифовка, затем несколько слоёв эмали. Оттенок и&nbsp;степень матовости заранее утверждаем с&nbsp;вами на&nbsp;образце.': 'MDF fronts are painted in&nbsp;a&nbsp;spray booth: primer, sanding, then several coats of&nbsp;enamel. The&nbsp;shade and&nbsp;sheen are approved with you on&nbsp;a&nbsp;sample first.',
+    'Фасады без перепадов и&nbsp;сколов': 'Fronts flush, without chips',
+    'Готовое изделие упаковываем в&nbsp;плёнку и&nbsp;картонные уголки и&nbsp;везём на&nbsp;объект своей бригадой.': 'Finished pieces are wrapped in&nbsp;film with cardboard corners and&nbsp;delivered by&nbsp;our own crew.',
     # форма заявки на главной (23 ноября)
     'Оставить заявку': 'Leave a request',
     'Перезвоним, уточним размер и&nbsp;ткань и&nbsp;рассчитаем стоимость.': 'We’ll call you back, confirm the size and fabric, and prepare a&nbsp;quote.',
@@ -222,6 +241,17 @@ TEXT = {
     'Выбрать': 'Choose',
 }
 ATTR = {
+    'Видео: доставка и установка углового дивана в ЖК Selin Residence': 'Video: delivering and installing a corner sofa at Selin Residence',
+    'Цех RICCA DESIGNS: мастера собирают каркас дивана, позади станок с ЧПУ, листы фанеры и рулоны ткани': 'RICCA DESIGNS workshop: craftsmen assemble a sofa frame, with a CNC machine, plywood sheets and fabric rolls behind',
+    'Станок с ЧПУ вырезает детали каркаса из листа берёзовой фанеры, мастер следит за пультом': 'A CNC router cuts frame parts from a birch plywood sheet while a craftsman watches the controls',
+    'Мастер собирает каркас дивана из фанеры и бруса, в сиденье натянуты ремни': 'A craftsman assembles a sofa frame from plywood and timber, with webbing across the seat',
+    'Мастер клеит слои пенополиуретана на каркас дивана': 'A craftsman glues layers of foam onto a sofa frame',
+    'Мастер размечает ткань мелом по лекалам и кроит её на раскройном столе': 'A craftswoman marks fabric with chalk to the patterns and cuts it on the cutting table',
+    'Швея шьёт чехол подушки с кантом на промышленной швейной машине': 'A seamstress sews a piped cushion cover on an industrial sewing machine',
+    'Обивщик натягивает ткань на подлокотник дивана и закрепляет её степлером': 'An upholsterer stretches fabric over a sofa armrest and staples it',
+    'Мастер подаёт деталь в кромкооблицовочный станок, рядом стопки раскроенных плит': 'A craftsman feeds a panel into an edge banding machine, with stacks of cut boards nearby',
+    'Маляр в респираторе красит фасады из МДФ в покрасочной камере': 'A painter in a respirator sprays MDF fronts in a spray booth',
+    'Мастер проверяет швы готового дивана, второй упаковывает диван в плёнку для доставки': 'One craftsman checks the seams of a finished sofa, another wraps a sofa in film for delivery',
     'bcc.kz — Instagram (откроется в новой вкладке)': 'bcc.kz — Instagram (opens in a new tab)',
     'The Ritz-Carlton — Instagram (откроется в новой вкладке)': 'The Ritz-Carlton — Instagram (opens in a new tab)',
     'FENDI — Instagram (откроется в новой вкладке)': 'FENDI — Instagram (opens in a new tab)',

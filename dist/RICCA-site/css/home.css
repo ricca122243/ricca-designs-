@@ -259,7 +259,7 @@ body { counter-reset: sec 2; }
 
 /* ателье: кадры одного стиля — светлый лофт, дуб, чёрный металл (владелец утвердил 11 ноября). Кадр во всю ширину колонки, в своих пропорциях, без фильтра */
 .atelier__grid--one { grid-template-columns: minmax(0, 1fr) !important; }
-.atelier__ph--hero { aspect-ratio: 2400 / 1792; }
+.atelier__ph--hero { aspect-ratio: 2000 / 1116; }
 .atelier__ph--hero img { filter: none; }
 @media (min-width: 900px) { .atelier__grid--one { max-width: 1040px; } }   /* компьютер: кадр не выше экрана */
 
@@ -489,3 +489,11 @@ html[data-ny] .intro > :not(.intro__snow) { position: relative; z-index: 1; }
 }
 /* шары висят от верха первого экрана (js/winter.js): правило выше делает детей блока relative — здесь возвращаем absolute */
 html[data-ny] .intro > .ny-balls { position: absolute; left: 0; top: 0; z-index: 2; }
+
+/* видео с объекта в «Наших работах» (6 декабря 2026) */
+.wvid { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 32px; align-items: center; margin: 40px 0 0; }
+.wvid video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; background: #000; object-fit: cover; }
+.wvid figcaption { display: grid; gap: 8px; max-width: 46ch; }
+.wvid figcaption b { font-weight: 500; font-size: 18px; }
+.wvid figcaption span { color: var(--ink-2, #5E6166); line-height: 1.55; }
+@media (max-width: 720px) { .wvid { grid-template-columns: 1fr; gap: 14px; justify-items: start; } .wvid video { width: min(72vw, 300px); } }

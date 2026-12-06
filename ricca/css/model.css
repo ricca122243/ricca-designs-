@@ -298,3 +298,12 @@ html.is-locked .ny-toggle { opacity: 0; visibility: hidden; transition: opacity 
 @media (prefers-reduced-motion: no-preference) { .ny-toggle.is-on:active { transform: scale(.96); } }
 @media (prefers-reduced-motion: reduce) { .ny-toggle { display: none; } }
 @media print { .ny-garland, .ny-balls, .ny-snow, .ny-toggle { display: none; } }
+
+/* видео с объекта в «Наших работах» (6 декабря 2026) */
+.wvid { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 32px; align-items: center; margin: 40px 0 0; }
+.wvid video { display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; background: #000; object-fit: cover; }
+.wvid figcaption { display: grid; gap: 8px; max-width: 46ch; }
+.wvid figcaption b { font-weight: 500; font-size: 18px; }
+.wvid figcaption span { color: var(--ink-2, #5E6166); line-height: 1.55; }
+@media (max-width: 720px) { .wvid { grid-template-columns: 1fr; gap: 14px; justify-items: start; } .wvid video { width: min(72vw, 300px); } }
+.mp-sec > .wvid { padding: 0 var(--g); }
