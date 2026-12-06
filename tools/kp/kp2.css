@@ -122,3 +122,11 @@ dt { font: 500 11pt/1.3 "Montserrat"; color: #3A3D42; }
 .ab-t { margin-top: 12mm; } .ab-lead { margin-bottom: 4mm; }
 .logos { grid-template-columns: repeat(3, 1fr); }
 .logos li { height: 40mm; } .logos img { max-width: 48mm; }
+/* разрядка тысяч: заметный зазор между группами по три цифры */
+:root { --num-gap: .34em; --cur-gap: .3em; }
+.th { display: inline-block; width: var(--num-gap); }
+.cur { display: inline-block; width: var(--cur-gap); }
+/* разрядка тысяч: заметный зазор между группами по три цифры */
+:root { --num-gap: .34em; --cur-gap: .3em; }
+.th { display: inline-block; width: var(--num-gap); }
+.cur { display: inline-block; width: var(--cur-gap); }

@@ -6,7 +6,9 @@ RR = OUT + '/r2/'
 VIDEO = 'https://ricca.design/kp/selin/'
 OFFICE = 'https://ricca.design/projects/office'
 DATE = '06.12.2026'
-fmt = lambda n: f'{n:,}'.replace(',', ' ') + ' ₸'
+fmt = lambda n: f'{n:,}'.replace(',', '<i class="th"></i>') + '<i class="cur"></i>₸'
+import re as _r0
+gap = lambda t: _r0.sub('[ \u00a0\u202f]₸', '<i class="cur"></i>₸', _r0.sub('(\\d)[ \u00a0\u202f](\\d{3})', '\\1<i class="th"></i>\\2', t))
 e = html.escape
 img = lambda n: f'file://{OUT}/gen/{n}.jpg' if isinstance(n, str) and not n.startswith('v') else f'file://{RR}{n}.jpg'
 
@@ -97,7 +99,7 @@ def page(inner, n, T, cls=''):
             f'<footer class="ft"><span>ricca.design · +7 707 955 08 08</span><span>{n:02d} / {T:02d}</span></footer></section>')
 
 def items_tbl(items):
-    return '<table class="it">' + ''.join(f'<tr><td><b>{e(t)}</b><small>{e(s)}</small></td><td>{fmt(p)}</td></tr>' for t, s, p in items) + '</table>'
+    return '<table class="it">' + ''.join(f'<tr><td><b>{e(t)}</b><small>{gap(e(s))}</small></td><td>{fmt(p)}</td></tr>' for t, s, p in items) + '</table>'
 
 def room(title, photos, items, big=False):
     st = sum(p for *_, p in items)
