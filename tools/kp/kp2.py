@@ -147,7 +147,7 @@ def build(key):
 <a class="off" href="{OFFICE}"><span class="cap">Esentai City — наш объект</span>
 <span class="esc">Шпон, LED-подсветка, мягкая мебель — под ключ.</span>
 <span class="strip">{office}</span></a>
-<p class="note">Не входят: стулья, столы, техника, сантехника, свет, двери.</p>'''))
+<p class="note">Не входят: отдельностоящие столы и стулья, матрасы, техника, сантехника, стеклоблоки, межкомнатные двери, подвесные светильники и декор.</p>'''))
     pages.append(('', about_page()))
     T = len(pages)
     body = ''.join(page(inner, i + 1, T, cls) for i, (cls, inner) in enumerate(pages))
