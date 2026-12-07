@@ -497,3 +497,14 @@ html[data-ny] .intro > .ny-balls { position: absolute; left: 0; top: 0; z-index:
 .wvid figcaption b { font-weight: 500; font-size: 18px; }
 .wvid figcaption span { color: var(--ink-2, #5E6166); line-height: 1.55; }
 @media (max-width: 720px) { .wvid { grid-template-columns: 1fr; gap: 14px; justify-items: start; } .wvid video { width: min(72vw, 300px); } }
+
+/* ателье без фото (7 декабря 2026): слева текст, справа три факта — раздел не оставляет пустого поля. Фото вернутся — убрать .atelier--text */
+.atelier--text .atelier__text .txt { text-align: left; max-width: 34ch; }
+.atelier--text .atelier__facts { margin: 0; }
+@media (min-width: 900px) {
+  .sec.atelier.atelier--text .atelier__in { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: end; }
+  .sec.atelier.atelier--text .atelier__text { grid-column: 1; }
+  .sec.atelier.atelier--text .atelier__facts { grid-column: 2; }
+  .atelier--text .atelier__facts b { font-size: 44px; }
+  .atelier--text .atelier__facts span { font-size: 15px; }
+}
