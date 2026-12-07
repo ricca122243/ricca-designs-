@@ -137,7 +137,7 @@
      изделие в нём не поднять выше текста; --pos-m — точка привязки кадра на телефоне). Строка ниже ставит html[data-hero] до разметки;
      без JS виден постер. Высота min(100svh, 900px) / телефон 78svh задана в CSS — при загрузке ничего не сдвигается.
      Ряд .hero__nav (точки, счётчик, пауза) заполняет js/hero.js. js/site.js от первого экрана нужен только .hero (высота — для шапки). ═════════ -->
-<script>document.documentElement.dataset.hero = (location.search.match(/[?&]hero=([12])(?:&|$)/) || [0, '0'])[1];</script>
+<script>document.documentElement.dataset.hero = (location.search.match(/[?&]hero=([012])(?:&|$)/) || [0, '1'])[1];</script>
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="hero__media" aria-hidden="true">
     <picture class="hero__poster">
@@ -147,10 +147,9 @@
     <video class="hero__video" muted loop playsinline preload="none" tabindex="-1" data-desktop="video/hero-desktop" data-mobile="video/hero-mobile"></video>
     <template id="hero-slides">
       <ul class="hero__slides">
-        <li class="hero__slide is-on" style="--pos: 50% 50%; --pos-m: 78% 100%"><img src="img/works/C9h3Txai1KF-1-800.webp" srcset="img/works/C9h3Txai1KF-1-800.webp 800w, img/works/C9h3Txai1KF-1-1600.webp 1600w" sizes="100vw" width="1600" height="1600" alt="" fetchpriority="high" decoding="async"></li>
-        <li class="hero__slide" data-phone="0" style="--pos: 50% 55%"><img data-src="img/works/DdAJz7PiC61-6-800.webp" data-srcset="img/works/DdAJz7PiC61-6-800.webp 600w, img/works/DdAJz7PiC61-6-1600.webp 1200w" data-sizes="100vw" width="1200" height="1600" alt="" fetchpriority="low" decoding="async"></li>
-        <li class="hero__slide" style="--pos: 50% 58%; --pos-m: 46% 100%"><img data-src="img/works/C0EZbsnoxni-1-800.webp" data-srcset="img/works/C0EZbsnoxni-1-800.webp 800w, img/works/C0EZbsnoxni-1-1600.webp 1200w" data-sizes="100vw" width="1200" height="1200" alt="" fetchpriority="low" decoding="async"></li>
-        <li class="hero__slide" data-phone="0" style="--pos: 50% 50%"><img data-src="img/works/DKkV-ORIobz-1-800.webp" data-srcset="img/works/DKkV-ORIobz-1-800.webp 640w, img/works/DKkV-ORIobz-1-1600.webp 1280w" data-sizes="100vw" width="1280" height="1600" alt="" fetchpriority="low" decoding="async"></li>
+        <li class="hero__slide is-on" style="--pos: 50% 62%; --pos-m: 30% 60%"><img src="img/objects/office/office-04-1000.webp" srcset="img/objects/office/office-04-1000.webp 1000w, img/objects/office/office-04.webp 2000w" sizes="100vw" width="2000" height="1505" alt="" fetchpriority="high" decoding="async"></li>
+        <li class="hero__slide" style="--pos: 50% 60%; --pos-m: 22% 60%"><img data-src="img/objects/office/office-01-1000.webp" data-srcset="img/objects/office/office-01-1000.webp 1000w, img/objects/office/office-01.webp 2000w" data-sizes="100vw" width="2000" height="1505" alt="" fetchpriority="low" decoding="async"></li>
+        <li class="hero__slide" style="--pos: 50% 58%; --pos-m: 36% 60%"><img data-src="img/objects/office/office-03-1000.webp" data-srcset="img/objects/office/office-03-1000.webp 1000w, img/objects/office/office-03.webp 2000w" data-sizes="100vw" width="2000" height="1505" alt="" fetchpriority="low" decoding="async"></li>
       </ul>
     </template>
     <span class="hero__shade"></span>

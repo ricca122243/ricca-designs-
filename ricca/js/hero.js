@@ -19,7 +19,7 @@
     : { frames: 'Кадры с работами', frame: (i, n) => `Кадр ${i} из ${n}`, stop: 'Остановить смену кадров', play: 'Запустить смену кадров', vStop: 'Остановить видео', vPlay: 'Включить видео' };
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const saveData = !!(navigator.connection && navigator.connection.saveData);
-  if (!root.dataset.hero) root.dataset.hero = (location.search.match(/[?&]hero=([12])(?:&|$)/) || [0, '0'])[1];   // страховка, если строка в #top не выполнилась
+  if (!root.dataset.hero) root.dataset.hero = (location.search.match(/[?&]hero=([012])(?:&|$)/) || [0, '1'])[1];   // страховка, если строка в #top не выполнилась
   const pad = (n) => String(n).padStart(2, '0');
   const ico = (id) => `<svg class="ico" aria-hidden="true"><use href="#${id}"/></svg>`;
   // кнопка пауза/пуск: aria-pressed — «остановлено»
