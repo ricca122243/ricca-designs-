@@ -2,7 +2,9 @@
    Где: главная и /en (#lead), страницы моделей, проекта и HoReCa (#write), конструктор (шаг «Итог»).
    Разметка: <div data-lead [data-lead-interest="sofa|bed|other"] [data-lead-cfg]></div> — форму строит этот файл.
    Отправка: 1) POST /api/lead → Netlify Function → Telegram (netlify/functions/lead.mjs);
-             2) та же заявка в Netlify Forms (форма «lead», резерв). Удалась хотя бы одна — показываем «Спасибо».
+             2) та же заявка в Netlify Forms (форма «lead») — запись про запас, её никто не читает каждый день.
+             «Спасибо, перезвоним» показываем, только когда заявка дошла в Telegram. Не дошла (8 декабря) — не красная ошибка,
+             а шаг «Остался один шаг»: кнопка «Отправить в WhatsApp» с уже заполненным текстом и «Изменить данные».
    Спам: поле-ловушка bot-field (скрыто, человек не заполняет), капчи нет.
    Метки первого визита (UTM, страница входа, откуда пришли) — sessionStorage «ricca:first», уходят в заявку.
    Аналитика: после успешной отправки — событие ricca:lead (его слушает js/analytics.js).
@@ -97,9 +99,13 @@
   <div class="lead__send"><button class="lead__btn" type="submit">${esc(tr('Отправить заявку'))}</button>
   <p class="lead__fine">${esc(tr('Отправляя заявку, вы даёте согласие на обработку'))} <a href="/privacy.html">${esc(tr('персональных данных'))}</a>.</p></div>
 </form>
-<div class="lead__ok" tabindex="-1" hidden><p class="lead__ok-t">${esc(tr('Спасибо! Перезвоним в течение 15 минут в рабочее время.'))}</p><a class="lead__btn lead__btn--line" href="${esc(waUrl(waHello()))}" target="_blank" rel="noopener">${WA_ICO}${esc(tr('Написать в WhatsApp'))}</a></div>`;
+<div class="lead__ok" data-ok tabindex="-1" hidden><p class="lead__ok-t">${esc(tr('Спасибо! Перезвоним в течение 15 минут в рабочее время.'))}</p><a class="lead__btn lead__btn--line" href="${esc(waUrl(waHello()))}" target="_blank" rel="noopener">${WA_ICO}${esc(tr('Написать в WhatsApp'))}</a></div>
+<div class="lead__ok lead__wa" data-wa tabindex="-1" hidden><p class="lead__ok-t">${esc(tr('Остался один шаг'))}</p><p class="lead__wa-p">${esc(tr('Нажмите кнопку — заявка уйдёт нам в WhatsApp. Имя и телефон уже в сообщении.'))}</p><a class="lead__btn" data-wa-send href="${esc(waUrl(waHello()))}" target="_blank" rel="noopener">${WA_ICO}${esc(tr('Отправить в WhatsApp'))}</a><button class="lead__back" type="button">${esc(tr('Изменить данные'))}</button></div>`;
 
-    const form = host.querySelector('form'), ok = host.querySelector('.lead__ok'), err = host.querySelector('.lead__err'), btn = host.querySelector('button[type="submit"]');
+    const form = host.querySelector('form'), ok = host.querySelector('[data-ok]'), wa = host.querySelector('[data-wa]'), waSend = wa.querySelector('[data-wa-send]'), err = host.querySelector('.lead__err'), btn = host.querySelector('button[type="submit"]');
+    const place = () => (host.hasAttribute('data-lead-cfg') ? 'configurator' : (host.closest('[id]') || {}).id || 'page');
+    const show = (box) => { form.hidden = true; box.hidden = false; box.focus({ preventScroll: true }); const r = box.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight) box.scrollIntoView({ block: 'center' }); };
+    wa.querySelector('.lead__back').addEventListener('click', () => { wa.hidden = true; form.hidden = false; form.elements.name.focus(); });
     const f = form.elements; maskPhone(f.phone);
     const mark = (inp, box, text) => { inp.setAttribute('aria-invalid', text ? 'true' : 'false'); box.textContent = text || ''; box.hidden = !text; if (text) inp.setAttribute('aria-describedby', box.id); else inp.removeAttribute('aria-describedby'); };
     const check = () => {
@@ -142,17 +148,19 @@
         fetch('/', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: flat.toString() }).then((r) => { if (!r.ok) throw new Error('forms'); }),
       ]);
       busy = false; btn.disabled = false; btn.textContent = tr('Отправить заявку');
-      if (sent.some((s) => s.status === 'fulfilled')) {
-        form.hidden = true; ok.hidden = false; ok.focus({ preventScroll: true });
+      const fire = () => { if (!data['bot-field']) document.dispatchEvent(new CustomEvent('ricca:lead', { detail: { interest: data.interest, place: place() } })); };
+      if (sent[0].status === 'fulfilled') {
+        show(ok);
         /* аналитика (js/analytics.js): событие Lead — страница и тип товара, без имени и телефона. Заявку из поля-ловушки не считаем */
-        if (!data['bot-field']) document.dispatchEvent(new CustomEvent('ricca:lead', { detail: { interest: data.interest, place: host.hasAttribute('data-lead-cfg') ? 'configurator' : (host.closest('[id]') || {}).id || 'page' } }));
-        const r = ok.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight) ok.scrollIntoView({ block: 'center' });
+        fire();
         return;
       }
-      /* не ушло никуда (нет сети, сервис недоступен): заявку не теряем — предлагаем WhatsApp с уже заполненным текстом */
+      /* в Telegram не ушло (нет сети, сервис недоступен или не настроен): заявку не теряем — остаётся один шаг,
+         отправить её нам в WhatsApp; текст с именем и телефоном уже заполнен. Событие Lead — по нажатию этой кнопки */
       const text = [waHello(), `${tr('Имя')}: ${data.name}`, `${tr('Телефон')}: ${data.phone}`, data.comment].filter(Boolean).join('\n');
-      err.innerHTML = `${esc(tr('Не удалось отправить.'))} <a href="${esc(waUrl(text))}" target="_blank" rel="noopener">${esc(tr('Напишите нам в WhatsApp'))}</a>${esc(tr(' — данные уже в сообщении.'))}`;
-      err.hidden = false;
+      waSend.href = waUrl(text);
+      waSend.onclick = () => { fire(); waSend.onclick = null; };
+      show(wa);
     });
   }
   document.querySelectorAll('[data-lead]').forEach(mount);

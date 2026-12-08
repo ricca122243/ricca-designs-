@@ -21,7 +21,8 @@
     'Отправляя заявку, вы даёте согласие на обработку': 'By sending the request, you consent to the processing of your', 'персональных данных': 'personal data',
     'Спасибо! Перезвоним в течение 15 минут в рабочее время.': "Thank you! We'll call you back within 15 minutes during working hours.",
     'Укажите имя': 'Enter your name', 'Введите номер полностью': 'Enter the full number', 'Выберите вариант': 'Choose an option',
-    'Не удалось отправить.': "Couldn't send the request.", 'Напишите нам в WhatsApp': 'Message us on WhatsApp', ' — данные уже в сообщении.': ' — your details are already in the message.',
+    'Остался один шаг': 'One step left', 'Нажмите кнопку — заявка уйдёт нам в WhatsApp. Имя и телефон уже в сообщении.': 'Tap the button and your request goes to us on WhatsApp. Your name and phone are already in the message.',
+    'Отправить в WhatsApp': 'Send via WhatsApp', 'Изменить данные': 'Edit details',
     // готовые тексты WhatsApp (CONFIG.msg)
     'Здравствуйте! Хочу узнать о мебели RICCA на заказ.': "Hello! I'd like to know more about RICCA custom furniture.",
     'Здравствуйте! У меня вопрос по мебели RICCA.': 'Hello! I have a question about RICCA furniture.',

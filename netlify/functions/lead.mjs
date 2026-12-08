@@ -4,7 +4,10 @@
      TELEGRAM_CHAT_ID   — id чата или группы, куда приходят заявки.
    В коде и в репозитории их нет. Резерв — Netlify Forms (форма «lead», её шлёт js/lead.js параллельно).
    Защита: только POST, только со своих адресов, поле-ловушка (bot-field), обрезка длины, текст без разметки.
-   TELEGRAM_API_BASE — необязательная переменная для локальной проверки (подставной сервер вместо api.telegram.org). */
+   TELEGRAM_API_BASE — необязательная переменная для локальной проверки (подставной сервер вместо api.telegram.org).
+   Настройка чата без программиста (8 декабря): пока TELEGRAM_CHAT_ID не задан, GET /api/lead?setup=1 смотрит, из какого чата боту
+   написали команду /ricca, и отдаёт номер этого чата (только номер и тип, без имён) — его остаётся записать в TELEGRAM_CHAT_ID.
+   Как только чат задан, этот адрес отвечает 404. */
 
 const ALLOWED_HOSTS = /^(ricca\.design|www\.ricca\.design|ricca-demo\.netlify\.app|[a-z0-9-]+--ricca-demo\.netlify\.app|[a-z0-9-]+--ricca-design[a-z0-9-]*\.netlify\.app|localhost(:\d+)?|127\.0\.0\.1(:\d+)?)$/i;
 const INTEREST = { sofa: 'Диван', bed: 'Кровать', other: 'Другое' };
@@ -24,7 +27,22 @@ function phoneOf(v) {
 }
 const prettyPhone = (p) => p.replace(/^\+7(\d{3})(\d{3})(\d{2})(\d{2})$/, '+7 $1 $2-$3-$4');
 
+async function setup() {
+  if (env('TELEGRAM_CHAT_ID')) return json(404, { ok: false, error: 'not_found' });
+  const token = env('TELEGRAM_BOT_TOKEN');
+  if (!token) return json(503, { ok: false, error: 'no_token' });
+  try {
+    const base = env('TELEGRAM_API_BASE') || 'https://api.telegram.org';
+    const r = await fetch(`${base}/bot${token}/getUpdates?limit=100`, { signal: AbortSignal.timeout(8000) });
+    const j = await r.json().catch(() => null);
+    if (!r.ok || !j || !j.ok) return json(502, { ok: false, error: 'telegram', code: r.status });
+    const hit = j.result.map((u) => u.message || u.channel_post).filter((m) => m && /^\/ricca(@\w+)?(\s|$)/i.test(m.text || '')).pop();
+    return json(200, { ok: true, chat: hit ? { id: hit.chat.id, type: hit.chat.type } : null, updates: j.result.length });
+  } catch (e) { return json(502, { ok: false, error: 'telegram' }); }
+}
+
 export default async (req) => {
+  if (req.method === 'GET' && new URL(req.url).searchParams.has('setup')) return setup();
   if (req.method !== 'POST') return json(405, { ok: false, error: 'method' });
   const origin = req.headers.get('origin') || req.headers.get('referer') || '';
   if (origin && !ALLOWED_HOSTS.test(hostOf(origin))) return json(403, { ok: false, error: 'origin' });
