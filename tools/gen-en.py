@@ -267,7 +267,7 @@ ATTR = {
     'Восемь озёр — Instagram (откроется в новой вкладке)': 'Vosem Ozer (Eight Lakes) resort — Instagram (opens in a new tab)',
     'MEGA Alma-Ata — Instagram (откроется в новой вкладке)': 'MEGA Alma-Ata — Instagram (opens in a new tab)',
     'Макао — Instagram (откроется в новой вкладке)': 'Macao — Instagram (opens in a new tab)',
-    'Ателье мягкой мебели RICCA DESIGNS в Алматы: диваны, кровати и кресла на заказ по вашим размерам, фото или эскизу. Своё производство, изготовление до 30 дней, гарантия 5 лет.': 'RICCA DESIGNS — an upholstered furniture atelier in Almaty, Kazakhstan: sofas, beds and armchairs made to order from your photo, sketch or project. Any size and fabric, our own production, showroom at 208/2 Navoi St. 5-year warranty, delivery across Kazakhstan and worldwide.',
+    'Ателье мягкой мебели RICCA DESIGNS в Алматы: диваны, кровати и кресла на заказ по вашим размерам, фото или эскизу. До 30 дней, гарантия 5 лет.': 'RICCA DESIGNS — upholstered furniture atelier in Almaty: sofas, beds and armchairs made to order in any size and fabric. Own production, 5-year warranty.',
     'Диваны, кровати и кресла на заказ — в вашем размере и вашей ткани. Своё ателье, шоурум на Навои, 208/2. Гарантия 5 лет.': 'Sofas, beds and armchairs made to order — any size and fabric. Our own atelier, showroom at 208/2 Navoi St. 5-year warranty.',
     'Офис: фото проекта — листайте вбок': 'Office: project photos — swipe sideways',
     'Назад': 'Back',

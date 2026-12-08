@@ -61,7 +61,11 @@ function page(m) {
   const same = ALL.filter((x) => x.category === m.category && x.id !== m.id && x.photos?.length && x.short);
   const i0 = same.findIndex((x) => ALL.indexOf(x) > ALL.indexOf(m));
   const rec = [...same.slice(Math.max(i0, 0)), ...same.slice(0, Math.max(i0, 0))].slice(0, 4);
-  const desc = `${title} на заказ в Алматы — ${m.description} Размер и ткань под ваш интерьер, изготовление до 30 дней, гарантия 5 лет.`;
+  /* описание для поиска — до 160 знаков (8 декабря 2026): первое предложение описания модели и короткий хвост, если помещается */
+  const first = (m.description.match(/^.*?[.!?](?=\s|$)/) || [m.description])[0];
+  let desc = `${title} на заказ в Алматы — ${first}`;
+  if (desc.length > 158) desc = desc.slice(0, 157).replace(/[\s,;:—-]+\S*$/, '') + '…';
+  if ((desc + ' До 30 дней, гарантия 5 лет.').length <= 160) desc += ' До 30 дней, гарантия 5 лет.';
   const ld = [{ '@context': 'https://schema.org', '@type': 'Product', name: title, description: m.description, brand: { '@type': 'Brand', name: 'RICCA DESIGNS' }, image: m.photos.slice(0, 6).map((p) => `${SITE}/${p.src}`), category: catName, url: u },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[1, 'Главная', `${SITE}/`], [2, catName, CATURL[m.category] ? SITE + CATURL[m.category] : `${SITE}/#catalog/${m.category}`], [3, title, u]].map(([position, name, item]) => ({ '@type': 'ListItem', position, name, item })) }];
   const img = (p0, sizes, lazy = true) => { const t = TIGHT[p0.src]; const p = t ? { ...p0, src: t[0], src600: t[0].replace('.webp', '-900.webp'), w: t[1], h: t[2], w6: 900 } : p0; return `<img src="/${esc(p.src)}"${p.src600 ? ` srcset="/${esc(p.src600)} ${p.w6 || 600}w, /${esc(p.src)} ${p.w || 1400}w" sizes="${sizes}"` : ''} width="${p.w || 1200}" height="${p.h || 900}" alt="${esc(p.alt || title)}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">` };
