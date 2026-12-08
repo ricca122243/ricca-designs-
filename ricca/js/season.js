@@ -12,7 +12,7 @@
   if (!s) {
     var m;
     try { m = +new Intl.DateTimeFormat('en', { timeZone: 'Asia/Almaty', month: 'numeric' }).format(new Date()); } catch (e) { m = new Date().getMonth() + 1; }
-    s = 'summer';   /* 8 декабря 2026: страница всегда белая — как у премиальных мебельных брендов; сезон только по ?season= */
+    s = m === 12 || m <= 2 ? 'winter' : m <= 5 ? 'spring' : m <= 8 ? 'summer' : 'autumn';
   }
   /* Новый год (24 ноября, владелец: «новогодний вайб»): с 1 декабря по 14 января — <html data-ny="pre"> до праздника
      и data-ny="post" после 1 января. По нему js/snow.js включает снег на первом экране и поздравление.
@@ -28,9 +28,9 @@
     var parts = new Intl.DateTimeFormat('en', { timeZone: 'Asia/Almaty', month: 'numeric', day: 'numeric' }).formatToParts(new Date());
     parts.forEach(function (p) { if (p.type === 'month') md[0] = +p.value; if (p.type === 'day') md[1] = +p.value; });
   } catch (e) { var d0 = new Date(); md = [d0.getMonth() + 1, d0.getDate()]; }
-  /* 8 декабря 2026, владелец: «новогодний фронтенд» убрать — бренд премиальный. По дате больше не включается;
-     посмотреть можно только по ?ny=1 */
-  if (show) { ny = 'pre'; if (!/[?&]season=/.test(location.search)) s = 'winter'; }
+  if (md[0] === 12) ny = 'pre';
+  else if (md[0] === 1 && md[1] <= 14) ny = 'post';
+  else if (show) { ny = 'pre'; if (!/[?&]season=/.test(location.search)) s = 'winter'; }
   if (ny) h.setAttribute('data-ny', ny);
   h.setAttribute('data-season', s);
 })(document.documentElement);

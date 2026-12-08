@@ -46,7 +46,7 @@
       new Intl.DateTimeFormat('en', { timeZone: 'Asia/Almaty', month: 'numeric', day: 'numeric' }).formatToParts(new Date())
         .forEach((p) => { if (p.type === 'month') md[0] = +p.value; if (p.type === 'day') md[1] = +p.value; });
     } catch (e) { const d = new Date(); md = [d.getMonth() + 1, d.getDate()]; }
-    if (show) ny = 'on';   /* 8 декабря 2026: по дате не включается — только ?ny=1 */
+    if (md[0] === 12 || (md[0] === 1 && md[1] <= 14) || show) ny = 'on';
   }
   if (!ny) return;
 
