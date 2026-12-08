@@ -35,7 +35,7 @@ export function snowSeason(loc = location) {
     new Intl.DateTimeFormat('en', { timeZone: 'Asia/Almaty', month: 'numeric', day: 'numeric' }).formatToParts(new Date())
       .forEach((p) => { if (p.type === 'month') md[0] = +p.value; if (p.type === 'day') md[1] = +p.value; });
   } catch (e) { const d = new Date(); md = [d.getMonth() + 1, d.getDate()]; }
-  return show;   /* 8 декабря 2026: по дате не включается — только ?ny=1 */
+  return md[0] === 12 || (md[0] === 1 && md[1] <= 14) || show;
 }
 
 const prefGet = () => { try { return localStorage.getItem(STORE) !== 'off'; } catch (e) { return true; } };
