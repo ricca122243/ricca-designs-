@@ -91,7 +91,7 @@
   <p class="lead__hp" aria-hidden="true"><label>${esc(tr('Не заполняйте это поле'))} <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
   <div class="lead__row">
     <label class="lead__f" for="lead-name-${n}"><span>${esc(tr('Имя'))}</span><input id="lead-name-${n}" name="name" autocomplete="name" maxlength="80" required><em class="lead__msg" id="lead-name-e-${n}" hidden></em></label>
-    <label class="lead__f" for="lead-phone-${n}"><span>${esc(tr('Телефон'))}</span><input id="lead-phone-${n}" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" maxlength="18" required><em class="lead__msg" id="lead-phone-e-${n}" hidden></em></label>
+    <label class="lead__f" for="lead-phone-${n}"><span>${esc(tr('Телефон'))}</span><input id="lead-phone-${n}" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" maxlength="26" required><em class="lead__msg" id="lead-phone-e-${n}" hidden></em></label>
   </div>
   <fieldset class="lead__int"><legend>${esc(tr('Что интересует'))}</legend><div class="lead__chips">${opt('sofa', 'Диван')}${opt('bed', 'Кровать')}${opt('other', 'Другое')}</div><em class="lead__msg" data-int-e hidden></em></fieldset>
   <details class="lead__more"><summary>${esc(tr('Добавить комментарий'))}</summary><label class="lead__f" for="lead-note-${n}"><span>${esc(tr('Комментарий'))}</span><textarea id="lead-note-${n}" name="comment" rows="3" maxlength="600"></textarea></label></details>
@@ -143,10 +143,14 @@
       busy = true; btn.disabled = true; btn.textContent = tr('Отправляем…');
       const labels = { sofa: 'Диван', bed: 'Кровать', other: 'Другое' };
       const flat = new URLSearchParams({ 'form-name': 'lead', 'bot-field': data['bot-field'], name: data.name, phone: data.phone, interest: labels[data.interest], comment: data.comment, page: data.page, title: data.title, config: data.config, utm: UTM_KEYS.filter((k) => utm[k]).map((k) => `${k.slice(4)}=${utm[k]}`).concat(data.click ? [`click=${data.click}`] : [], data.landing ? [`landing=${data.landing}`] : [], data.ref ? [`ref=${data.ref}`] : []).join(', '), lang: data.lang });
+      /* запись про запас (Netlify Forms) уходит в фоне — её ответа не ждём; ответа Telegram ждём не дольше 15 секунд,
+         иначе при «зависшей» связи кнопка навсегда остаётся «Отправляем…» */
+      fetch('/', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: flat.toString(), keepalive: true }).catch(() => {});
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
       const sent = await Promise.allSettled([
-        fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }).then((r) => { if (!r.ok) throw new Error('lead'); }),
-        fetch('/', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: flat.toString() }).then((r) => { if (!r.ok) throw new Error('forms'); }),
+        fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data), signal: ctl.signal }).then((r) => { if (!r.ok) throw new Error('lead'); }),
       ]);
+      clearTimeout(timer);
       busy = false; btn.disabled = false; btn.textContent = tr('Отправить заявку');
       const fire = () => { if (!data['bot-field']) document.dispatchEvent(new CustomEvent('ricca:lead', { detail: { interest: data.interest, place: place() } })); };
       if (sent[0].status === 'fulfilled') {
@@ -157,7 +161,7 @@
       }
       /* в Telegram не ушло (нет сети, сервис недоступен или не настроен): заявку не теряем — остаётся один шаг,
          отправить её нам в WhatsApp; текст с именем и телефоном уже заполнен. Событие Lead — по нажатию этой кнопки */
-      const text = [waHello(), `${tr('Имя')}: ${data.name}`, `${tr('Телефон')}: ${data.phone}`, data.comment].filter(Boolean).join('\n');
+      const text = [data.config || waHello(), `${tr('Имя')}: ${data.name}`, `${tr('Телефон')}: ${data.phone}`, `${tr('Интересует')}: ${tr(labels[data.interest])}`, data.comment].filter(Boolean).join('\n');
       waSend.href = waUrl(text);
       waSend.onclick = () => { fire(); waSend.onclick = null; };
       show(wa);

@@ -14,6 +14,16 @@
   Cache-Control: public, max-age=86400
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+# Английский конструктор (/en/configurator) берёт те же файлы по адресам /en/… — им те же правила кэша
+/en/img/*
+  Cache-Control: public, max-age=86400
+/en/video/*
+  Cache-Control: public, max-age=86400
+/en/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+# Закрытые страницы для клиентов (/kp/…): ни страница, ни её видео и фото не должны попасть в поиск
+/kp/*
+  X-Robots-Tag: noindex, nofollow, noarchive
 # Защита для всех адресов сайта:
 # • HSTS — только https, без возврата на http;  • nosniff — браузер не «угадывает» тип файла;
 # • запрет встраивать сайт в чужие страницы (X-Frame-Options + frame-ancestors) — защита от подмены и кражи кликов;

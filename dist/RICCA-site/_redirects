@@ -1,3 +1,6 @@
+# 8 декабря: технический адрес хостинга не должен быть вторым сайтом — всё ведёт на ricca.design
+https://spontaneous-brioche-063df2.netlify.app/*  https://ricca.design/:splat  301!
+https://main--spontaneous-brioche-063df2.netlify.app/*  https://ricca.design/:splat  301!
 # 25 ноября (защита): инструкция о хостинге больше не публикуется — в ней названы репозиторий и ветка
 /КАК-ЗАЛИТЬ-НА-ХОСТИНГ.txt  /404  404!
 /%D0%9A%D0%90%D0%9A-%D0%97%D0%90%D0%9B%D0%98%D0%A2%D0%AC-%D0%9D%D0%90-%D0%A5%D0%9E%D0%A1%D0%A2%D0%98%D0%9D%D0%93.txt  /404  404!
