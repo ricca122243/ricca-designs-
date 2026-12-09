@@ -1,0 +1,20 @@
+/* ═════════ «Дизайнерам интерьера» на главной — ПРЕДЛОЖЕНИЕ 9 декабря 2026 (в css/home.css ещё нет; см. block.html) ═════════
+   Белый раздел сразу после чёрного «Для бизнеса»: та же сетка 12 колонок, что у .biz__in--photo (home.css), только зеркально —
+   фото слева (7 колонок), текст справа (с 9-й). Телефон: фото сверху во всю ширину, под ним ярлык, заголовок, строка и кнопка.
+   Только токены сайта (DESIGN.md, раздел 2): --ink, --ink-2, --product-bg, --gap, --r-photo, заголовок через --f-display/--w-display.
+   Расстояния (DESIGN.md 2.3): текст → текст 16 px на телефоне и 24 px на компьютере, фото → текст 24–28 px.
+   Движение — только общее появление .rv (site.js); своего нет. Без теней, градиентов и новых цветов. */
+.dzb__in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 28px; align-items: center; }
+.dzb__ph { grid-column: 1 / span 7; margin: 0; }
+.dzb__ph img { display: block; width: 100%; height: auto; border-radius: var(--r-photo); background: var(--product-bg); }
+.dzb__ph figcaption { margin-top: 12px; font: 400 13px/1.5 var(--sans); color: var(--ink-2); }
+.dzb__text { grid-column: 9 / -1; display: grid; gap: 24px; justify-items: start; }
+.dzb__head { max-width: 12em; font: var(--w-display) var(--h2)/var(--lh-h2) var(--f-display); letter-spacing: var(--ls-h2); color: var(--ink); text-wrap: balance; }
+.dzb__line { max-width: 34ch; }
+.dzb__text .btn { margin-top: 4px; }
+@media (max-width: 899.98px) {
+  .dzb__in { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+  .dzb__ph, .dzb__text { grid-column: 1 / -1; }
+  .dzb__text { gap: 16px; }
+}
+@media (max-width: 599.98px) { .dzb__text .btn { width: 100%; margin-top: 0; } }

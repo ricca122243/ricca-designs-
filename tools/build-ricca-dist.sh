@@ -158,8 +158,9 @@ cp tools/ricca-extra/_redirects "$OUT/"  # /en → en.html, /en/configurator →
 # «Приложение» (PWA): описание для телефона, фоновый помощник, страница «Нет интернета», значки
 cp "$SRC/manifest.webmanifest" "$SRC/en.webmanifest" "$SRC/sw.js" "$SRC/offline.html" "$SRC/404.html" "$OUT/"
 cp "$SRC/privacy.html" "$SRC/dokumenty.html" "$SRC/soglasie.html" "$SRC/oferta.html" "$SRC/soglashenie.html" "$SRC/cookies.html" "$OUT/"   # документы (9 декабря, tools/legal-pages.py)
-# Страница для дизайнеров интерьера и КП в PDF (9 декабря; PDF собирает tools/kp-designers/build.py). В карту сайта не входят,
-# ссылки на них уходят только в переписке, поэтому сборка их иначе не увидит. Копируем страницу, PDF и всё, на что страница ссылается
+# Страница для дизайнеров интерьера и КП в PDF (9 декабря; PDF собирает tools/kp-designers/build.py). Страница — раздел сайта
+# (адрес /dizayneram есть в tools/ricca-extra/sitemap.xml, ссылки — в меню и подвалах), но сборка сама её не находит:
+# копируем страницу, PDF и всё, на что страница ссылается. PDF закрыт от поиска (/files/* в _headers)
 if [ -f "$SRC/dizayneram.html" ]; then
   cp "$SRC/dizayneram.html" "$OUT/"
   mkdir -p "$OUT/files" && cp "$SRC"/files/*.pdf "$OUT/files/"

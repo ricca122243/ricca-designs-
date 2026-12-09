@@ -24,11 +24,7 @@
 # Закрытые страницы для клиентов (/kp/…): ни страница, ни её видео и фото не должны попасть в поиск
 /kp/*
   X-Robots-Tag: noindex, nofollow, noarchive
-# Страница для дизайнеров интерьера и её КП в PDF (9 декабря): уходят по ссылке в WhatsApp и Instagram, в поиск не попадают
-/dizayneram
-  X-Robots-Tag: noindex
-/dizayneram.html
-  X-Robots-Tag: noindex
+# Файлы для скачивания (КП для дизайнеров в PDF и т. п.) в поиск не попадают. Сама страница /dizayneram с 9 декабря открыта для поиска
 /files/*
   X-Robots-Tag: noindex
 # Защита для всех адресов сайта:
