@@ -1083,7 +1083,7 @@
         if (a.matches(HARD)) return 2;
         return a.getBoundingClientRect().height < 72 ? 1 : 0;   // большая плитка или карточка — её угол закрывать можно
       }
-      const h = el.closest('h1, h2');
+      const h = el.closest('h1, h2, footer p, footer li');
       return h && inLine(h, x, y) ? 1 : 0;
     }
     return 0;

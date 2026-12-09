@@ -1556,6 +1556,9 @@ img { -webkit-user-drag: none; user-select: none; }
 
 /* подвал: строка об авторских правах под ©, во всю ширину */
 .foot__rights { flex-basis: 100%; order: 9; font: 400 12px/1.6 var(--sans); color: var(--on-noir-2); letter-spacing: .03em; max-width: 92ch; }
+/* документы (9 декабря): строка под «Все права защищены», ссылки подчёркнуты, зона нажатия 32 px */
+.foot__legal { flex-basis: 100%; order: 10; display: flex; flex-wrap: wrap; gap: 0 24px; margin: -8px 0 0; font: 400 12px/1.6 var(--sans); letter-spacing: .03em; }
+.foot__legal a { display: inline-flex; align-items: center; min-height: 32px; color: var(--on-noir); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, .35); }
 .lb .nb-comp-d { margin-top: 8px; max-width: 460px; }
 .lb .nb-comp-d .nb-comp-box { padding: 4px 0 16px; max-height: 46vh; overflow-y: auto; }
 .lb .nb-comp-d .nb-comp__h { display: none; }   /* заголовок уже в строке «Состав» над списком */

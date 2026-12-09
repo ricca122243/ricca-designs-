@@ -123,6 +123,7 @@ TEXT = {
     'Каркас': 'Frame',
     'Сборка': 'Assembly',
     'Написать мастеру': 'Message the master',
+    'Документы': 'Legal documents', 'Политика конфиденциальности': 'Privacy policy', 'Публичная оферта': 'Public offer', 'Документы и\u00a0реквизиты': 'Legal documents',
     'Приходите в&nbsp;шоурум': 'Visit the showroom',
     'Посмотрите мебель и&nbsp;образцы тканей вживую. Визит удобно согласовать в&nbsp;WhatsApp.': 'See the furniture and&nbsp;fabric samples in&nbsp;person. Arrange a visit on&nbsp;WhatsApp.',
     'г.&nbsp;Алматы, ул.&nbsp;Алишера Навои,&nbsp;208/2': 'Almaty, 208/2&nbsp;Alisher Navoi&nbsp;St.',

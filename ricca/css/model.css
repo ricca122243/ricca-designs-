@@ -103,6 +103,9 @@ p { margin: 0; }
 .mp-foot p + p { margin-top: 6px; }
 .mp-foot a { text-decoration: none; }
 .mp-copy { max-width: 70ch; margin-top: 16px !important; font-size: 11px; line-height: 1.5; }
+/* документы (9 декабря): видны внизу каждой страницы; зона нажатия не меньше 32 px */
+.mp-legal { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 10px !important; }
+.mp-legal a { display: inline-flex; align-items: center; min-height: 32px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2, #CFD2D7); }
 
 /* компьютер: фото слева, текст справа закреплён; разделы — текст слева, кадры справа */
 @media (min-width: 960px) {
