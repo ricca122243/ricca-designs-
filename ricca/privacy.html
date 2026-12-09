@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Политика обработки персональных данных (владелец, 14–15 ноября). Реквизиты оператора — блок «Кто обрабатывает данные»:
-     вписать название ИП/ТОО, БИН и юридический адрес, затем убрать noindex. Скриптов на странице нет. -->
+<!-- Политика конфиденциальности (владелец, 14–15 ноября; 9 декабря — раздел «Документы», tools/legal-pages.py). Реквизиты оператора —
+     блок «Кто обрабатывает данные»: вписать название ИП/ТОО и БИН. Инлайновых скриптов нет. -->
 <meta name="robots" content="noindex">
-<title>Политика обработки персональных данных — RICCA DESIGNS</title>
+<title>Политика конфиденциальности — RICCA DESIGNS</title>
+<link rel="canonical" href="https://ricca.design/privacy">
 <meta name="description" content="Какие данные собирает сайт ателье RICCA DESIGNS, зачем и как их удалить.">
 <link rel="icon" href="/img/v3/favicon-v3.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/fonts-v3.css">
@@ -24,8 +25,9 @@
   main { max-width: 760px; margin: 0 auto; padding: clamp(32px, 6vw, 64px) clamp(20px, 5vw, 40px) 80px; }
   h1 { margin: 0 0 12px; font: 300 clamp(28px, 6vw, 40px)/1.12 var(--sans); letter-spacing: -.02em; }
   .intro-p { margin: 0 0 40px; color: var(--ink-2); }
+  @media (max-width: 359px) { h1 { font-size: 24px; } }   /* «конфиденциальности» одним словом не влезает в 280 px */
   h2 { margin: 40px 0 12px; padding-top: 24px; border-top: 1px solid var(--line); font: 500 17px/1.35 var(--sans); }
-  p, li { max-width: 62ch; }
+  p, li, dd { max-width: 62ch; overflow-wrap: anywhere; }
   p { margin: 0 0 12px; }
   ul { margin: 0 0 12px; padding-left: 20px; }
   li { margin-bottom: 6px; }
@@ -34,6 +36,10 @@
   .req dt { color: var(--ink-2); font-size: 13px; }
   .req dd { margin: 0 0 10px; }
   .date { margin-top: 40px; color: var(--ink-2); font-size: 13px; }
+  .more { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 14px; }
+  .more ul { padding-left: 0; list-style: none; }
+  .more li { margin: 0; }
+  .more a { display: inline-flex; align-items: center; min-height: 40px; }
   a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 </style>
 </head>
@@ -43,13 +49,12 @@
   <a class="back" href="/">‹ На сайт</a>
 </header>
 <main>
-  <h1>Политика обработки персональных данных</h1>
+  <h1>Политика конфиденциальности</h1>
   <p class="intro-p">Коротко: имя и&nbsp;телефон мы получаем, только когда вы сами оставляете заявку на&nbsp;сайте, пишете нам в&nbsp;WhatsApp, звоните или пишете на почту. Посещения сайта считают Google Analytics и&nbsp;Meta Pixel&nbsp;— без имени и&nbsp;телефона.</p>
 
   <h2>Кто обрабатывает данные</h2>
   <dl class="req">
-    <dt>Оператор</dt><dd>Ателье мягкой мебели RICCA DESIGNS<!-- РЕКВИЗИТЫ: название ИП или ТОО --></dd>
-    <dt>БИН</dt><dd><!-- РЕКВИЗИТЫ: БИН -->уточняется</dd>
+    <dt>Оператор</dt><dd>Ателье мягкой мебели RICCA DESIGNS<!-- РЕКВИЗИТЫ: название ИП или ТОО и БИН — вписать сюда и в tools/legal-pages.py (словарь REQ) --></dd>
     <dt>Адрес</dt><dd>Казахстан, Алматы, ул.&nbsp;Алишера Навои, 208/2<!-- РЕКВИЗИТЫ: юридический адрес, если отличается --></dd>
     <dt>Связь по вопросам данных</dt><dd><a href="mailto:riccadesignskz@gmail.com">riccadesignskz@gmail.com</a>, <a href="tel:+77079550808" style="white-space:nowrap">+7&nbsp;(707)&nbsp;955-08-08</a></dd>
   </dl>
@@ -79,12 +84,13 @@
 
   <h2>Ваши права</h2>
   <p>Вы можете узнать, какие ваши данные у&nbsp;нас есть, исправить их, попросить удалить или отозвать согласие. Напишите на&nbsp;<a href="mailto:riccadesignskz@gmail.com">riccadesignskz@gmail.com</a> или в&nbsp;WhatsApp — ответим в&nbsp;течение 10&nbsp;рабочих дней.</p>
-  <p>Отказаться от статистики посещений можно в&nbsp;настройках браузера: запретите файлы cookie для сайта или включите защиту от отслеживания.</p>
+  <p>Отказаться от статистики посещений можно в&nbsp;настройках браузера: запретите файлы cookie для сайта или включите защиту от отслеживания. Подробнее&nbsp;— в&nbsp;<a href="/cookies">политике использования cookie</a>.</p>
 
   <h2>Согласие</h2>
-  <p>Отправляя заявку или сообщение, вы даёте согласие на&nbsp;обработку персональных данных по&nbsp;этой политике.</p>
+  <p>Отправляя заявку или сообщение, вы даёте <a href="/soglasie">согласие на&nbsp;обработку персональных данных</a> по&nbsp;этой политике.</p>
 
   <p class="date">Действует с 23&nbsp;ноября 2026&nbsp;года.</p>
+  <nav class="more" aria-label="Другие документы"><p>Другие документы</p><ul role="list"><li><a href="/soglasie">Согласие на&nbsp;обработку персональных данных</a></li><li><a href="/oferta">Публичная оферта</a></li><li><a href="/soglashenie">Пользовательское соглашение</a></li><li><a href="/cookies">Политика использования cookie</a></li><li><a href="/dokumenty#rekvizity">Реквизиты</a></li></ul></nav>
 </main>
 <script src="js/analytics.js" defer></script>
 <script src="js/lead.js" defer></script>

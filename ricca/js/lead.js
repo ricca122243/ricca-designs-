@@ -97,7 +97,7 @@
   <details class="lead__more"><summary>${esc(tr('Добавить комментарий'))}</summary><label class="lead__f" for="lead-note-${n}"><span>${esc(tr('Комментарий'))}</span><textarea id="lead-note-${n}" name="comment" rows="3" maxlength="600"></textarea></label></details>
   <p class="lead__err" role="alert" hidden></p>
   <div class="lead__send"><button class="lead__btn" type="submit">${esc(tr('Отправить заявку'))}</button>
-  <p class="lead__fine">${esc(tr('Отправляя заявку, вы даёте согласие на обработку'))} <a href="/privacy.html">${esc(tr('персональных данных'))}</a>.</p></div>
+  <p class="lead__fine">${esc(tr('Отправляя заявку, вы даёте согласие на обработку'))} <a href="/soglasie">${esc(tr('персональных данных'))}</a>.</p></div>
 </form>
 <div class="lead__ok" data-ok tabindex="-1" hidden><p class="lead__ok-t">${esc(tr('Спасибо! Перезвоним в течение 15 минут в рабочее время.'))}</p><a class="lead__btn lead__btn--line" href="${esc(waUrl(waHello()))}" target="_blank" rel="noopener">${WA_ICO}${esc(tr('Написать в WhatsApp'))}</a></div>
 <div class="lead__ok lead__wa" data-wa tabindex="-1" hidden><p class="lead__ok-t">${esc(tr('Остался один шаг'))}</p><p class="lead__wa-p">${esc(tr('Нажмите кнопку — заявка уйдёт нам в WhatsApp. Имя и телефон уже в сообщении.'))}</p><a class="lead__btn" data-wa-send href="${esc(waUrl(waHello()))}" target="_blank" rel="noopener">${WA_ICO}${esc(tr('Отправить в WhatsApp'))}</a><button class="lead__back" type="button">${esc(tr('Изменить данные'))}</button></div>`;
