@@ -325,6 +325,9 @@ FRAG = [
     ('id="trust-title">Нам <em>доверяют</em></h2>', 'id="trust-title"><em>Trusted</em> by</h2>'),
     ('id="geo-title">Работаем по&nbsp;всему <em>миру</em></h2>', 'id="geo-title">We work <em>worldwide</em></h2>'),
     ('id="show-title">Приходите <em>в&nbsp;шоурум</em></h2>', 'id="show-title">Visit <em>the showroom</em></h2>'),
+    # 8 декабря: в русском тексте «о нас» слова «угловые» и «модульные» — ссылки на /uglovye-divany и /modulnye-divany.
+    # Эти страницы есть только по-русски, поэтому в /en фраза остаётся без ссылок, как раньше
+    ('&nbsp;— прямые, <a href="/uglovye-divany">угловые</a> и&nbsp;<a href="/modulnye-divany">модульные</a>,', '&nbsp;— straight, corner and&nbsp;modular,'),
 ]
 for a, b in FRAG:
     assert s.count(a) == 1, f'нет в index.html: {a[:70]}'
@@ -376,14 +379,16 @@ for ru, en in (('/divany', '#catalog/sofas'), ('/krovati', '#catalog/beds'), ('/
 # JSON-LD — по-английски
 m = re.search(r'(<script type="application/ld\+json">\n)(.*?)(\n</script>)', page, re.S)
 d = json.loads(m.group(2))
-d['@id'] = 'https://ricca.design/#ricca'; d['url'] = 'https://ricca.design/en'
-d['alternateName'] = ['RICCA DESIGNS furniture atelier', 'Custom upholstered furniture Almaty', 'Made-to-measure sofas and beds in Almaty', 'Ricca Designs — custom upholstered furniture in Almaty']
+# 8 декабря: это та же компания, что на главной (один @id), поэтому и адрес сайта тот же — https://ricca.design/ (как в карточке на картах),
+# а не /en; в alternateName — только названия, без поисковых фраз; logo, hasMap и sameAs приходят из index.html без изменений
+d['@id'] = 'https://ricca.design/#ricca'; d['url'] = 'https://ricca.design/'
+d['alternateName'] = ['Ricca Designs', 'RICCA DESIGNS furniture atelier']
 d['slogan'] = 'Custom upholstered furniture in Almaty — any size, any fabric, our own atelier'
 d['knowsAbout'] = ['custom sofas', 'corner sofas', 'modular sofas', 'sofa beds', 'upholstered beds', 'beds with lift-up storage', 'custom armchairs and poufs', 'made-to-measure furniture', 'furniture from a photo or sketch', 'hotel and restaurant furniture', 'upholstery fabrics: velour, bouclé, chenille']
 d['keywords'] = 'custom furniture Almaty, custom sofa Almaty, made-to-measure sofa, upholstered bed Kazakhstan, furniture atelier Almaty'
 d['foundingLocation'] = {'@type': 'Place', 'name': 'Almaty, Kazakhstan'}
 d['description'] = 'Upholstered furniture atelier in Almaty, Kazakhstan: sofas, beds and armchairs made to order from your photo, sketch or project. Any size and fabric, own production, 5-year warranty, worldwide delivery.'
-d['address'].update({'streetAddress': '208/2 Alisher Navoi St. (Shakhristan RC)', 'addressLocality': 'Almaty', 'addressRegion': 'Almaty'})
+d['address'].update({'streetAddress': '208/2 Alisher Navoi St.', 'addressLocality': 'Almaty', 'addressRegion': 'Almaty'})   # без приписки в скобках: адрес — как в карточке на картах
 d['hasOfferCatalog'] = {'@type': 'OfferCatalog', 'name': 'Custom upholstered furniture', 'itemListElement': [
   {'@type': 'Offer', 'itemOffered': {'@type': 'Product', 'name': 'Custom sofas', 'description': 'Straight, corner, modular and sofa beds — any size and fabric'}},
   {'@type': 'Offer', 'itemOffered': {'@type': 'Product', 'name': 'Custom beds', 'description': 'Upholstered beds with or without a lift-up mechanism, any headboard'}},
@@ -391,8 +396,11 @@ d['hasOfferCatalog'] = {'@type': 'OfferCatalog', 'name': 'Custom upholstered fur
   {'@type': 'Offer', 'itemOffered': {'@type': 'Product', 'name': 'ELUNA mattresses', 'url': 'https://ricca-designs.netlify.app'}}]}
 d['areaServed'] = [{'@type': 'City', 'name': 'Almaty'}, {'@type': 'Country', 'name': 'Kazakhstan'}]   # 27 ноября: строка "Worldwide" — не тип Place, разметка её не принимает
 for c in d.get('contactPoint', []): c['availableLanguage'] = ['ru', 'en']
-d['inLanguage'] = 'en'
+# поля inLanguage у компании нет: в schema.org оно не для организаций (было до 8 декабря — проверка разметки на него ругалась)
 page = page[:m.start(2)] + json.dumps(d, ensure_ascii=False, separators=(',', ':')) + page[m.end(2):]
+# узел WebSite (@id …/#website) описывает сайт целиком и стоит только на главной — из /en убираем
+page, n = re.subn(r'<script type="application/ld\+json">\n\{"@context":"https://schema\.org","@type":"WebSite".*?\n</script>\n', '', page, count=1, flags=re.S)
+assert n == 1, 'нет блока WebSite в index.html'
 page = page.replace('img/cfg/cover-800.webp', 'img/cfg/cover-en-800.webp').replace('img/cfg/cover.webp', 'img/cfg/cover-en.webp')   # обложка конструктора — с английскими подписями
 open(ROOT + 'en.html', 'w', encoding='utf-8').write(page)
 left = sorted(set(re.findall(r'>([^<>]*[А-Яа-яЁё][^<>]*)<', page[page.index('<body'):])))

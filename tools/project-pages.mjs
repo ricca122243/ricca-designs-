@@ -1,9 +1,11 @@
 // Проекты (объекты) ателье: раздел «Проекты» на главной (лента кадров, рецепт DESIGN.md 4.14) и страница каждого проекта
 // /projects/<slug> — устроена как страница модели (css/model.css). Владелец, 17 ноября: «в сайт как в каталоге: сначала карусель,
 // потом, когда „Подробнее“ нажимаешь, уходит в страницу». Данные — tools/projects-data.json.
-// Порядок: сначала python3 tools/gen-en.py (пересобирает ricca/en.html из index.html), затем этот скрипт (ставит английский блок).
+// Порядок: сначала python3 tools/gen-en.py (пересобирает ricca/en.html из index.html), затем этот скрипт (ставит английский блок
+// в dist/RICCA-site/en.html — там метки есть).
 // Запуск: node tools/project-pages.mjs  → ricca/projects/*.html, блоки в index.html / en.html / horeca.html (между метками
-// projects:start … projects:end), копии в dist/RICCA-site и адреса в sitemap.xml. После — python3 tools/gen-en.py.
+// projects:start … projects:end), копии в dist/RICCA-site и адреса в sitemap.xml (дата меняется только у изменившейся страницы;
+// SITEMAP=0 — карту сайта не трогать). В ricca/en.html меток нет (gen-en.py убирает комментарии) — этот файл скрипт не меняет.
 import fs from 'fs';
 const ROOT = new URL('..', import.meta.url).pathname;
 const DATA = JSON.parse(fs.readFileSync(ROOT + 'tools/projects-data.json', 'utf8'));
@@ -31,6 +33,9 @@ function photo(p, id) {
 const img = (q, sizes, { lazy = true, alt = q.alt } = {}) =>
   `<img src="/${q.src}" srcset="/${q.small} ${q.sw}w, /${q.src} ${q.w}w" sizes="${sizes}" width="${q.w}" height="${q.h}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">`;
 const href = (p) => `/projects/${p.slug}.html`;
+/* со страницы проекта — ссылка на страницу для бизнеса /horeca (вид — как у ссылки на проект на самой /horeca: .mp-link.hr-prj).
+   Подпись короткая: на телефоне 360–390 px она входит в одну строку; полный заголовок /horeca занял бы две тесные строки */
+const HORECA = { href: '/horeca', text: 'Мебель для отелей и ресторанов' };
 
 /* ───── раздел «Проекты» на главной ───── */
 function homeBlock(lang) {
@@ -100,7 +105,7 @@ ${rows(z.photos).map((r) => (r.length === 2 ? `    <div class="pj-pair">${r.map(
 </section>`;
   const zonesHtml = P.zones.map(zone).join('\n\n');
   const all = [cover, ...P.zones.flatMap((z) => z.photos.map((id) => photo(p, id)))];
-  const ld = [{ '@context': 'https://schema.org', '@type': 'CreativeWork', name: P.h1, description: P.lead, url: u, image: all.map((q) => `${SITE}/${q.src}`), creator: { '@type': 'Organization', name: 'RICCA DESIGNS', url: SITE + '/' } },
+  const ld = [{ '@context': 'https://schema.org', '@type': 'CreativeWork', name: P.h1, description: P.lead, url: u, image: all.map((q) => `${SITE}/${q.src}`), creator: { '@type': 'Organization', '@id': `${SITE}/#ricca`, name: 'RICCA DESIGNS', url: SITE + '/' } },   // тот же @id, что у компании на главной
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [[1, 'Главная', `${SITE}/`], [2, DATA.section.title, `${SITE}/#projects`], [3, P.h1, u]].map(([position, name, item]) => ({ '@type': 'ListItem', position, name, item })) }];
   return `<!doctype html>
 <html lang="ru" translate="no">
@@ -143,6 +148,7 @@ ${rows(z.photos).map((r) => (r.length === 2 ? `    <div class="pj-pair">${r.map(
       <div class="mp-acts">
         <a class="mp-btn" href="${WA('Здравствуйте! Хочу обсудить мебель для объекта.')}" target="_blank" rel="noopener">Обсудить проект</a>
       </div>
+      <p class="mp-link hr-prj"><a href="${HORECA.href}">${nb(HORECA.text)}</a></p>
     </div>
   </div>
 </div>
@@ -215,25 +221,33 @@ const between = (s, block, findAnchor, file) => {
 const beforeTrust = (s) => { const sec = s.indexOf('<section class="sec trust"'); if (sec < 0) return -1;
   const c = s.lastIndexOf('<!--', sec), ce = s.indexOf('-->', c); return c >= 0 && ce >= 0 && ce < sec && !s.slice(ce + 3, sec).trim() ? c : sec; };
 const beforeClients = (s) => s.indexOf('<section class="mp-sec" id="clients"');
-const patch = (file, block, anchor) => { const f = ROOT + file; if (!fs.existsSync(f)) return; const s = fs.readFileSync(f, 'utf8'); const t = between(s, block, anchor, file); if (t !== s) fs.writeFileSync(f, t); };
+/* has — признак, что раздел в файле уже есть. ricca/en.html пишет tools/gen-en.py: он убирает комментарии вместе с метками, а сам раздел
+   (переведённый словарём) оставляет. В такой файл блок не вставляем: получилось бы два раздела с одним id */
+const patch = (file, block, anchor, has) => { const f = ROOT + file; if (!fs.existsSync(f)) return; const s = fs.readFileSync(f, 'utf8');
+  if (has && !s.includes('<!-- projects:start') && s.includes(has)) return;
+  const t = between(s, block, anchor, file); if (t !== s) fs.writeFileSync(f, t); };
 
+const changed = new Set();   // страницы, которые в этом запуске изменились (сравниваем с копией в dist) — им ставим новую дату в карте сайта
 for (const p of DATA.projects) {
-  const html = page(p);
+  const html = page(p), was = `${ROOT}dist/RICCA-site/projects/${p.slug}.html`;
+  if (!fs.existsSync(was) || fs.readFileSync(was, 'utf8') !== html) changed.add(p.slug);
   for (const dir of ['ricca/projects', 'dist/RICCA-site/projects']) { fs.mkdirSync(ROOT + dir, { recursive: true }); fs.writeFileSync(`${ROOT}${dir}/${p.slug}.html`, html); }
   fs.cpSync(ROOT + 'ricca/' + p.dir, ROOT + 'dist/RICCA-site/' + p.dir, { recursive: true });
 }
-patch('ricca/index.html', homeBlock('ru'), beforeTrust);
-patch('dist/RICCA-site/index.html', homeBlock('ru'), beforeTrust);
-patch('dist/RICCA-site/en.html', homeBlock('en'), beforeTrust);
-patch('ricca/en.html', homeBlock('en'), beforeTrust);   // после python3 tools/gen-en.py: английский блок — из данных проекта
+const HAS_PRJ = '<section class="sec prj" id="projects"', HAS_NEWS = '<section class="sec nws" id="news"';
+patch('ricca/index.html', homeBlock('ru'), beforeTrust, HAS_PRJ);
+patch('dist/RICCA-site/index.html', homeBlock('ru'), beforeTrust, HAS_PRJ);
+patch('dist/RICCA-site/en.html', homeBlock('en'), beforeTrust, HAS_PRJ);
+patch('ricca/en.html', homeBlock('en'), beforeTrust, HAS_PRJ);   // английский блок из данных проекта — только если в файле есть метки или раздела ещё нет
 /* «Новости»: между метками news:start … news:end; при первой записи — перед разделом конструктора (с его комментарием) */
 const beforeCfg = (s) => { const sec = s.indexOf('<section class="sec cfg"'); if (sec < 0) return -1;
   const c = s.lastIndexOf('<!--', sec), ce = s.indexOf('-->', c); return c >= 0 && ce >= 0 && ce < sec && !s.slice(ce + 3, sec).trim() ? c : sec; };
-const patchNews = (file, block) => { const f = ROOT + file; if (!fs.existsSync(f) || !block) return; let t = fs.readFileSync(f, 'utf8');
+const patchNews = (file, block) => { const f = ROOT + file; if (!fs.existsSync(f) || !block) return; const t0 = fs.readFileSync(f, 'utf8'); let t = t0;
   const a = t.indexOf('<!-- news:start'), b = t.indexOf('<!-- news:end -->');
   if (a >= 0 && b > a) t = t.slice(0, a) + block + t.slice(b + '<!-- news:end -->'.length);
+  else if (t.includes(HAS_NEWS)) return;   // раздел есть, меток нет (ricca/en.html после gen-en.py) — второй не вставляем
   else { const at = beforeCfg(t); if (at < 0) throw new Error('нет места для «Новостей»: ' + file); t = t.slice(0, at) + block + '\n\n' + t.slice(at); }
-  fs.writeFileSync(f, t); };
+  if (t !== t0) fs.writeFileSync(f, t); };
 patchNews('ricca/index.html', newsBlock('ru')); patchNews('dist/RICCA-site/index.html', newsBlock('ru'));
 patchNews('ricca/en.html', newsBlock('en')); patchNews('dist/RICCA-site/en.html', newsBlock('en'));
 patch('ricca/horeca.html', horecaBlock(), beforeClients);
@@ -241,7 +255,22 @@ patch('ricca/horeca.html', horecaBlock(), beforeClients);
   if (a >= 0 && b > a) fs.writeFileSync(f, t.slice(0, a) + horecaGal() + t.slice(b + '<!-- horeca-gal:end -->'.length)); }
 fs.copyFileSync(ROOT + 'ricca/horeca.html', ROOT + 'dist/RICCA-site/horeca.html');
 for (const f of ['css/model.css', 'css/home.css', 'css/site.css', 'js/site.js', 'js/model.js', 'css/lead.css', 'js/lead.js', 'js/analytics.js', 'js/lang-en.js', 'js/cfg-en.js']) fs.copyFileSync(ROOT + 'ricca/' + f, ROOT + 'dist/RICCA-site/' + f);
-const sm = ROOT + 'dist/RICCA-site/sitemap.xml'; let s = fs.readFileSync(sm, 'utf8').replace(/\s*<url><loc>https:\/\/ricca\.design\/projects\/[^]*?<\/url>/g, '');
-s = s.replace('</urlset>', DATA.projects.map((p) => `  <url><loc>${SITE}/projects/${p.slug}</loc><lastmod>${process.env.DAY || '2026-11-17'}</lastmod><priority>0.8</priority></url>`).join('\n') + '\n</urlset>');
-fs.writeFileSync(sm, s);
+/* карта сайта: запись страницы правим на месте, порядок адресов не меняется; записи проектов, которых больше нет, убираем.
+   Дата lastmod: DAY из окружения; без него — сегодняшняя, если страница в этом запуске изменилась или записи ещё не было, иначе прежняя
+   (повторный запуск ничего не меняет). SITEMAP=0 — карту сайта не трогать (например, пока её правит другой скрипт) */
+if (process.env.SITEMAP !== '0') {
+  const sm = ROOT + 'dist/RICCA-site/sitemap.xml', s0 = fs.readFileSync(sm, 'utf8'), today = new Date().toISOString().slice(0, 10);
+  const slugs = new Set(DATA.projects.map((p) => p.slug));
+  let s = s0.replace(/\n?[ \t]*<url><loc>https:\/\/ricca\.design\/projects\/([^<]*)<\/loc>[^]*?<\/url>/g, (m, slug) => (slugs.has(slug) ? m : ''));
+  for (const p of DATA.projects) {
+    const loc = `<loc>${SITE}/projects/${p.slug}</loc>`, at = s.indexOf(`<url>${loc}<lastmod>`), from = at + `<url>${loc}<lastmod>`.length, to = s.indexOf('</lastmod>', from);
+    const day = process.env.DAY || (changed.has(p.slug) || at < 0 ? today : s.slice(from, to));
+    if (at >= 0) s = s.slice(0, from) + day + s.slice(to);
+    else {   // записи нет или она в другом виде — ставим заново, перед </urlset>
+      s = s.replace(new RegExp(`\\n?[ \\t]*<url>\\s*${loc.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[^]*?</url>`, 'g'), '');
+      s = s.replace('</urlset>', `  <url>${loc}<lastmod>${day}</lastmod><priority>0.8</priority></url>\n</urlset>`);
+    }
+  }
+  if (s !== s0) fs.writeFileSync(sm, s);
+}
 console.log('проектов:', DATA.projects.length, '· страниц:', DATA.projects.map((p) => `/projects/${p.slug}`).join(', '));

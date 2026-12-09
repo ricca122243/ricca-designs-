@@ -11,7 +11,7 @@
     "raboty_3_ofis": "Кадр офиса: raboty.office.photo (сейчас \"02\" — без людей и чужих знаков). Номер кадра — из tools/projects-data.json.",
     "raboty_4_2508": "Диван честерфилд (герб «RL» на подушке): чтобы вернуть фото на /raboty — удалить \"ricca-2508\" из raboty.skip. Новый кадр без подушки — сначала в js/works-data.js (сборщик работ), потом убрать из skip.",
     "shourum_1_vhod": "Вход и парковка: shourum.route.entrance и shourum.route.parking — по одной короткой фразе, они встанут абзацами в «Как доехать». Фото входа — первым элементом в shourum.photos.items (src, src2x, w, h, w2x, h2x, alt, caption).",
-    "shourum_2_karty": "Google или Яндекс Карты: добавить в shourum.maps запись {\"name\": \"Google Картах\", \"href\": \"https://…\"} — появятся ссылка «Маршрут в Google Картах» и адрес в разметке для поиска.",
+    "shourum_2_karty": "Карты — shourum.maps: 2ГИС и Google уже стоят (8 декабря). Яндекс Карты: добавить запись {\"name\": \"Яндекс Картах\", \"href\": \"https://…\"} — появятся ссылка «Маршрут в Яндекс Картах» и адрес в разметке для поиска. Поля записи: href — карточка компании (маршрут); reviews_href — страница отзывов; review_write — ссылка «оставить отзыв»; ld_map — этот адрес идёт в hasMap разметки. Отзывы просим у всех одинаково, без отбора довольных: так требуют правила карт.",
     "shourum_3_foto": "Фото зала: shourum.photos.items (первое — крупно, остальные — парой). Чтобы убрать раздел — пустой список []. Картинка для мессенджеров — shourum.og_image (сейчас кадр из sofa-04, обрезка 956×502)."
   },
   "raboty": {
@@ -95,7 +95,8 @@
     "address": { "label": "Адрес", "text": "г. Алматы, ул. Алишера Навои, 208/2, ЖК «Шахристан»" },
     "hours": { "label": "График", "text": "Пн–Вс 10:00–20:00" },
     "maps": [
-      { "name": "2ГИС", "href": "https://go.2gis.com/1SUmO", "reviews": true }
+      { "name": "2ГИС", "href": "https://2gis.kz/almaty/firm/70000001097015619", "reviews_href": "https://2gis.kz/almaty/firm/70000001097015619/tab/reviews", "reviews_text": "Отзывы в 2ГИС" },
+      { "name": "Google Картах", "href": "https://www.google.com/maps?cid=4097416831360931173", "ld_map": true, "review_write": "https://search.google.com/local/writereview?placeid=ChIJKTGSVPhpgzgRZZX5Keby3Dg", "review_write_text": "Оставить отзыв в Google" }
     ],
     "button": "Записаться на визит",
     "wa_text": "Здравствуйте! Хочу записаться на визит в шоурум RICCA на Навои, 208/2.",
@@ -123,12 +124,18 @@
         { "src": "img/v3/sofa-01.webp", "src2x": "img/v3/sofa-01@2x.webp", "w": 478, "h": 850, "w2x": 956, "h2x": 1700, "alt": "Секция светлого дивана: сиденье, две подушки и широкий мягкий подлокотник; вдали растение и мебель зала", "caption": "Ткань и подушки можно рассмотреть вблизи." }
       ]
     },
+    "reviews": {
+      "h2": "Отзывы",
+      "paras": ["Заказывали у нас мебель или были в шоуруме? Расскажите, как всё прошло. Отзыв помогает другим выбрать ателье."]
+    },
     "cta": "Оставьте телефон — перезвоним и договоримся о времени визита.",
     "page_name": "шоурум",
     "interest": "other",
     "store": {
       "email": "riccadesignskz@gmail.com",
-      "streetAddress": "ул. Алишера Навои, 208/2 (ЖК «Шахристан»)",
+      "alternateName": ["Ricca Designs", "Мебельное ателье RICCA DESIGNS"],
+      "logo": "img/v3/favicon-v3-180.png",
+      "streetAddress": "улица Алишера Навои, 208/2",
       "addressLocality": "Алматы",
       "addressRegion": "Алматы",
       "postalCode": "050043",

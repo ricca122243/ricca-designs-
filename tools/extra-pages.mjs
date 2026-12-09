@@ -7,7 +7,8 @@
 //   node tools/extra-pages.mjs [--out <папка>]  → только черновик: raboty.html, shourum.html и report.json во временной папке; сайт не трогает
 //   node tools/extra-pages.mjs --site            → ricca/raboty.html и ricca/shourum.html
 //   node tools/extra-pages.mjs --dist            → то же + dist/RICCA-site/raboty.html и shourum.html, нужные фото в dist,
-//                                                   адреса в dist/RICCA-site/sitemap.xml (прочие записи не трогает)
+//                                                   адреса в dist/RICCA-site/sitemap.xml (прочие записи не трогает; дату меняет только у
+//                                                   страницы, которая изменилась; SITEMAP=0 — карту сайта не трогать совсем)
 //   node tools/extra-pages.mjs --links           → ссылка на /shourum на 6 страницах категорий и в 2 статьях (ricca и dist), один раз
 // Перед записью скрипт проверяет обе страницы: без цен, без латинских слов вне списка (бренды), без запрещённых фото, один H1,
 // title ≤ 60 и description ≤ 160 знаков, все фото и внутренние ссылки существуют, адрес/график/телефон совпадают с блоком «Шоурум» на главной.
@@ -211,8 +212,14 @@ function shourum() {
   const contacts = `<ul class="pj-made" role="list">${rows.map(([b, s]) => `<li><b>${nb(b)}</b><span>${s}</span></li>`).join('')}</ul>`;
   const R = S.route;
   const route = `<section class="mp-art__s" aria-labelledby="route-t"><h2 id="route-t">${nb(R.h2)}</h2>${[...R.paras, R.entrance, R.parking].filter(Boolean).map((p) => `<p>${rich(p)}</p>`).join('')}`
-    + maps.map((m) => `<p class="mp-link">${ext(m.href, `Маршрут в&nbsp;${esc(m.name)}`)}</p>`).join('')
-    + maps.filter((m) => m.reviews).map((m) => `<p class="mp-link">${ext(m.href, `Отзывы в&nbsp;${esc(m.name)}`)}</p>`).join('') + '</section>';
+    + maps.map((m) => `<p class="mp-link">${ext(m.href, `Маршрут в&nbsp;${esc(m.name)}`)}</p>`).join('') + '</section>';
+  /* «Отзывы» — свой раздел после фото: сначала ссылки «оставить отзыв» (review_write), затем страницы отзывов (reviews_href).
+     Просьба одна для всех посетителей, без отбора довольных — этого требуют правила карт */
+  const RV = S.reviews;
+  const revLinks = [...maps.filter((m) => m.review_write).map((m) => [m.review_write, m.review_write_text]), ...maps.filter((m) => m.reviews_href).map((m) => [m.reviews_href, m.reviews_text])];
+  for (const [h, t] of revLinks) if (!h || !t) throw new Error('shourum.maps: у ссылки на отзывы нужен и адрес, и текст (review_write + review_write_text, reviews_href + reviews_text)');
+  const reviews = RV && revLinks.length ? `<section class="mp-art__s" aria-labelledby="rev-t"><h2 id="rev-t">${nb(RV.h2)}</h2>${(RV.paras || []).map((p) => `<p>${rich(p)}</p>`).join('')}`
+    + revLinks.map(([h, t]) => `<p class="mp-link">${ext(h, nb(t))}</p>`).join('') + '</section>' : '';
   const V = S.see;
   const see = `<section class="mp-art__s" aria-labelledby="see-t"><h2 id="see-t">${nb(V.h2)}</h2><ul class="mp-art__l" role="list">${V.list.map((li) => `<li>${rich(li)}</li>`).join('')}</ul>${(V.after || []).map((p) => `<p>${rich(p)}</p>`).join('')}<div class="mp-art__more">${(V.links || []).map(link).join('')}</div></section>`;
   /* фото — внутри своего раздела: первое крупно (обрезка 4 : 5, до 480 px), остальные парой (.pj-pair, кадр целиком) */
@@ -229,12 +236,14 @@ function shourum() {
       isPartOf: { '@type': 'WebSite', url: `${SITE}/`, name: 'RICCA DESIGNS' },
       ...(P.length ? { primaryImageOfPage: { '@type': 'ImageObject', url: big(P[0]), width: P[0].w2x, height: P[0].h2x } } : {}),
       mainEntity: { '@id': `${SITE}/#ricca` }, breadcrumb: { '@id': `${u}#crumbs` } },
-    /* тот же @id, что у FurnitureStore на главной: поисковик понимает, что это то же место. Без priceRange (без цен) */
-    { '@context': 'https://schema.org', '@type': 'FurnitureStore', '@id': `${SITE}/#ricca`, name: 'RICCA DESIGNS', url: `${SITE}/`, telephone: S.phone.tel, email: st.email,
+    /* тот же @id, что у FurnitureStore на главной: поисковик понимает, что это то же место. Без priceRange (без цен).
+       hasMap — карта с пометкой ld_map (карточка Google), иначе первая; sameAs — Instagram и карточки компании на всех картах */
+    { '@context': 'https://schema.org', '@type': 'FurnitureStore', '@id': `${SITE}/#ricca`, name: 'RICCA DESIGNS', ...(st.alternateName ? { alternateName: st.alternateName } : {}),
+      url: `${SITE}/`, ...(st.logo ? { logo: `${SITE}/${st.logo}` } : {}), telephone: S.phone.tel, email: st.email,
       address: { '@type': 'PostalAddress', streetAddress: st.streetAddress, addressLocality: st.addressLocality, addressRegion: st.addressRegion, postalCode: st.postalCode, addressCountry: 'KZ' },
       geo: { '@type': 'GeoCoordinates', latitude: st.geo[0], longitude: st.geo[1] },
       openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: st.opens, closes: st.closes },
-      hasMap: map0.href, ...(P.length ? { image: P.map(big) } : {}), sameAs: [st.instagram, ...maps.map((m) => m.href)] },
+      hasMap: (maps.find((m) => m.ld_map) || map0).href, ...(P.length ? { image: P.map(big) } : {}), sameAs: [st.instagram, ...maps.map((m) => m.href)] },
     { ...crumbsLd(S.h1, u), '@id': `${u}#crumbs` }];
   const html = page({
     title: S.title, description: S.description, url: u, ogTitle: S.og_title, ogImage: S.og_image.path, ogW: S.og_image.w, ogH: S.og_image.h, ogAlt: S.og_image.alt,
@@ -250,7 +259,10 @@ function shourum() {
 .sr-photos { margin-top: 24px; max-width: 780px; }
 .sr-photos .pj-ph img { border-radius: var(--r-photo); }
 .sr-photos .pj-ph figcaption { font-size: 12px; line-height: 1.45; }
-.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }`,
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* компьютер: у страниц моделей блок .mp-info закреплён рядом с фото (css/model.css); здесь одна колонка — закреплённый блок с заголовком
+   оставался на экране и закрывал текст и фото при прокрутке. Как у «Наших работ» (.rb-head) — не закрепляем */
+@media (min-width: 960px) { .mp-art__head { position: static; } }`,
     body: `<div class="mp-info mp-art__head">
   ${crumbs(S.crumb)}
   <p class="mp-k">${esc(S.kicker)}</p>
@@ -266,6 +278,7 @@ function shourum() {
 ${route}
 ${see}
 ${photos}
+${reviews}
 </div>
 ${leadForm(S)}`,
   });
@@ -336,7 +349,9 @@ function checkShourum(pg) {
   const flat = (s) => s.replace(/\s+/g, ' ').trim();
   for (const [what, v] of [['адрес', 'ул. Алишера Навои, 208/2'], ['ЖК', 'ЖК «Шахристан»'], ['график', flat(S.hours.text)], ['телефон', flat(S.phone.text)]]) if (!blk.includes(v)) err.push(`${what} «${v}» не совпадает с блоком «Шоурум» на главной`);
   if (!flat(S.address.text).includes('ул. Алишера Навои, 208/2')) err.push('адрес в shourum.address не тот, что на главной');
-  if (!home.includes((S.maps[0] || {}).href)) err.push('ссылка на 2ГИС не та, что на главной');
+  /* карточки на картах — те же, что в разметке компании на главной (sameAs). В подвале и блоке «Шоурум» главной стоит короткая ссылка 2ГИС
+     на ту же карточку — эти блоки не трогаем */
+  for (const m of S.maps || []) if (!home.includes(`"${m.href}"`)) err.push(`карта «${m.name}»: адреса ${m.href} нет в разметке главной (sameAs)`);
   return { err };
 }
 
@@ -358,6 +373,8 @@ if (!SITE_MODE && !LINKS_MODE) {
 }
 if (SITE_MODE) for (const p of [R, Sh]) put(`${ROOT}ricca/${p.slug}.html`, p.html);
 if (DIST_MODE) {
+  /* изменилась ли страница в этом запуске (сравниваем с копией в dist) — от этого зависит дата в карте сайта */
+  const changed = new Set([R, Sh].filter((p) => { const f = `${DIST}${p.slug}.html`; return !fs.existsSync(f) || fs.readFileSync(f, 'utf8') !== p.html; }).map((p) => p.slug));
   for (const p of [R, Sh]) put(`${DIST}${p.slug}.html`, p.html);
   /* фото страниц: в dist кладём только недостающие или изменённые (img/v3 в dist сейчас без кадров шоурума) */
   const imgs = [...new Set([...check(R, R.skipIds).imgs, ...check(Sh).imgs])];
@@ -367,14 +384,22 @@ if (DIST_MODE) {
     if (fs.existsSync(b) && fs.readFileSync(a).equals(fs.readFileSync(b))) continue;
     fs.mkdirSync(path.dirname(b), { recursive: true }); fs.copyFileSync(a, b); copied++; written.push('dist/RICCA-site/' + f);
   }
-  /* карта сайта — только в dist (как у model-pages.mjs и project-pages.mjs): прежнюю запись страницы убрать, новую — перед </urlset> */
-  for (const sm of [DIST + 'sitemap.xml']) {
-    let s = fs.readFileSync(sm, 'utf8');
+  /* карта сайта — только в dist (как у model-pages.mjs и project-pages.mjs). Запись страницы правим на месте: порядок адресов не меняется.
+     Дата lastmod: DAY из окружения; без него — сегодняшняя, если страница в этом запуске изменилась или записи ещё не было, иначе прежняя
+     (повторный запуск ничего не меняет). SITEMAP=0 — карту сайта не трогать (например, пока её правит другой скрипт) */
+  if (process.env.SITEMAP !== '0') {
+    const sm = DIST + 'sitemap.xml', s0 = fs.readFileSync(sm, 'utf8'), reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    let s = s0;
     for (const p of [R, Sh]) {
-      s = s.replace(new RegExp(`\\n?[ \\t]*<url><loc>https:\\/\\/ricca\\.design\\/${p.slug}<\\/loc>[^]*?<\\/url>`, 'g'), '');
-      s = s.replace('</urlset>', `  <url><loc>${SITE}/${p.slug}</loc><lastmod>${DAY}</lastmod><priority>0.8</priority></url>\n</urlset>`);
+      const loc = `<loc>${SITE}/${p.slug}</loc>`, re = new RegExp(`(<url>${reEsc(loc)}<lastmod>)([^<]*)(</lastmod>)`), m = s.match(re);
+      const day = process.env.DAY || changed.has(p.slug) || !m ? DAY : m[2];
+      if (m) s = s.replace(re, `$1${day}$3`);
+      else {   // записи нет или она в другом виде — ставим заново, перед </urlset>
+        s = s.replace(new RegExp(`\\n?[ \\t]*<url>${reEsc(loc)}[^]*?</url>`, 'g'), '');
+        s = s.replace('</urlset>', `  <url>${loc}<lastmod>${day}</lastmod><priority>0.8</priority></url>\n</urlset>`);
+      }
     }
-    fs.writeFileSync(sm, s); written.push(path.relative(ROOT, sm));
+    if (s !== s0) { fs.writeFileSync(sm, s); written.push(path.relative(ROOT, sm)); }
   }
   console.log('фото скопировано в dist:', copied);
 }

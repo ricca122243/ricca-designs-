@@ -51,11 +51,13 @@
   if (!ny) return;
 
   const STILL = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* Санта (js/santa.js) — подключаем отсюда, чтобы не править 130 страниц; тот же ?v=, что у этого файла */
+  /* Санта (js/santa.js) — подключаем отсюда, чтобы не править 130 страниц; тот же ?v=, что у этого файла.
+     Только после события load (8 декабря): иначе его 33 КБ качаются вместе с главным фото страницы. Сам Санта и так стартует после load. */
   if (!STILL && document.currentScript && document.currentScript.src) {
     try {
       const me = new URL(document.currentScript.src), u = new URL('santa.js', me); u.search = me.search;
-      const s = document.createElement('script'); s.src = u.href; s.defer = true; document.head.appendChild(s);
+      const add = () => { const s = document.createElement('script'); s.src = u.href; s.defer = true; document.head.appendChild(s); };
+      if (document.readyState === 'complete') add(); else window.addEventListener('load', add, { once: true });
     } catch (e) { /* без Санты */ }
   }
   const EN =root.lang === 'en' || /^\/en(\/|\.html|$)/.test(location.pathname);

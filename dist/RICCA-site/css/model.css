@@ -25,6 +25,7 @@ p { margin: 0; }
 .mp-gal { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .mp-gal::-webkit-scrollbar { display: none; }
 .mp-gal .mp-ph { flex: 0 0 100%; scroll-snap-align: start; }
+.mp-gal img:not([src]) { visibility: hidden; }   /* слайд ждёт адрес (data-src, js/model.js): пока фото нет, подпись alt на его месте не показываем */
 .mp-ph { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--mist); }
 .mp-ph img { width: 100%; height: 100%; object-fit: cover; }
 .mp-ph.is-studio { background: var(--studio); }
@@ -244,6 +245,7 @@ p { margin: 0; }
 .mp-crumbs a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .mp-crumbs a:active { opacity: .6; }
 @media (hover: hover) { .mp-crumbs a:hover { color: var(--ink); } }
+@media (max-width: 359px) { .mp-crumbs__w { display: none; } }   /* «Главная / Диваны / Угловые диваны / Svira» на 320 px не входит в строку — остаётся «Угловые» */
 
 /* ==========================================================================
    Статьи /stati/<адрес> (29 ноября, «План SEO», этап 5): одна колонка для чтения на токенах страниц моделей.
