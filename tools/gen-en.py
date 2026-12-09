@@ -4,6 +4,9 @@
 import re, json, os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'ricca')) + '/'
 s = open(ROOT + 'index.html', encoding='utf-8').read()
+# 9 декабря: «Дизайнерам интерьера» (/dizayneram) — раздел только на русском: пункт «Дизайнерам» в меню и строку
+# «Дизайнерам интерьера» в подвале главной в /en не переносим (иначе в английской версии остались бы русские ссылки)
+s = re.sub(r'\n[ \t]*(?:<li>)?<a href="/dizayneram">[^<]*</a>(?:</li>)?(?=\n)', '', s)
 
 TEXT = {
     'Угловой диван для жилого комплекса: упаковали в&nbsp;ателье, привезли своей бригадой, занесли и&nbsp;собрали на&nbsp;месте. В&nbsp;конце видео&nbsp;— готовый диван в&nbsp;интерьере вблизи: ткань, швы, канты подушек.': 'A&nbsp;corner sofa for a&nbsp;residential complex: packed at&nbsp;the atelier, delivered by&nbsp;our own crew, carried in&nbsp;and assembled on&nbsp;site. At&nbsp;the end&nbsp;— the&nbsp;finished sofa up&nbsp;close: fabric, seams, piped cushions.',
