@@ -7,7 +7,7 @@
 .lead__form { display: grid; gap: 18px; margin: 0; }
 .lead__form[hidden], .lead__ok[hidden], .lead [hidden] { display: none; }
 .lead__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }   /* поле-ловушка: человек его не видит */
-.lead__row { display: grid; gap: 14px; }
+.lead__row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }   /* 9 дек.: одна колонка во всю ширину; старое правило .lead__row из site.css сжимало её */
 .lead__f { display: grid; gap: 7px; margin: 0; }
 .lead__f > span, .lead__int legend { font: 500 12px/1.2 var(--l-sans); letter-spacing: .04em; color: var(--l-ink2); }
 .lead input:not([type="radio"]), .lead textarea { width: 100%; min-height: 52px; margin: 0; padding: 14px 16px; border: 1px solid var(--l-line); border-radius: var(--l-r);

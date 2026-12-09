@@ -18,7 +18,7 @@ p { margin: 0; }
 .mp-top__logo b { font: 700 22px/1 Georgia, 'Times New Roman', serif; letter-spacing: -.04em; padding-right: 12px; border-right: 1px solid var(--line); }
 .mp-top__logo span { display: grid; font: 500 13px/1 var(--sans); letter-spacing: .32em; }
 .mp-top__logo small { margin-top: 5px; font-size: 7.5px; letter-spacing: .3em; color: var(--ink-2); }
-.mp-top__back { font: 500 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.mp-top__back { font: 500 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
 
 /* первый экран: фото листаются пальцем, счётчик, текст и раскрывашки */
 .mp-hero { position: relative; }
@@ -102,7 +102,7 @@ p { margin: 0; }
 .mp-foot { margin-top: clamp(88px, 12vw, 160px); padding: 32px var(--g) 48px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 12px; }
 .mp-foot p + p { margin-top: 6px; }
 .mp-foot a { text-decoration: none; }
-.mp-copy { max-width: 70ch; margin-top: 16px !important; font-size: 11px; line-height: 1.5; }
+.mp-copy { max-width: 70ch; margin-top: 16px !important; font-size: 12px; line-height: 1.5; }
 /* документы (9 декабря): видны внизу каждой страницы; зона нажатия не меньше 32 px */
 .mp-legal { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 10px !important; }
 .mp-legal a { display: inline-flex; align-items: center; min-height: 32px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-2, #CFD2D7); }
@@ -245,7 +245,7 @@ p { margin: 0; }
 }
 /* хлебные крошки (29 ноября, «План SEO», этап 3): «Главная / Диваны / Riola» — мелко, вторичным цветом, над видом мебели */
 .mp-crumbs { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-bottom: 14px; font: 400 12px/1.4 var(--sans); color: var(--ink-2); }
-.mp-crumbs a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.mp-crumbs a { display: inline-block; padding: 14px 0; margin: -14px 0; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .mp-crumbs a:active { opacity: .6; }
 @media (hover: hover) { .mp-crumbs a:hover { color: var(--ink); } }
 @media (max-width: 359px) { .mp-crumbs__w { display: none; } }   /* «Главная / Диваны / Угловые диваны / Svira» на 320 px не входит в строку — остаётся «Угловые» */

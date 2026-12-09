@@ -285,6 +285,7 @@ body { counter-reset: sec 2; }
 .atl__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 36px 0 0; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); list-style: none; }
 .atl__facts b { display: block; font: 300 clamp(22px, 6vw, 34px)/1.1 var(--f-display); letter-spacing: -.02em; font-variant-numeric: lining-nums; }
 .atl__facts span { display: block; margin-top: 8px; font: 400 13px/1.4 var(--sans); color: var(--ink-2); text-wrap: pretty; }
+@media (max-width: 374px) { .atl__facts span { -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; } }   /* 9 дек.: на 320 px подписи наезжали */
 .atl__sec { margin-top: clamp(56px, 8vw, 96px); }
 .atl__n { display: flex; align-items: center; gap: 10px; margin: 0; font: 500 12px/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); font-variant-numeric: lining-nums tabular-nums; }
 .atl__n::before { content: ''; flex: none; width: 6px; height: 6px; background: var(--ink); }
@@ -508,3 +509,8 @@ html[data-ny] .intro > .ny-balls { position: absolute; left: 0; top: 0; z-index:
   .atelier--text .atelier__facts b { font-size: 44px; }
   .atelier--text .atelier__facts span { font-size: 15px; }
 }
+
+/* 9 дек.: «Популярные модели» видны сразу и держат место под сетку 2×2 до прихода карточек — на компьютере страница не прыгает.
+   Без скриптов блок скрыт; site.js сам убирает блок, если моделей меньше трёх. */
+.no-js #picks { display: none; }
+@media (min-width: 900px) { #picks [data-picks-row]:empty { display: block; } #picks [data-picks-row]:empty::before { content: ""; display: block; padding-bottom: calc(75% + 14px); } }
