@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ru" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- «Дизайнерам интерьера» (9 декабря 2026, владелец: «КП для дизайнеров — совместная работа с процентом»).
+     Страницу отправляют по ссылке в WhatsApp и Instagram: она закрыта от поиска (meta robots и X-Robots-Tag в _headers),
+     в карту сайта не входит, с других страниц на неё не ссылаемся. Тексты — по ДИЗАЙНЕРАМ.md: без цен и без конкретного процента.
+     Стили — css/model.css (как у HoReCa и страниц моделей) + раздел «.dz-» ниже. Фото — только настоящие работы ателье.
+     Встроенных скриптов нет. КП в PDF (/files/RICCA-dizayneram-KP.pdf) собирает tools/kp-designers/build.py -->
+<title>Совместная работа с дизайнерами интерьера — RICCA DESIGNS</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Ателье мягкой мебели RICCA DESIGNS в Алматы: шьём по чертежам дизайнера, дизайнер получает процент от каждого заказа. Условия, работы, как работаем.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Совместная работа с дизайнерами интерьера — RICCA DESIGNS">
+<meta property="og:description" content="Шьём мягкую мебель по вашим чертежам в своём ателье в Алматы. Вы получаете процент от каждого заказа.">
+<meta property="og:image" content="https://ricca.design/img/works/ricca-2516-1-1600.webp">
+<link rel="icon" href="/img/v3/favicon-v3.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/fonts-v3.css">
+<link rel="stylesheet" href="/css/model.css">
+<link rel="stylesheet" href="/css/lead.css">
+<style>
+  /* Токены — DESIGN.md, раздел 2: между разделами --sec (48 / 92 px), текст → текст до 16 px на телефоне */
+  .dz { --sec: clamp(48px, 6.4vw, 92px); --noir: #111111; --on-noir: #F5F6F8; --on-noir-2: #A6A9AF; --line-noir: rgba(255, 255, 255, .14); }
+  .dz .mp-sec { padding-top: var(--sec); }
+  .dz .mp-sec__t { margin-bottom: 14px; font-size: clamp(32px, 9vw, 56px); text-wrap: balance; }
+  .dz .mp-sec__in + * { margin-top: 28px; }
+  .dz .mp-sec__p { color: var(--ink-2); }
+  .dz .mp-link { margin-top: 8px; }
+  .dz .mp-link a { line-height: 1.3; }
+
+  /* первый экран: на телефоне заголовок лежит на фото (тёмный градиент только под текстом), кнопки — под фото, в нижней части экрана */
+  .dz-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .dz-hero__ph { grid-area: 1 / 1; position: relative; margin: 0; height: clamp(300px, 56vh, 560px); height: clamp(300px, 56svh, 560px); overflow: hidden; background: var(--mist); }
+  .dz-hero__ph img { width: 100%; height: 100%; object-fit: cover; object-position: 66% 72%; }
+  .dz-hero__ph::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 10, 10, .62), rgba(10, 10, 10, .22) 40%, rgba(10, 10, 10, 0) 62%); pointer-events: none; }
+  .dz-hero__ph figcaption { position: absolute; z-index: 1; left: var(--g); right: var(--g); bottom: 14px; font-size: 12px; line-height: 1.4; color: rgba(255, 255, 255, .84); }
+  .dz-hero__t { grid-area: 1 / 1; align-self: end; position: relative; z-index: 1; margin: 0; padding: 0 var(--g) 42px; color: #FFFFFF; font: 300 clamp(30px, 9.4vw, 46px)/1.04 var(--sans); letter-spacing: -.03em; text-wrap: balance; }
+  .dz-hero__in { padding: 20px var(--g) 0; }
+  .dz-hero__d { max-width: 44ch; color: var(--ink-2); }
+  .dz-hero .mp-acts { margin-top: 16px; }
+
+  /* строки с волосяными линиями: «Что получаете вы», «Условия» */
+  .dz-rows { margin: 0; padding: 0 var(--g); list-style: none; }
+  .dz-rows li { padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .dz-rows li:first-child { border-top: 1px solid var(--line); }
+  .dz-rows b { display: block; font: 400 18px/1.3 var(--sans); }
+  .dz-rows span { display: block; margin-top: 6px; color: var(--ink-2); }
+  .dz-rows .mp-link { margin: 4px 0 -10px; }
+
+  /* шаги — настоящая последовательность, поэтому с номерами */
+  .dz-steps { margin: 0; padding: 0 var(--g); list-style: none; counter-reset: s; }
+  .dz-steps li { display: grid; grid-template-columns: 2.6em minmax(0, 1fr); gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--line); counter-increment: s; }
+  .dz-steps li:first-child { border-top: 1px solid var(--line); }
+  .dz-steps li::before { content: counter(s, decimal-leading-zero); font: 500 11px/1.9 var(--sans); letter-spacing: .14em; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .dz-steps b { display: block; font: 400 18px/1.3 var(--sans); }
+  .dz-steps span { display: block; margin-top: 6px; color: var(--ink-2); }
+
+  /* фото с подписями: ритм «одна большая — две малых» (DESIGN.md 4.5) */
+  .dz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; margin: 0; padding: 0 var(--g); list-style: none; }
+  .dz-grid figure { margin: 0; }
+  .dz-grid .dz-ph { aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--r-photo); background: var(--mist); }
+  .dz-grid img { width: 100%; height: 100%; object-fit: cover; object-position: var(--fp, 50% 50%); }
+  .dz-grid .is-wide { grid-column: 1 / -1; }
+  .dz-grid .is-wide .dz-ph { aspect-ratio: var(--ar, 1 / 1); }
+  .dz-grid figcaption { margin-top: 10px; }
+  .dz-grid figcaption b { display: block; font: 500 15px/1.35 var(--sans); }
+  .dz-grid figcaption span { display: block; margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+  .dz-after { padding: 0 var(--g); margin-top: 16px; }
+
+  /* «Нам доверяют» — те же логотипы, что на главной (блок .trust__grid) */
+  .dz-logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0 var(--g); list-style: none; }
+  .dz-logos li { display: grid; place-items: center; height: 96px; border: 1px solid var(--line); margin: 0 -1px -1px 0; }
+  .dz-logos img { max-width: 66%; max-height: 44px; width: auto; height: auto; object-fit: contain; }
+
+  /* связаться: единственный чёрный блок страницы (как «Для бизнеса» на главной) */
+  .dz-cta { margin-top: var(--sec); padding: 48px var(--g) 52px; background: var(--noir); color: var(--on-noir); }
+  .dz-cta__t { margin: 0 0 14px; font: 300 clamp(32px, 9vw, 56px)/1.04 var(--sans); letter-spacing: -.03em; }
+  .dz-cta__p { max-width: 44ch; color: var(--on-noir-2); }
+  .dz-cta .mp-acts { margin-top: 16px; }
+  .dz-cta .mp-btn { background: var(--on-noir); color: var(--ink); }
+  .dz-cta .mp-btn--line { background: none; color: var(--on-noir); box-shadow: inset 0 0 0 1px var(--on-noir); }
+  .dz-cta .mp-btn--line::after { background: var(--on-noir); }
+  .dz-cta .mp-btn:not(.mp-btn--line).is-tap, .dz-cta .mp-btn:not(.mp-btn--line):active { background: #E6E8EB; }
+  .dz-cta .mp-btn--line.is-tap, .dz-cta .mp-btn--line:active { color: var(--ink); }
+  .dz-cta .mp-btn:focus-visible, .dz-cta a:focus-visible { outline-color: var(--on-noir); }
+  .dz-cta__dl { margin: 36px 0 0; }
+  .dz-cta__dl div { display: grid; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--line-noir); }
+  .dz-cta__dl div:first-child { border-top: 1px solid var(--line-noir); }
+  .dz-cta__dl dt { font-size: 12px; letter-spacing: .02em; color: var(--on-noir-2); }
+  .dz-cta__dl dd { margin: 0; }
+  .dz-cta__dl a { display: inline-flex; align-items: center; min-height: 32px; margin: -4px 0; color: inherit; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, .4); font-variant-numeric: tabular-nums; }
+  .dz .mp-foot { margin-top: 0; border-top: 0; }   /* подвал сразу под чёрным блоком */
+  @media (hover: hover) {
+    .dz-cta .mp-btn:not(.mp-btn--line):hover { background: #E6E8EB; }
+    .dz-cta .mp-btn--line:hover { color: var(--ink); }
+  }
+
+  @media (min-width: 960px) {
+    .dz .mp-sec__in + * { margin-top: 0; }
+    .dz .mp-sec__t { margin-bottom: 20px; }
+    .dz-hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: 1fr 1fr; }
+    .dz-hero__ph { grid-area: 1 / 1 / 3 / 2; height: clamp(560px, calc(100vh - 64px), 900px); height: clamp(560px, calc(100svh - 64px), 900px); }
+    .dz-hero__ph img { object-position: 60% 62%; }
+    .dz-hero__ph::after { display: none; }
+    .dz-hero__ph figcaption { left: auto; right: 16px; bottom: 16px; padding: 8px 12px; border-radius: var(--r-ctl); background: var(--paper); color: var(--ink); }
+    .dz-hero__t { grid-area: 1 / 2; padding: 0 var(--g) 0 clamp(40px, 5vw, 88px); color: var(--ink); font-size: clamp(44px, 4.2vw, 60px); }
+    .dz-hero__in { grid-area: 2 / 2; padding: 20px var(--g) 40px clamp(40px, 5vw, 88px); }
+    .dz-hero__d { font-size: 17px; line-height: 1.6; }
+    .dz-hero .mp-acts { margin-top: 24px; }
+    .dz-hero .mp-acts, .dz-cta .mp-acts { grid-template-columns: minmax(0, 360px); }   /* «Написать в WhatsApp» — в одну строку */
+    .dz-rows, .dz-steps, .dz-grid, .dz-logos, .dz-after { padding: 0 var(--g) 0 0; }
+    .dz-after { grid-column: 2; }
+    .dz-grid { gap: 40px 24px; }
+    .dz-grid .is-wide .dz-ph { aspect-ratio: 3 / 2; }   /* большой кадр на компьютере — не выше экрана */
+    .dz-grid figcaption b { font-size: 16px; }
+    .dz-logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .dz-logos li { height: 128px; }
+    .dz-logos img { max-height: 52px; }
+    .dz-cta { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 48px; padding: 88px var(--g) 92px; }
+    .dz-cta__dl { margin-top: 0; }
+  }
+</style>
+</head>
+<body class="dz">
+<header class="mp-top">
+  <a class="mp-top__logo" href="/" aria-label="RICCA DESIGNS — на сайт"><b>RD</b><span>RICCA<small>DESIGNS · ALMATY</small></span></a>
+  <a class="mp-top__back" href="/">‹ На сайт</a>
+</header>
+<main data-page-name="совместная работа с дизайнерами интерьера">
+
+<section class="dz-hero" aria-labelledby="dz-t">
+  <figure class="dz-hero__ph">
+    <img src="/img/works/ricca-2516-1-800.webp" srcset="/img/works/ricca-2516-1-800.webp 600w, /img/works/ricca-2516-1-1600.webp 960w" sizes="(min-width: 960px) 58vw, 100vw" width="600" height="800" alt="Светло-серый модульный диван с кушеткой в гостиной у панорамных окон в сад" fetchpriority="high" decoding="async">
+    <figcaption>Модульный диван с кушеткой, рогожка</figcaption>
+  </figure>
+  <h1 class="dz-hero__t" id="dz-t">Совместная работа с&nbsp;дизайнерами интерьера</h1>
+  <div class="dz-hero__in">
+    <p class="dz-hero__d">Своё ателье мягкой мебели в&nbsp;Алматы. Шьём по&nbsp;вашим чертежам, вы получаете процент от&nbsp;каждого заказа.</p>
+    <div class="mp-acts" data-fab-off>
+      <a class="mp-btn" href="https://wa.me/77079550808?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%AF%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%8C%D0%B5%D1%80%D0%B0%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BE%D0%B1%20%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F%D1%85%20%D1%81%D0%BE%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BD%D0%BE%D0%B9%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B%20%D1%81%20RICCA%20DESIGNS." target="_blank" rel="noopener">Написать в&nbsp;WhatsApp</a>
+      <a class="mp-btn mp-btn--line" href="/files/RICCA-dizayneram-KP.pdf" download="RICCA_Дизайнерам_КП.pdf" type="application/pdf">Скачать КП (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<section class="mp-sec" id="vam" aria-labelledby="vam-t">
+  <div class="mp-sec__in"><h2 class="mp-sec__t" id="vam-t">Что получаете вы</h2></div>
+  <ul class="dz-rows" role="list">
+    <li><b>Процент от&nbsp;каждого заказа</b><span>Размер обсуждаем лично и&nbsp;закрепляем письменно до&nbsp;первого заказа.</span></li>
+    <li><b>Мебель по&nbsp;вашим чертежам</b><span>Шьём по&nbsp;чертежам, эскизам, фото и&nbsp;размерам. Каркас, раскрой, пошив и&nbsp;обивка&nbsp;— в&nbsp;одних стенах, с&nbsp;2015&nbsp;года.</span></li>
+    <li><b>Чертёж и&nbsp;3D-модель</b><span>Готовим их, чтобы вы согласовали изделие с&nbsp;клиентом.</span><p class="mp-link"><a href="/configurator">3D-конструктор на&nbsp;сайте</a></p></li>
+    <li><b>Менеджер-технолог</b><span>Подбирает с&nbsp;вами ткани и&nbsp;оттенки на&nbsp;образцах, ведёт график производства, доставки и&nbsp;монтажа, принимает объект вместе с&nbsp;вами.</span></li>
+    <li><b>Шоурум с&nbsp;образцами</b><span>46&nbsp;коллекций тканей и&nbsp;706&nbsp;цветов: велюр, букле, шенилл, рогожка, экокожа. Приходите с&nbsp;клиентом.</span></li>
+  </ul>
+</section>
+
+<section class="mp-sec" id="shyom" aria-labelledby="shyom-t">
+  <div class="mp-sec__in"><h2 class="mp-sec__t" id="shyom-t">Что шьём</h2><div class="mp-sec__p"><p>Мягкую мебель по&nbsp;вашему проекту. Для отелей, ресторанов и&nbsp;офисов делаем ещё и&nbsp;корпусную мебель.</p></div></div>
+  <ul class="dz-grid" role="list">
+    <li class="is-wide"><figure><div class="dz-ph" style="--fp:50% 78%"><img src="/img/works/ricca-2521-1-800.webp" srcset="/img/works/ricca-2521-1-800.webp 600w, /img/works/ricca-2521-1-1600.webp 960w" sizes="(min-width: 960px) 52vw, 92vw" width="600" height="800" alt="Светло-серый модульный диван со скруглённой спинкой в высокой гостиной с камином" loading="lazy" decoding="async"></div><figcaption><b>Диваны</b><span>Модульный диван со&nbsp;скруглённой спинкой, рогожка</span></figcaption></figure></li>
+    <li><figure><div class="dz-ph"><img src="/img/works/ricca-2519-1-800.webp" srcset="/img/works/ricca-2519-1-800.webp 657w, /img/works/ricca-2519-1-1600.webp 969w" sizes="(min-width: 960px) 26vw, 46vw" width="657" height="800" alt="Кровать с мягким изголовьем в букле и банкетка в изножье" loading="lazy" decoding="async"></div><figcaption><b>Кровати</b><span>Кровать в&nbsp;букле и&nbsp;банкетка</span></figcaption></figure></li>
+    <li><figure><div class="dz-ph"><img src="/img/works/ricca-2496-1-800.webp" srcset="/img/works/ricca-2496-1-800.webp 541w, /img/works/ricca-2496-1-1600.webp 865w" sizes="(min-width: 960px) 26vw, 46vw" width="541" height="800" alt="Два светлых кресла на поворотной опоре у рабочего стола в кабинете" loading="lazy" decoding="async"></div><figcaption><b>Кресла</b><span>Кресла на&nbsp;поворотной опоре, рогожка</span></figcaption></figure></li>
+    <li class="is-wide"><figure><div class="dz-ph" style="--ar:4 / 3"><img src="/img/works/ricca-2515-1-800.webp" srcset="/img/works/ricca-2515-1-800.webp 800w, /img/works/ricca-2515-1-1600.webp 1262w" sizes="(min-width: 960px) 52vw, 92vw" width="800" height="565" alt="Спальня: мягкие стеновые панели во всю высоту за кроватью" loading="lazy" decoding="async"></div><figcaption><b>Мягкие стеновые панели</b><span>Кровать и&nbsp;стеновые панели, велюр</span></figcaption></figure></li>
+    <li><figure><div class="dz-ph" style="--fp:50% 70%"><img src="/img/works/DIqwKzSIULV-1-800.webp" srcset="/img/works/DIqwKzSIULV-1-800.webp 450w, /img/works/DIqwKzSIULV-1-1600.webp 901w" sizes="(min-width: 960px) 26vw, 46vw" width="450" height="800" alt="Пуф в букле на трёх толстых ножках у кровати" loading="lazy" decoding="async"></div><figcaption><b>Пуфы и&nbsp;банкетки</b><span>Пуф на&nbsp;трёх ножках, букле</span></figcaption></figure></li>
+    <li><figure><div class="dz-ph" style="--fp:6% 85%"><img src="/img/objects/office/office-01-1000.webp" srcset="/img/objects/office/office-01-1000.webp 1000w, /img/objects/office/office-01.webp 2000w" sizes="(min-width: 960px) 26vw, 46vw" width="1000" height="753" alt="Лаунж-зона офиса: диван со стёжкой, кожаное кресло-шезлонг и низкое кресло" loading="lazy" decoding="async"></div><figcaption><b>Мебель для&nbsp;объектов</b><span>Офис в&nbsp;Esentai City</span></figcaption></figure></li>
+  </ul>
+  <div class="dz-after">
+    <p class="mp-link"><a href="/projects/office">Проект офиса в&nbsp;Esentai City</a></p>
+    <p class="mp-link"><a href="/horeca">Мебель для&nbsp;бизнеса</a></p>
+  </div>
+</section>
+
+<section class="mp-sec" id="kak" aria-labelledby="kak-t">
+  <div class="mp-sec__in"><h2 class="mp-sec__t" id="kak-t">Как работаем</h2></div>
+  <ol class="dz-steps" role="list">
+    <li><div><b>Присылаете проект</b><span>Чертёж, эскиз, фото или размеры&nbsp;— в&nbsp;WhatsApp.</span></div></li>
+    <li><div><b>Считаем стоимость и&nbsp;срок</b><span>Готовим чертёж и&nbsp;3D-модель для&nbsp;согласования.</span></div></li>
+    <li><div><b>Клиент утверждает проект</b><span>Вносит предоплату, и&nbsp;мы запускаем производство.</span></div></li>
+    <li><div><b>Шьём в&nbsp;своём ателье</b><span>Обычно до&nbsp;30&nbsp;дней. Менеджер держит вас в&nbsp;курсе.</span></div></li>
+    <li><div><b>Доставляем и&nbsp;собираем</b><span>По&nbsp;Алматы&nbsp;— сами, в&nbsp;другие города отправляем транспортной компанией.</span></div></li>
+    <li><div><b>Вы получаете вознаграждение</b><span>Процент от&nbsp;суммы заказа, как договорились.</span></div></li>
+  </ol>
+</section>
+
+<section class="mp-sec" id="raboty" aria-labelledby="raboty-t">
+  <div class="mp-sec__in"><h2 class="mp-sec__t" id="raboty-t">Наши работы</h2></div>
+  <ul class="dz-grid" role="list">
+    <li class="is-wide"><figure><div class="dz-ph" style="--fp:50% 72%"><img src="/img/works/ricca-2490-2-800.webp" srcset="/img/works/ricca-2490-2-800.webp 600w, /img/works/ricca-2490-2-1600.webp 960w" sizes="(min-width: 960px) 52vw, 92vw" width="600" height="800" alt="Угловой модульный диван в серо-бежевом букле и низкие чёрные столики в гостиной с камином" loading="lazy" decoding="async"></div><figcaption><b>Угловой модульный диван</b><span>Букле, серо-бежевый</span></figcaption></figure></li>
+    <li><figure><div class="dz-ph"><img src="/img/works/DGgipIMx6ma-1-800.webp" srcset="/img/works/DGgipIMx6ma-1-800.webp 640w, /img/works/DGgipIMx6ma-1-1600.webp 960w" sizes="(min-width: 960px) 26vw, 46vw" width="640" height="800" alt="Кровать Modena: широкая стёганая рама в молочном букле" loading="lazy" decoding="async"></div><figcaption><b>Кровать Modena</b><span>Букле, молочный</span></figcaption></figure></li>
+    <li><figure><div class="dz-ph" style="--fp:50% 55%"><img src="/img/works/DFSkt4qNMkT-1-800.webp" srcset="/img/works/DFSkt4qNMkT-1-800.webp 450w, /img/works/DFSkt4qNMkT-1-1600.webp 901w" sizes="(min-width: 960px) 26vw, 46vw" width="450" height="800" alt="Два кресла в изумрудном велюре на паркете ёлочкой" loading="lazy" decoding="async"></div><figcaption><b>Пара кресел</b><span>Велюр, изумрудный</span></figcaption></figure></li>
+    <li class="is-wide"><figure><div class="dz-ph" style="--ar:4 / 3"><img src="/img/works/ricca-2518-1-800.webp" srcset="/img/works/ricca-2518-1-800.webp 800w, /img/works/ricca-2518-1-1600.webp 1251w" sizes="(min-width: 960px) 52vw, 92vw" width="800" height="571" alt="Спальня: кровать с мягким изголовьем и два округлых кресла в молочном букле" loading="lazy" decoding="async"></div><figcaption><b>Кровать с&nbsp;мягким изголовьем и&nbsp;кресла</b><span>Букле, молочный</span></figcaption></figure></li>
+    <li><figure><div class="dz-ph"><img src="/img/works/C9weNeLC1nc-1-800.webp" srcset="/img/works/C9weNeLC1nc-1-800.webp 640w, /img/works/C9weNeLC1nc-1-1600.webp 1280w" sizes="(min-width: 960px) 26vw, 46vw" width="640" height="800" alt="Модульный диван Bubble из стёганых секций в светлом шенилле" loading="lazy" decoding="async"></div><figcaption><b>Модульный диван Bubble</b><span>Шенилл, светло-бежевый</span></figcaption></figure></li>
+    <li><figure><div class="dz-ph"><img src="/img/works/ricca-2502-1-800.webp" srcset="/img/works/ricca-2502-1-800.webp 600w, /img/works/ricca-2502-1-1600.webp 960w" sizes="(min-width: 960px) 26vw, 46vw" width="600" height="800" alt="Мягкая стеновая панель в серо-голубом велюре над кроватью и стёганая банкетка" loading="lazy" decoding="async"></div><figcaption><b>Стеновая панель и&nbsp;банкетка</b><span>Велюр, серо-голубой</span></figcaption></figure></li>
+    <li class="is-wide"><figure><div class="dz-ph" style="--fp:50% 60%"><img src="/img/works/DGy-8O2Ilbr-1-800.webp" srcset="/img/works/DGy-8O2Ilbr-1-800.webp 640w, /img/works/DGy-8O2Ilbr-1-1600.webp 960w" sizes="(min-width: 960px) 52vw, 92vw" width="640" height="800" alt="Модульный диван ARCO из двух секций с валиками-спинками в графитовом букле на паркете ёлочкой" loading="lazy" decoding="async"></div><figcaption><b>Модульный диван ARCO</b><span>Букле, графитовый</span></figcaption></figure></li>
+  </ul>
+  <div class="dz-after"><p class="mp-link"><a href="/raboty">Все работы</a></p></div>
+</section>
+
+<section class="mp-sec" id="clients" aria-labelledby="clients-t">
+  <div class="mp-sec__in"><h2 class="mp-sec__t" id="clients-t">Нам доверяют</h2></div>
+  <ul class="dz-logos" role="list" aria-label="Клиенты ателье">
+    <li><img src="/img/clients/c/bcc.webp" width="480" height="150" alt="bcc.kz" loading="lazy" decoding="async"></li>
+    <li><img src="/img/clients/c/ritz-carlton.webp" width="374" height="405" alt="The Ritz-Carlton" loading="lazy" decoding="async"></li>
+    <li><img src="/img/clients/c/fendi.svg" width="411" height="256" alt="FENDI" loading="lazy" decoding="async"></li>
+    <li><img src="/img/clients/c/jimmy-choo.svg" width="733" height="909" alt="Jimmy Choo" loading="lazy" decoding="async"></li>
+    <li><img src="/img/clients/c/abr.webp" width="288" height="223" alt="abr" loading="lazy" decoding="async"></li>
+    <li><img src="/img/clients/c/koktobe-city.webp" width="393" height="416" alt="Koktobe City" loading="lazy" decoding="async"></li>
+    <li><img src="/img/clients/c/esentai-mall.webp" width="602" height="192" alt="Esentai Mall" loading="lazy" decoding="async"></li>
+    <li><img src="/img/clients/c/vosem-ozer.webp" width="396" height="283" alt="Восемь озёр" loading="lazy" decoding="async"></li>
+    <li><img src="/img/clients/c/mega.webp" width="531" height="286" alt="MEGA Alma-Ata" loading="lazy" decoding="async"></li>
+    <li><img src="/img/clients/c/makao.webp" width="520" height="298" alt="Макао" loading="lazy" decoding="async"></li>
+    <li><img src="/img/clients/c/asp-club.svg" width="450" height="240" alt="ASP Club" loading="lazy" decoding="async"></li>
+  </ul>
+</section>
+
+<section class="mp-sec" id="usloviya" aria-labelledby="usloviya-t">
+  <div class="mp-sec__in"><h2 class="mp-sec__t" id="usloviya-t">Условия</h2></div>
+  <ul class="dz-rows" role="list">
+    <li><b>Процент от&nbsp;суммы заказа</b><span>Размер обсуждаем лично, он зависит от&nbsp;объёма заказов.</span></li>
+    <li><b>Договорённость на&nbsp;бумаге</b><span>Процент и&nbsp;порядок выплаты закрепляем письменно до&nbsp;первого заказа.</span></li>
+    <li><b>Срок обычно до&nbsp;30&nbsp;дней</b><span>После утверждения проекта и&nbsp;предоплаты. Крупные объекты&nbsp;— по&nbsp;графику.</span></li>
+    <li><b>Гарантия 5&nbsp;лет</b><span>Срок службы мебели&nbsp;— от&nbsp;15&nbsp;лет.</span></li>
+  </ul>
+</section>
+
+<section class="dz-cta" id="svyaz" aria-labelledby="svyaz-t" data-fab-off>
+  <div>
+    <h2 class="dz-cta__t" id="svyaz-t">Обсудим условия</h2>
+    <p class="dz-cta__p">Напишите в&nbsp;WhatsApp или приходите в&nbsp;шоурум с&nbsp;клиентом. Предупредите заранее&nbsp;— подготовим образцы.</p>
+    <div class="mp-acts">
+      <a class="mp-btn" href="https://wa.me/77079550808?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%AF%20%D0%B4%D0%B8%D0%B7%D0%B0%D0%B9%D0%BD%D0%B5%D1%80%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%8C%D0%B5%D1%80%D0%B0%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D0%BE%D0%B1%20%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F%D1%85%20%D1%81%D0%BE%D0%B2%D0%BC%D0%B5%D1%81%D1%82%D0%BD%D0%BE%D0%B9%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B%20%D1%81%20RICCA%20DESIGNS." target="_blank" rel="noopener">Написать в&nbsp;WhatsApp</a>
+      <a class="mp-btn mp-btn--line" href="/files/RICCA-dizayneram-KP.pdf" download="RICCA_Дизайнерам_КП.pdf" type="application/pdf">Скачать КП (PDF)</a>
+    </div>
+  </div>
+  <dl class="dz-cta__dl">
+    <div><dt>Шоурум</dt><dd>Алматы, ул.&nbsp;Алишера Навои, 208/2, ЖК&nbsp;«Шахристан»</dd></div>
+    <div><dt>Часы работы</dt><dd>Каждый день 10:00–20:00</dd></div>
+    <div><dt>Телефон и&nbsp;WhatsApp</dt><dd><a href="tel:+77079550808">+7&nbsp;(707)&nbsp;955-08-08</a></dd></div>
+    <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/ricca.designs/" target="_blank" rel="noopener">@ricca.designs</a></dd></div>
+  </dl>
+</section>
+</main>
+<footer class="mp-foot"><p><a href="/">RICCA DESIGNS</a> · дизайнерам интерьера</p><p>Алматы, ул.&nbsp;Алишера Навои,&nbsp;208/2 · <a href="tel:+77079550808">+7&nbsp;(707)&nbsp;955-08-08</a></p><p class="mp-legal"><a href="/privacy">Политика конфиденциальности</a><a href="/oferta">Публичная оферта</a><a href="/dokumenty">Документы и&nbsp;реквизиты</a></p><p class="mp-copy">© 2026 RICCA DESIGNS. Фотографии, тексты, 3D-модели и&nbsp;чертежи принадлежат RICCA DESIGNS. Копирование и&nbsp;использование без письменного разрешения строго запрещены.</p></footer>
+<script src="/js/model.js" defer></script>
+<script src="/js/winter.js" defer></script>
+<script src="/js/analytics.js" defer></script>
+<script src="/js/lead.js" defer></script>
+</body>
+</html>

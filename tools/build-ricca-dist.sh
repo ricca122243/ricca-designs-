@@ -158,6 +158,19 @@ cp tools/ricca-extra/_redirects "$OUT/"  # /en → en.html, /en/configurator →
 # «Приложение» (PWA): описание для телефона, фоновый помощник, страница «Нет интернета», значки
 cp "$SRC/manifest.webmanifest" "$SRC/en.webmanifest" "$SRC/sw.js" "$SRC/offline.html" "$SRC/404.html" "$OUT/"
 cp "$SRC/privacy.html" "$SRC/dokumenty.html" "$SRC/soglasie.html" "$SRC/oferta.html" "$SRC/soglashenie.html" "$SRC/cookies.html" "$OUT/"   # документы (9 декабря, tools/legal-pages.py)
+# Страница для дизайнеров интерьера и КП в PDF (9 декабря; PDF собирает tools/kp-designers/build.py). В карту сайта не входят,
+# ссылки на них уходят только в переписке, поэтому сборка их иначе не увидит. Копируем страницу, PDF и всё, на что страница ссылается
+if [ -f "$SRC/dizayneram.html" ]; then
+  cp "$SRC/dizayneram.html" "$OUT/"
+  mkdir -p "$OUT/files" && cp "$SRC"/files/*.pdf "$OUT/files/"
+  for ref in $(grep -ohE '"/(img|css|js)/[A-Za-z0-9_./@-]+\.(webp|png|svg|jpg|css|js)' "$SRC/dizayneram.html" | sed 's#^"/##' | sort -u); do
+    [ -f "$SRC/$ref" ] || { echo "нет файла: $ref (dizayneram.html)"; exit 1; }
+    [ -f "$OUT/$ref" ] || { mkdir -p "$OUT/$(dirname "$ref")" && cp "$SRC/$ref" "$OUT/$ref"; }
+  done
+  for ref in $(grep -ohE ' /img/[A-Za-z0-9_./@-]+\.webp [0-9]+w' "$SRC/dizayneram.html" | awk '{print substr($1, 2)}' | sort -u); do   # вторые размеры из srcset
+    [ -f "$OUT/$ref" ] || { mkdir -p "$OUT/$(dirname "$ref")" && cp "$SRC/$ref" "$OUT/$ref"; }
+  done
+fi
 mkdir -p "$OUT/img/pwa" && cp "$SRC"/img/pwa/*.png "$OUT/img/pwa/"
 mkdir -p "$OUT/.well-known" && cp tools/ricca-extra/security.txt "$OUT/.well-known/security.txt"   # куда писать о найденной уязвимости
 # Файл подтверждения Google Search Console — не удалять, иначе подтверждение слетит

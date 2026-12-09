@@ -24,6 +24,13 @@
 # Закрытые страницы для клиентов (/kp/…): ни страница, ни её видео и фото не должны попасть в поиск
 /kp/*
   X-Robots-Tag: noindex, nofollow, noarchive
+# Страница для дизайнеров интерьера и её КП в PDF (9 декабря): уходят по ссылке в WhatsApp и Instagram, в поиск не попадают
+/dizayneram
+  X-Robots-Tag: noindex
+/dizayneram.html
+  X-Robots-Tag: noindex
+/files/*
+  X-Robots-Tag: noindex
 # Защита для всех адресов сайта:
 # • HSTS — только https, без возврата на http;  • nosniff — браузер не «угадывает» тип файла;
 # • запрет встраивать сайт в чужие страницы (X-Frame-Options + frame-ancestors) — защита от подмены и кражи кликов;
