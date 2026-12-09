@@ -27,13 +27,15 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 RICCA = os.path.join(ROOT, 'ricca')
 SRC = os.path.join(HERE, 'kp.html')
 QR = os.path.join(HERE, 'qr-whatsapp.svg')
+QR_IG = os.path.join(HERE, 'qr-instagram.svg')   # лист 6: все видео в Instagram
+IG_URL = 'https://www.instagram.com/ricca.designs/reels/'
 OUTS = [os.path.join(ROOT, 'ricca', 'files', 'RICCA-dizayneram-KP.pdf'),
         os.path.join(ROOT, 'dist', 'RICCA-site', 'files', 'RICCA-dizayneram-KP.pdf')]
 # Сообщение из КП (кнопка и QR-код на последнем листе). Короче, чем на странице сайта: так QR-код реже и читается
 # камерой даже с экрана ноутбука; по словам «по КП» владелец видит, откуда пришёл дизайнер
 WA_TEXT = 'Здравствуйте! Я дизайнер интерьера, пишу по КП RICCA DESIGNS.'
 WA_URL = 'https://wa.me/77079550808?text=' + quote(WA_TEXT, safe='')
-PAGES = 6
+PAGES = 7
 MAX_BYTES = 6 * 1024 * 1024
 PHOTO_PX, PHOTO_Q = 1600, 80
 
@@ -55,11 +57,13 @@ def main():
 
     # 1) QR-код: та же ссылка, что у кнопки; чёрный на белом, без рамки (белое поле даёт плашка в kp.html)
     segno.make(WA_URL, error='m').save(QR, kind='svg', scale=4, border=0, dark='#0A0A0A', xmldecl=False)
+    segno.make(IG_URL, error='m').save(QR_IG, kind='svg', scale=4, border=0, dark='#0A0A0A', xmldecl=False)
 
     tmp = tempfile.mkdtemp(prefix='kp-designers-')
     try:
         os.makedirs(os.path.join(tmp, 'img'))
         shutil.copy(QR, tmp)
+        shutil.copy(QR_IG, tmp)
 
         # 2) фото → JPEG, логотипы webp → PNG (прозрачность), svg — как есть
         def local(m):
