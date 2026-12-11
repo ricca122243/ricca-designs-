@@ -1,0 +1,128 @@
+# 8 декабря: технический адрес хостинга не должен быть вторым сайтом — всё ведёт на ricca.design
+https://spontaneous-brioche-063df2.netlify.app/*  https://ricca.design/:splat  301!
+https://main--spontaneous-brioche-063df2.netlify.app/*  https://ricca.design/:splat  301!
+# 25 ноября (защита): инструкция о хостинге больше не публикуется — в ней названы репозиторий и ветка
+/КАК-ЗАЛИТЬ-НА-ХОСТИНГ.txt  /404  404!
+/%D0%9A%D0%90%D0%9A-%D0%97%D0%90%D0%9B%D0%98%D0%A2%D0%AC-%D0%9D%D0%90-%D0%A5%D0%9E%D0%A1%D0%A2%D0%98%D0%9D%D0%93.txt  /404  404!
+# 25 ноября: новые модели переименованы (владелец: «эстетичные названия»); старые адреса ведут на новые
+# Знак «!» обязателен: хостинг при выкладке не удаляет прежние файлы (старые страницы остаются лежать), а без «!» правило
+# не срабатывает, пока файл по этому адресу существует.
+/models/dugva  /models/riola  301!
+/models/dugva.html  /models/riola  301!
+/models/lunsa  /models/lunata  301!
+/models/lunsa.html  /models/lunata  301!
+/models/zolma  /models/vemira  301!
+/models/zolma.html  /models/vemira  301!
+/models/zorna  /models/mareva  301!
+/models/zorna.html  /models/mareva  301!
+/models/dremva  /models/ivera  301!
+/models/dremva.html  /models/ivera  301!
+/models/lasna  /models/nerina  301!
+/models/lasna.html  /models/nerina  301!
+/models/volsa  /models/veluna  301!
+/models/volsa.html  /models/veluna  301!
+/models/gostva  /models/ilira  301!
+/models/gostva.html  /models/ilira  301!
+/models/pledva  /models/sonela  301!
+/models/pledva.html  /models/sonela  301!
+/models/domva  /models/ruana  301!
+/models/domva.html  /models/ruana  301!
+/models/lumra  /models/avela  301!
+/models/lumra.html  /models/avela  301!
+/models/gladva  /models/onora  301!
+/models/gladva.html  /models/onora  301!
+/models/lirna  /models/milora  301!
+/models/lirna.html  /models/milora  301!
+/models/tilso  /models/talero  301!
+/models/tilso.html  /models/talero  301!
+# 8 декабря: модели, снятые с сайта (скрытые в каталоге, стулья и столы), — страницы удалены, адреса ведут в свою категорию; стулья и столы — на главную
+# (знак «!» нужен по той же причине: прежние файлы на хостинге остаются лежать)
+/models/semra  /divany  301!
+/models/semra.html  /divany  301!
+/models/livsa  /divany  301!
+/models/livsa.html  /divany  301!
+/models/ozrel  /krovati  301!
+/models/ozrel.html  /krovati  301!
+/models/avsel  /krovati  301!
+/models/avsel.html  /krovati  301!
+/models/tumel  /krovati  301!
+/models/tumel.html  /krovati  301!
+/models/remal  /krovati  301!
+/models/remal.html  /krovati  301!
+/models/isval  /krovati  301!
+/models/isval.html  /krovati  301!
+/models/tirel  /krovati  301!
+/models/tirel.html  /krovati  301!
+/models/razel  /krovati  301!
+/models/razel.html  /krovati  301!
+/models/varel  /krovati  301!
+/models/varel.html  /krovati  301!
+/models/godal  /krovati  301!
+/models/godal.html  /krovati  301!
+/models/zural  /krovati  301!
+/models/zural.html  /krovati  301!
+/models/velso  /kresla  301!
+/models/velso.html  /kresla  301!
+/models/senvi  /  301!
+/models/senvi.html  /  301!
+/models/sulmi  /  301!
+/models/sulmi.html  /  301!
+/models/tanvi  /  301!
+/models/tanvi.html  /  301!
+/models/nelsi  /  301!
+/models/nelsi.html  /  301!
+/models/kosvi  /  301!
+/models/kosvi.html  /  301!
+/models/zanli  /  301!
+/models/zanli.html  /  301!
+/models/tilvi  /  301!
+/models/tilvi.html  /  301!
+/models/munsi  /  301!
+/models/munsi.html  /  301!
+/models/gulis  /  301!
+/models/gulis.html  /  301!
+/models/ruzis  /  301!
+/models/ruzis.html  /  301!
+/models/tivis  /  301!
+/models/tivis.html  /  301!
+/models/ormel  /krovati  301!
+/models/ormel.html  /krovati  301!
+/models/ovro  /kresla  301!
+/models/ovro.html  /kresla  301!
+/models/solva  /divany  301!
+/models/solva.html  /divany  301!
+/models/plava  /divany  301!
+/models/plava.html  /divany  301!
+/models/morva  /divany  301!
+/models/morva.html  /divany  301!
+/models/ronva  /divany  301!
+/models/ronva.html  /divany  301!
+/models/bolva  /divany  301!
+/models/bolva.html  /divany  301!
+# 24 ноября: у Runvo старая 3D снята (26 ноября — новая модель armchair-07.glb), у Galso старые файлы удалены (новая модель — models3d/armchair-20.glb); выкладка на демо старые файлы не убирает, поэтому адреса закрыты явно
+/models3d/free/armchair-07.json  /404  404!
+/models3d/free/armchair-20.json  /404  404!
+/img/drawings/galso-front.webp  /404  404!
+/img/drawings/galso-side.webp  /404  404!
+/img/drawings/galso-top.webp  /404  404!
+/img/drawings/runvo-front.webp  /404  404!
+/img/drawings/runvo-side.webp  /404  404!
+/img/drawings/runvo-top.webp  /404  404!
+# Английская версия сайта: ricca.design/en → файл en.html (адрес в строке браузера остаётся /en,
+# поэтому относительные пути img/… css/… работают как у главной). /en/ со слэшем — на /en
+/en/              /en                  301
+/en/index.html    /en                  301
+/en               /en.html             200
+# Английский конструктор: ricca.design/en/configurator — та же страница configurator.html, язык она берёт из адреса.
+# Адрес остаётся /en/configurator, поэтому её файлы (css/, js/, vendor/ …) запрашиваются как /en/css/… — отдаём их из корня
+/en/configurator.html  /en/configurator  301
+/en/configurator  /configurator.html   200
+/en/privacy.html  /privacy.html       200
+/en/css/*         /css/:splat          200
+/en/js/*          /js/:splat           200
+/en/vendor/*      /vendor/:splat       200
+/en/img/*         /img/:splat          200
+/en/fonts/*       /fonts/:splat        200
+/en/models3d/*    /models3d/:splat     200
+/en/video/*       /video/:splat        200
+/en/horeca.html   /horeca.html        200

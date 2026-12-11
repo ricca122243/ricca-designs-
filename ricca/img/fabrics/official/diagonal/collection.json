@@ -1,0 +1,192 @@
+{
+ "id": "diagonal",
+ "title": "DIAGONAL",
+ "kind": "велюр",
+ "type": "velur",
+ "no3d": false,
+ "facts": [
+  "65 000 циклов",
+  "360 г/м²",
+  "ширина 140 см"
+ ],
+ "colours": [
+  {
+   "code": "100",
+   "label": "100",
+   "name": "Diagonal 100",
+   "hex": "#f4ebe3",
+   "plain3d": false,
+   "fold": 0.002,
+   "src1200": "img/fabrics/official/diagonal/100-1200.webp",
+   "src600": "img/fabrics/official/diagonal/100-600.webp",
+   "thumb": "img/fabrics/official/diagonal/100-160.webp"
+  },
+  {
+   "code": "114",
+   "label": "114",
+   "name": "Diagonal 114",
+   "hex": "#dcccbe",
+   "plain3d": false,
+   "fold": 0.004,
+   "src1200": "img/fabrics/official/diagonal/114-1200.webp",
+   "src600": "img/fabrics/official/diagonal/114-600.webp",
+   "thumb": "img/fabrics/official/diagonal/114-160.webp"
+  },
+  {
+   "code": "160",
+   "label": "160",
+   "name": "Diagonal 160",
+   "hex": "#dbd7cf",
+   "plain3d": false,
+   "fold": 0.006,
+   "src1200": "img/fabrics/official/diagonal/160-1200.webp",
+   "src600": "img/fabrics/official/diagonal/160-600.webp",
+   "thumb": "img/fabrics/official/diagonal/160-160.webp"
+  },
+  {
+   "code": "233",
+   "label": "233",
+   "name": "Diagonal 233",
+   "hex": "#614946",
+   "plain3d": false,
+   "fold": 0.039,
+   "src1200": "img/fabrics/official/diagonal/233-1200.webp",
+   "src600": "img/fabrics/official/diagonal/233-600.webp",
+   "thumb": "img/fabrics/official/diagonal/233-160.webp"
+  },
+  {
+   "code": "268",
+   "label": "268",
+   "name": "Diagonal 268",
+   "hex": "#554c47",
+   "plain3d": false,
+   "fold": 0.028,
+   "src1200": "img/fabrics/official/diagonal/268-1200.webp",
+   "src600": "img/fabrics/official/diagonal/268-600.webp",
+   "thumb": "img/fabrics/official/diagonal/268-160.webp"
+  },
+  {
+   "code": "290",
+   "label": "290",
+   "name": "Diagonal 290",
+   "hex": "#b99c89",
+   "plain3d": false,
+   "fold": 0.026,
+   "src1200": "img/fabrics/official/diagonal/290-1200.webp",
+   "src600": "img/fabrics/official/diagonal/290-600.webp",
+   "thumb": "img/fabrics/official/diagonal/290-160.webp"
+  },
+  {
+   "code": "310",
+   "label": "310",
+   "name": "Diagonal 310",
+   "hex": "#fde4de",
+   "plain3d": false,
+   "fold": 0.005,
+   "src1200": "img/fabrics/official/diagonal/310-1200.webp",
+   "src600": "img/fabrics/official/diagonal/310-600.webp",
+   "thumb": "img/fabrics/official/diagonal/310-160.webp"
+  },
+  {
+   "code": "411",
+   "label": "411",
+   "name": "Diagonal 411",
+   "hex": "#b94f22",
+   "plain3d": false,
+   "fold": 0.025,
+   "src1200": "img/fabrics/official/diagonal/411-1200.webp",
+   "src600": "img/fabrics/official/diagonal/411-600.webp",
+   "thumb": "img/fabrics/official/diagonal/411-160.webp"
+  },
+  {
+   "code": "540",
+   "label": "540",
+   "name": "Diagonal 540",
+   "hex": "#e4902b",
+   "plain3d": false,
+   "fold": 0.01,
+   "src1200": "img/fabrics/official/diagonal/540-1200.webp",
+   "src600": "img/fabrics/official/diagonal/540-600.webp",
+   "thumb": "img/fabrics/official/diagonal/540-160.webp"
+  },
+  {
+   "code": "618",
+   "label": "618",
+   "name": "Diagonal 618",
+   "hex": "#60553f",
+   "plain3d": false,
+   "fold": 0.036,
+   "src1200": "img/fabrics/official/diagonal/618-1200.webp",
+   "src600": "img/fabrics/official/diagonal/618-600.webp",
+   "thumb": "img/fabrics/official/diagonal/618-160.webp"
+  },
+  {
+   "code": "694",
+   "label": "694",
+   "name": "Diagonal 694",
+   "hex": "#78826d",
+   "plain3d": false,
+   "fold": 0.017,
+   "src1200": "img/fabrics/official/diagonal/694-1200.webp",
+   "src600": "img/fabrics/official/diagonal/694-600.webp",
+   "thumb": "img/fabrics/official/diagonal/694-160.webp"
+  },
+  {
+   "code": "779",
+   "label": "779",
+   "name": "Diagonal 779",
+   "hex": "#022436",
+   "plain3d": false,
+   "fold": 0.049,
+   "src1200": "img/fabrics/official/diagonal/779-1200.webp",
+   "src600": "img/fabrics/official/diagonal/779-600.webp",
+   "thumb": "img/fabrics/official/diagonal/779-160.webp"
+  },
+  {
+   "code": "900",
+   "label": "900",
+   "name": "Diagonal 900",
+   "hex": "#c8cdcf",
+   "plain3d": false,
+   "fold": 0.013,
+   "src1200": "img/fabrics/official/diagonal/900-1200.webp",
+   "src600": "img/fabrics/official/diagonal/900-600.webp",
+   "thumb": "img/fabrics/official/diagonal/900-160.webp"
+  },
+  {
+   "code": "995",
+   "label": "995",
+   "name": "Diagonal 995",
+   "hex": "#848d9a",
+   "plain3d": false,
+   "fold": 0.038,
+   "src1200": "img/fabrics/official/diagonal/995-1200.webp",
+   "src600": "img/fabrics/official/diagonal/995-600.webp",
+   "thumb": "img/fabrics/official/diagonal/995-160.webp"
+  },
+  {
+   "code": "997",
+   "label": "997",
+   "name": "Diagonal 997",
+   "hex": "#3b4550",
+   "plain3d": false,
+   "fold": 0.037,
+   "src1200": "img/fabrics/official/diagonal/997-1200.webp",
+   "src600": "img/fabrics/official/diagonal/997-600.webp",
+   "thumb": "img/fabrics/official/diagonal/997-160.webp"
+  },
+  {
+   "code": "999",
+   "label": "999",
+   "name": "Diagonal 999",
+   "hex": "#254059",
+   "plain3d": false,
+   "fold": 0.031,
+   "src1200": "img/fabrics/official/diagonal/999-1200.webp",
+   "src600": "img/fabrics/official/diagonal/999-600.webp",
+   "thumb": "img/fabrics/official/diagonal/999-160.webp"
+  }
+ ],
+ "heroes": [],
+ "inuse": []
+}

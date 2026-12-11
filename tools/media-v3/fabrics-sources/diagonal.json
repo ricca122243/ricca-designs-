@@ -1,0 +1,169 @@
+{
+  "id": "diagonal",
+  "title": "DIAGONAL",
+  "supplier": "Chistetika",
+  "kind": "велюр",
+  "source_url": "https://chistetika.ru/catalog/diagonal-100.html",
+  "specs": {
+    "composition": "100% полиэстер",
+    "martindale": 65000,
+    "weight": "360 г/м²",
+    "width": "140 см",
+    "country": "Китай",
+    "care": "влажная уборка; бережная стирка при 30 °C с отжимом на минимальных оборотах; не отжимать; не отбеливать; бережная химчистка простыми средствами",
+    "other": [
+      "Фактура: диагональный рубчик (вельвет)",
+      "Раздел сайта: Лёгкая чистка (Easy Clean)",
+      "Технологии: Водостойкость (Waterproof); Стойкость к истиранию (Abrasion Resistance); Pet Friendly — дружелюбна к питомцам; Экологичность и гипоаллергенность (сертификат OEKO-TEX)",
+      "Область применения: подушки, стеновые панели, стул, чехлы для мебели",
+      "Русское название: Диагональ"
+    ]
+  },
+  "colours": [
+    {
+      "code": "100",
+      "name": "Diagonal 100",
+      "page_url": "https://chistetika.ru/catalog/diagonal-100.html",
+      "image_url": "https://chistetika.ru/netcat_files/generated/31/262/1390x900/47033/fa190e148f398a720afe73a42bafc127.jpg?crop=0%3A0%3A0%3A0&hash=beb1e9936287d933190d47b622e804ce&resize_mode=0&wm_m=0",
+      "file": "img/100.jpg",
+      "w": 1350,
+      "h": 900
+    },
+    {
+      "code": "114",
+      "name": "Diagonal 114",
+      "page_url": "https://chistetika.ru/catalog/diagonal-114.html",
+      "image_url": "https://chistetika.ru/netcat_files/generated/31/262/1390x900/47034/fa190e148f398a720afe73a42bafc127.jpg?crop=0%3A0%3A0%3A0&hash=beb1e9936287d933190d47b622e804ce&resize_mode=0&wm_m=0",
+      "file": "img/114.jpg",
+      "w": 1350,
+      "h": 900
+    },
+    {
+      "code": "160",
+      "name": "Diagonal 160",
+      "page_url": "https://chistetika.ru/catalog/diagonal-160.html",
+      "image_url": "https://chistetika.ru/netcat_files/generated/31/262/1390x900/47035/fa190e148f398a720afe73a42bafc127.jpg?crop=0%3A0%3A0%3A0&hash=beb1e9936287d933190d47b622e804ce&resize_mode=0&wm_m=0",
+      "file": "img/160.jpg",
+      "w": 1350,
+      "h": 900
+    },
+    {
+      "code": "233",
+      "name": "Diagonal 233",
+      "page_url": "https://chistetika.ru/catalog/diagonal-233.html",
+      "image_url": "https://chistetika.ru/netcat_files/generated/31/262/1390x900/47036/fa190e148f398a720afe73a42bafc127.jpg?crop=0%3A0%3A0%3A0&hash=beb1e9936287d933190d47b622e804ce&resize_mode=0&wm_m=0",
+      "file": "img/233.jpg",
+      "w": 1350,
+      "h": 900
+    },
+    {
+      "code": "268",
+      "name": "Diagonal 268",
+      "page_url": "https://chistetika.ru/catalog/diagonal-268.html",
+      "image_url": "https://chistetika.ru/netcat_files/generated/31/262/1390x900/47037/fa190e148f398a720afe73a42bafc127.jpg?crop=0%3A0%3A0%3A0&hash=beb1e9936287d933190d47b622e804ce&resize_mode=0&wm_m=0",
+      "file": "img/268.jpg",
+      "w": 1350,
+      "h": 900
+    },
+    {
+      "code": "290",
+      "name": "Diagonal 290",
+      "page_url": "https://chistetika.ru/catalog/diagonal-290.html",
+      "image_url": "https://chistetika.ru/netcat_files/generated/31/262/1390x900/47038/fa190e148f398a720afe73a42bafc127.jpg?crop=0%3A0%3A0%3A0&hash=beb1e9936287d933190d47b622e804ce&resize_mode=0&wm_m=0",
+      "file": "img/290.jpg",
+      "w": 1350,
+      "h": 900
+    },
+    {
+      "code": "310",
+      "name": "Diagonal 310",
+      "page_url": "https://chistetika.ru/catalog/diagonal-310.html",
+      "image_url": "https://chistetika.ru/netcat_files/generated/31/262/1390x900/47039/fa190e148f398a720afe73a42bafc127.jpg?crop=0%3A0%3A0%3A0&hash=beb1e9936287d933190d47b622e804ce&resize_mode=0&wm_m=0",
+      "file": "img/310.jpg",
+      "w": 1350,
+      "h": 900
+    },
+    {
+      "code": "411",
+      "name": "Diagonal 411",
+      "page_url": "https://chistetika.ru/catalog/diagonal-411.html",
+      "image_url": "https://chistetika.ru/netcat_files/generated/31/262/1390x900/47040/fa190e148f398a720afe73a42bafc127.jpg?crop=0%3A0%3A0%3A0&hash=beb1e9936287d933190d47b622e804ce&resize_mode=0&wm_m=0",
+      "file": "img/411.jpg",
+      "w": 1350,
+      "h": 900
+    },
+    {
+      "code": "540",
+      "name": "Diagonal 540",
+      "page_url": "https://chistetika.ru/catalog/diagonal-540.html",
+      "image_url": "https://chistetika.ru/netcat_files/generated/31/262/1390x900/47041/fa190e148f398a720afe73a42bafc127.jpg?crop=0%3A0%3A0%3A0&hash=beb1e9936287d933190d47b622e804ce&resize_mode=0&wm_m=0",
+      "file": "img/540.jpg",
+      "w": 1350,
+      "h": 900
+    },
+    {
+      "code": "618",
+      "name": "Diagonal 618",
+      "page_url": "https://chistetika.ru/catalog/diagonal-618.html",
+      "image_url": "https://chistetika.ru/netcat_files/generated/31/262/1390x900/47042/fa190e148f398a720afe73a42bafc127.jpg?crop=0%3A0%3A0%3A0&hash=beb1e9936287d933190d47b622e804ce&resize_mode=0&wm_m=0",
+      "file": "img/618.jpg",
+      "w": 1350,
+      "h": 900
+    },
+    {
+      "code": "694",
+      "name": "Diagonal 694",
+      "page_url": "https://chistetika.ru/catalog/diagonal-694.html",
+      "image_url": "https://chistetika.ru/netcat_files/generated/31/262/1390x900/47043/fa190e148f398a720afe73a42bafc127.jpg?crop=0%3A0%3A0%3A0&hash=beb1e9936287d933190d47b622e804ce&resize_mode=0&wm_m=0",
+      "file": "img/694.jpg",
+      "w": 1350,
+      "h": 900
+    },
+    {
+      "code": "779",
+      "name": "Diagonal 779",
+      "page_url": "https://chistetika.ru/catalog/diagonal-779.html",
+      "image_url": "https://chistetika.ru/netcat_files/generated/31/262/1390x900/47044/fa190e148f398a720afe73a42bafc127.jpg?crop=0%3A0%3A0%3A0&hash=beb1e9936287d933190d47b622e804ce&resize_mode=0&wm_m=0",
+      "file": "img/779.jpg",
+      "w": 1350,
+      "h": 900
+    },
+    {
+      "code": "900",
+      "name": "Diagonal 900",
+      "page_url": "https://chistetika.ru/catalog/diagonal-900.html",
+      "image_url": "https://chistetika.ru/netcat_files/generated/31/262/1390x900/47045/fa190e148f398a720afe73a42bafc127.jpg?crop=0%3A0%3A0%3A0&hash=beb1e9936287d933190d47b622e804ce&resize_mode=0&wm_m=0",
+      "file": "img/900.jpg",
+      "w": 1350,
+      "h": 900
+    },
+    {
+      "code": "995",
+      "name": "Diagonal 995",
+      "page_url": "https://chistetika.ru/catalog/diagonal-995.html",
+      "image_url": "https://chistetika.ru/netcat_files/generated/31/262/1390x900/47046/fa190e148f398a720afe73a42bafc127.jpg?crop=0%3A0%3A0%3A0&hash=beb1e9936287d933190d47b622e804ce&resize_mode=0&wm_m=0",
+      "file": "img/995.jpg",
+      "w": 1350,
+      "h": 900
+    },
+    {
+      "code": "997",
+      "name": "Diagonal 997",
+      "page_url": "https://chistetika.ru/catalog/diagonal-997.html",
+      "image_url": "https://chistetika.ru/netcat_files/generated/31/262/1390x900/47047/fa190e148f398a720afe73a42bafc127.jpg?crop=0%3A0%3A0%3A0&hash=beb1e9936287d933190d47b622e804ce&resize_mode=0&wm_m=0",
+      "file": "img/997.jpg",
+      "w": 1350,
+      "h": 900
+    },
+    {
+      "code": "999",
+      "name": "Diagonal 999",
+      "page_url": "https://chistetika.ru/catalog/diagonal-999.html",
+      "image_url": "https://chistetika.ru/netcat_files/generated/31/262/1390x900/47048/fa190e148f398a720afe73a42bafc127.jpg?crop=0%3A0%3A0%3A0&hash=beb1e9936287d933190d47b622e804ce&resize_mode=0&wm_m=0",
+      "file": "img/999.jpg",
+      "w": 1350,
+      "h": 900
+    }
+  ],
+  "notes": "16 цветов; порядок — как в списке артикулов на странице товара (по возрастанию кода: 100 … 999), тот же порядок и на цветовой карте поставщика (/netcat_files/multifile/786/138/DIAGONAL_colourcard.jpg — те же 16 артикулов). Отдельной страницы коллекции нет: source_url — страница первого цвета со списком всех артикулов. Все 16 цветов «В наличии». У каждого цвета на сайте одно фото — плоский образец ткани крупным планом, без надписей и логотипа (в адресе wm_m=0 — без водяного знака); размер 1350x900 — самый большой, который отдаёт сайт (просмотр «глаз», 1390x900; на странице только 1260x840 и 630x420). Общее фото коллекции в галерее (интерьерное) не брал. Слово цвета из поля «Цвет» на страницах: 100 — белый, 114 — бежевый, 160 — бежевый, 233 — коричневый, 268 — коричневый, 290 — коричневый, 310 — белый (на фото бледно-розовый), 411 — оранжевый, 540 — жёлтый, 618 — зелёный, 694 — зелёный, 779 — синий, 900 — серый, 995 — серый, 997 — чёрный (на фото тёмно-серый графит), 999 — синий. Названий у цветов нет, только коды; товар на сайте называется «Diagonal 100». Бирка вешалки (Chistetika, «[велюр] DIAGONAL»): 100% полиэстер, ширина 140 см, 360 г/м², 65 000 циклов, Китай — всё совпадает с сайтом и листовкой (DIAGONAL_leaflet.pdf). На вешалке 16 полос + большой образец оливково-коричневого цвета — по числу и оттенкам совпадает с 16 цветами сайта (порядок на вешалке другой). Уход: на сайте пиктограммы «бережная стирка при 30 градусах; отжим на минимальных оборотах» и рядом «нельзя отжимать» — противоречат друг другу, так на сайте. На общей карточке ухода Chistetika на вешалке другие значки: чистка мылом и х/б тканью, профессиональная химчистка, не отбеливать, без абразивных средств, нельзя гладить, беречь от прямых лучей, не ближе 40–60 см от источников тепла. Цена на сайте 980 ₽ за п. м. (для сведения)."
+}

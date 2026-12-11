@@ -1,0 +1,21 @@
+<!-- ═════════ ДИЗАЙНЕРАМ ИНТЕРЬЕРА — ПРЕДЛОЖЕНИЕ для главной (9 декабря 2026). В ricca/index.html НЕ вставлено:
+     общий вид главной меняется только после скриншота владельцу и его «да» (DESIGN.md, раздел 7, 8 декабря).
+     Куда: в ricca/index.html сразу после </section> блока «Для бизнеса» (#business), перед «Проектами» (projects:start).
+     Вид: белый раздел, зеркально к «Для бизнеса» — на компьютере фото слева (7 колонок из 12), текст справа; на телефоне фото сверху.
+     Фото — настоящая работа ателье (img/works/ricca-2515, фото владельца 26 ноября; на главной в сетке работ его нет).
+     Стили — tools/home-designers-block/block.css: при вставке перенести в конец ricca/css/home.css и обновить метку ?v= у home.css
+     в dist/RICCA-site/index.html. Тексты: без цен и без конкретного процента (ДИЗАЙНЕРАМ.md). Скриптов нет: появление — общий .rv. ═════════ -->
+<section class="sec dzb" id="designers" aria-labelledby="dzb-title">
+  <div class="wrap dzb__in">
+    <figure class="dzb__ph rv">
+      <img src="img/works/ricca-2515-1-800.webp" srcset="img/works/ricca-2515-1-800.webp 800w, img/works/ricca-2515-1-1600.webp 1262w" sizes="(min-width: 900px) 52vw, 92vw" width="800" height="565" alt="Спальня: мягкие стеновые панели во всю высоту за кроватью" loading="lazy" decoding="async">
+      <figcaption>Кровать и&nbsp;стеновые панели, велюр</figcaption>
+    </figure>
+    <div class="dzb__text rv">
+      <h2 class="label dzb__label" id="dzb-title">Дизайнерам интерьера</h2>
+      <p class="dzb__head">Шьём по&nbsp;вашим чертежам</p>
+      <p class="txt dzb__line">Хороший процент за&nbsp;каждого клиента. Работаем на&nbsp;хороший результат и&nbsp;высокое качество.</p>
+      <a class="btn btn--fill" href="/dizayneram">Условия для&nbsp;дизайнеров</a>
+    </div>
+  </div>
+</section>

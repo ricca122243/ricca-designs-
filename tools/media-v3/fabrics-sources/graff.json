@@ -1,0 +1,218 @@
+{
+ "id": "graff",
+ "title": "GRAFF",
+ "supplier": "No Frames",
+ "kind": "искусственная замша",
+ "source_url": "https://no-frames.ru/katalog/mebelnye-tkani/zamsha/graff-graff/",
+ "specs": {
+  "composition": "100% Полиэстер",
+  "martindale": 100000,
+  "weight": "605 г/м.п.",
+  "width": "142 см",
+  "country": "Китай",
+  "care": "ручная стирка до 30 °C, не тереть, отжимать без перекручивания; не отбеливать; не сушить в барабане; гладить при низкой температуре; химчистка (P)",
+  "other": [
+   "Антибактериальность: да",
+   "Устойчивость к износу (трению): 5",
+   "Устойчивость к свету: 5",
+   "Устойчивость к химчистке: 5",
+   "Ткани дружелюбные к питомцам, с лёгкой чисткой"
+  ]
+ },
+ "colours": [
+  {
+   "code": "19",
+   "name": "Graff 19",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/zamsha/graff-graff/graff-col-19/",
+   "image_url": "https://no-frames.ru/images/detailed/23/19.jpg",
+   "file": "img/19.jpg",
+   "w": 1080,
+   "h": 720,
+   "folded": true
+  },
+  {
+   "code": "17",
+   "name": "Graff 17",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/zamsha/graff-graff/graff-col-17/",
+   "image_url": "https://no-frames.ru/images/detailed/33/Graff_col._17.jpg",
+   "file": "img/17.jpg",
+   "w": 6720,
+   "h": 4480,
+   "folded": true
+  },
+  {
+   "code": "16",
+   "name": "Graff 16",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/zamsha/graff-graff/graff-col-16/",
+   "image_url": "https://no-frames.ru/images/detailed/23/16_ntwn-zn.jpg",
+   "file": "img/16.jpg",
+   "w": 1080,
+   "h": 720,
+   "folded": true
+  },
+  {
+   "code": "14",
+   "name": "Graff 14",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/zamsha/graff-graff/graff-col-14/",
+   "image_url": "https://no-frames.ru/images/detailed/23/14.jpg",
+   "file": "img/14.jpg",
+   "w": 1080,
+   "h": 720,
+   "folded": true
+  },
+  {
+   "code": "13",
+   "name": "Graff 13",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/zamsha/graff-graff/graff-col-13/",
+   "image_url": "https://no-frames.ru/images/detailed/33/Graff_col._13.jpg",
+   "file": "img/13.jpg",
+   "w": 6720,
+   "h": 4480,
+   "folded": true
+  },
+  {
+   "code": "12",
+   "name": "Graff 12",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/zamsha/graff-graff/graff-col-12/",
+   "image_url": "https://no-frames.ru/images/detailed/33/Graff_col._12.jpg",
+   "file": "img/12.jpg",
+   "w": 6720,
+   "h": 4480,
+   "folded": true
+  },
+  {
+   "code": "11",
+   "name": "Graff 11",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/zamsha/graff-graff/graff-col-11/",
+   "image_url": "https://no-frames.ru/images/detailed/33/Graff_col._11.jpg",
+   "file": "img/11.jpg",
+   "w": 6720,
+   "h": 4480,
+   "folded": true
+  },
+  {
+   "code": "10",
+   "name": "Graff 10",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/zamsha/graff-graff/graff-col-10/",
+   "image_url": "https://no-frames.ru/images/detailed/33/Graff_col._10.jpg",
+   "file": "img/10.jpg",
+   "w": 6720,
+   "h": 4480,
+   "folded": true
+  },
+  {
+   "code": "09",
+   "name": "Graff 09",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/zamsha/graff-graff/graff-col-09/",
+   "image_url": "https://no-frames.ru/images/detailed/33/Graff_col._09.jpg",
+   "file": "img/09.jpg",
+   "w": 6720,
+   "h": 4480,
+   "folded": true
+  },
+  {
+   "code": "08",
+   "name": "Graff 08",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/zamsha/graff-graff/graff-col-08/",
+   "image_url": "https://no-frames.ru/images/detailed/33/Graff_col._08.jpg",
+   "file": "img/08.jpg",
+   "w": 6720,
+   "h": 4480,
+   "folded": true
+  },
+  {
+   "code": "07",
+   "name": "Graff 07",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/zamsha/graff-graff/graff-col-07/",
+   "image_url": "https://no-frames.ru/images/detailed/33/Graff_col._07.jpg",
+   "file": "img/07.jpg",
+   "w": 6720,
+   "h": 4480,
+   "folded": true
+  },
+  {
+   "code": "06",
+   "name": "Graff 06",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/zamsha/graff-graff/graff-col-06/",
+   "image_url": "https://no-frames.ru/images/detailed/33/Graff_col._06.jpg",
+   "file": "img/06.jpg",
+   "w": 6720,
+   "h": 4480,
+   "folded": true
+  },
+  {
+   "code": "05",
+   "name": "Graff 05",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/zamsha/graff-graff/graff-col-05/",
+   "image_url": "https://no-frames.ru/images/detailed/33/Graff_col._05.jpg",
+   "file": "img/05.jpg",
+   "w": 6720,
+   "h": 4480,
+   "folded": true
+  },
+  {
+   "code": "04",
+   "name": "Graff 04",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/zamsha/graff-graff/graff-col-04/",
+   "image_url": "https://no-frames.ru/images/detailed/33/Graff_col._04.jpg",
+   "file": "img/04.jpg",
+   "w": 6720,
+   "h": 4480,
+   "folded": true
+  },
+  {
+   "code": "03",
+   "name": "Graff 03",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/zamsha/graff-graff/graff-col-03/",
+   "image_url": "https://no-frames.ru/images/detailed/33/Graff_col._03.jpg",
+   "file": "img/03.jpg",
+   "w": 6720,
+   "h": 4480,
+   "folded": true
+  },
+  {
+   "code": "02",
+   "name": "Graff 02",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/zamsha/graff-graff/graff-col-02/",
+   "image_url": "https://no-frames.ru/images/detailed/33/Graff_col._02.jpg",
+   "file": "img/02.jpg",
+   "w": 6720,
+   "h": 4480,
+   "folded": true
+  },
+  {
+   "code": "01",
+   "name": "Graff 01",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/zamsha/graff-graff/graff-col-01/",
+   "image_url": "https://no-frames.ru/images/detailed/33/Graff_col._01.jpg",
+   "file": "img/01.jpg",
+   "w": 6720,
+   "h": 4480,
+   "folded": true
+  },
+  {
+   "code": "15",
+   "name": "Graff 15",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/zamsha/graff-graff/graff-col-15/",
+   "image_url": "https://no-frames.ru/images/detailed/23/15_6gih-uj.jpg",
+   "file": "img/15.jpg",
+   "w": 1080,
+   "h": 720,
+   "listed": false,
+   "folded": true
+  },
+  {
+   "code": "18",
+   "name": "Graff 18",
+   "page_url": "https://no-frames.ru/katalog/mebelnye-tkani/zamsha/graff-graff/graff-col-18/",
+   "image_url": "https://no-frames.ru/images/detailed/23/18_bkna-fg.jpg",
+   "file": "img/18.jpg",
+   "w": 1080,
+   "h": 720,
+   "listed": false,
+   "folded": true
+  }
+ ],
+ "notes": "Вешалка без названия: только ярлык NOFRAMES с QR-кодом, характеристик нет; на образце нашивка «STYLED BY ITALY». QR-код на ярлыке этой вешалки (фото dve-veshalki.jpg и yarlyk-bez-harakteristik.jpg) расшифрован: https://no-frames.ru/katalog/no-frames/mebelnye-tkani/zamsha/graff/ — то есть сам поставщик указывает на коллекцию «ГРАФФ / Graff» (No Frames, no-frames.ru). Совпадают и фактура, и цвета: на сайте Graff — «Искусственная замша» с матовой шелковистой поверхностью, как на вешалке; номеров ровно 19 (01–19), и порядок полосок на вешалке совпадает с порядком номеров и с полем «Цвет» карточек: 01 белый, 02–05 бежевые (светлый, песочный, карамель, хаки-коричневый), 06 «зелёный» (серо-шалфейный), 07 бежевый, 08 серый, 09 «голубой» (бледно-серо-голубой), 10–11 серые (11 — норка), 12 «синий» (серо-лавандовый), 13 зелёный, 14 тёмно-синий, 16 оранжевый, 17 коричневый (ржавый), 18 «красный» (бордо), 19 «розовый» (лилово-розовый); 15 (серо-голубой) — синий образец-задник. Папка владельца называется «велюр гладкий», но поставщик относит ткань к замше: раздел сайта «Замша», «Тип ткани: Искусственная замша» — kind записан по сайту. Порядок цветов — как в листинге коллекции на сайте (сортировка по умолчанию), а не по номерам. В листинге коллекции 17 цветов: 19, 17, 16, 14, 13, 12, 11, 10, 09, 08, 07, 06, 05, 04, 03, 02, 01; плитки 16, 11, 06, 05, 03 показаны в листинге обесцвеченными (класс decolorize), но они в листинге есть. Цвета 15 и 18 в листинг не выведены, страницы открываются только по прямому адресу; добавлены в конец с пометкой \"listed\": false — решить, показывать ли их. Статус на страницах цветов: 03 и 11 — «В наличии», 05, 06, 16 — «Предзаказ», 15 и 18 — «Предзаказ», товар помечен как отсутствующий; остальные — «В наличии». У всех цветов на сайте одно фото — ткань складками (плоского образца нет), взяты складки: \"folded\": true. У 01–13 и 17 оригиналы 6720×4480, у 14, 15, 16, 18, 19 — только 1080×720. Водяных знаков и надписей на фото нет. Характеристики — из карточек и файла технических характеристик, приложенного к карточкам (тех.док._Graff.docx): 100% Pes, Martindale 100 000, 605 г/м.п., ширина 142 см, цветостойкость 5/5/5; совпадают. Вес на сайте назван «Общий вес (гр./м.п)». Уход — по тех. документу (на сайте во вкладке «Уход» только пиктограммы): ручная стирка до 30 °C, не тереть, отжимать бережно без перекручивания; химчистка обычными средствами (перхлорэтилен или углеводороды); отбеливатель запрещён; сушка в барабане запрещена; гладить при низкой температуре (в документе «до 30 градусов» — видимо, опечатка). Названий у цветов нет, только номера; товар называется «Ткань мебельная \"ГРАФФ\" (Graff) 01» (name = латинское название + номер). Бирки с характеристиками у вешалки нет — сверять с биркой нечего. Проверка (верификатор): первоначальный разбор листинга пропустил обесцвеченные плитки, поэтому 03, 05, 06, 11, 16 были ошибочно помечены listed:false и стояли в конце — исправлено.",
+ "hanger_id": "gladkiy-bez-nazvaniya"
+}
